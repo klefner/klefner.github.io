@@ -134,7 +134,7 @@ const SOUNDS={hit:'Thud',splat:'Splat',burst:'Boom',bone:'Crack',groan:'Zombie g
   y_clang:'Clang',y_squeak:'Squeak',y_fire:'Fire crackles',y_bell:'Bell tolls',y_bonk:'Bonk',y_organ:'♪ Spooky organ ♪',y_xylo:'Bones play a tune',y_rattle:'Bones rattle',
   y_chatter:'Teeth chatter',y_burp:'Burp',y_dirt:'Dirt shifts',y_whoosh:'Whoosh',y_gust:'Wind gusts',y_twinkle:'Twinkle',y_shimmer:'Shimmer',y_growl:'Growl',
   y_quake:'The ground shakes',y_crumble:'Dirt crumbles',y_scrape:'Scraping',y_slab:'Stone slab grinds',y_lid:'Coffin lid creaks open',y_pop:'Pop',y_swirl:'Magic swirls',
-  y_swarm:'Bugs swarm',y_dress:'Rustle of cloth'};
+  y_swarm:'Bats swarm',y_dress:'Rustle of cloth',y_breeze:'A breeze blows',y_boing:'Boing!',y_toy:'Squeak',y_zgroan:'Zombie groans'};
 function capOn(kind){const c=settings.caps;return kind==='say'?c==='say'||c==='all':kind==='ui'?true:c==='all';}
 function cap(kind,text,side,who){if(!text)return;const lights=settings.lights&&(kind==='snd')&&side;if(lights)glow(side);
   if(!capOn(kind)||(kind==='ui'&&settings.caps==='off'&&!settings.mag))return;

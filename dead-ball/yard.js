@@ -122,7 +122,9 @@ function yDigNow(g,p){const z=g.z,r=sign(z,p.slot);if(!r){sfx.groan&&sfx.groan()
   yDigStart(g);}
 // ----- the dig's sounds: every beat is heard, and each dig mixes different takes (the ground heaving, dirt breaking,
 // claws, a muffled groan from under the soil, a "Braaains!" or snarl as it stands up, the bat swarm, the uniform tugged on)
-function yVox(n,vol,rate,delay,fx){if(sfx.ok&&sfx.ok()&&typeof playS==='function')playS(n,vol,rate,delay||0,fx||null);}
+function yVox(n,vol,rate,delay,fx){if(!sfx.ok||!sfx.ok()||typeof playS!=='function')return;
+  if(n==='groan'&&yHas('zgroan')){playS('y_zgroan',vol,rate==null?null:Math.min(1.15,rate+0.15),delay||0,fx||null);return;}  // a recorded zombie groan (a touch less slowed: it's already deep)
+  playS(n,vol,rate,delay||0,fx||null);}
 function yDigStart(g){const pan=(g.x/YW-0.5)*1.2,M=g.method,r=(a,b)=>a+Math.random()*(b-a);
   yS('quake',0.75,{pan});yS('crumble',0.45,{pan,delay:0.2});
   if(Math.random()<0.75)yVox('groan',0.4,r(0.55,0.72),r(0.3,0.7),{filter:'lowpass',freq:650,pan});   // a muffled groan from under the soil
@@ -158,8 +160,8 @@ function yTick(dt){const T=YD.t,S=YD.sc;
     if(g.state==='dig'){yDigFx(g,k,dt);if(k>=D){g.state='risen';g.rt=T;yRisenVox(g);}}
     if(g.state==='risen'){const q=T-g.rt;
       if(q<1.6&&g.dance)g.dance.danceT=q;
-      if(q>=1.6&&!g.bats){g.bats=yBatsMake(g);yS('swarm',0.65,{pan:(g.x/YW-0.5)*1.2,delay:0});}
-      if(q>=2.3&&!g.dressed){g.dressed=true;yS('dress',0.6,{pan:(g.x/YW-0.5)*1.2});}
+      if(q>=1.6&&!g.bats){g.bats=yBatsMake(g);yS('swarm',0.65,{pan:(g.x/YW-0.5)*1.2,delay:0});if(yHas('swarm')&&Y_REAL.swarm&&yRealOn())yS('bats',0.3,{pan:(g.x/YW-0.5)*1.2,delay:0.25});}
+      if(q>=2.3&&!g.dressed){g.dressed=true;yS('dress',0.6,{pan:(g.x/YW-0.5)*1.2});yS('dress',0.5,{pan:(g.x/YW-0.5)*1.2,delay:0.32});}
       if(q>=2.5&&!g.uni){g.uni=true;for(let n=0;n<26;n++)yPart(g.x,yFoot(g)-150*g.s,(Math.random()-0.5)*300,-Math.random()*260,0.6,'spark');}
       if(q>=3.3&&!g.cheered){g.cheered=true;sfx.cheer&&sfx.cheer();yMsg(g.line,4.5);}
       if(q>=6.5&&!g.hang)yHangRisen(g);}
@@ -222,28 +224,55 @@ function yEventSound(e){const S=YD.sc,pan=(e.x-0.5)*1.4,side=e.dir>0?-0.6:0.6;
     case 'batsMoon':yS('bats',0.35,{pan:(S.moon.x/YW-0.5)*1.4});break;
     case 'wisps':yS('shimmer',0.22,{pan});break;
     case 'wave':yS('dirt',0.4,{pan:0});break;
-    case 'hands':yS('dirt',0.45,{pan});if(typeof playS==='function'&&sfx.ok())playS('groan',0.16,0.7,0.4,{filter:'lowpass',freq:1200,pan});break;
+    case 'hands':yS('dirt',0.45,{pan});yVox('groan',0.16,0.7,0.4,{filter:'lowpass',freq:1200,pan});break;
     case 'skelDance':yS('rattle',0.35,{pan});break;
     case 'star':yS('twinkle',0.18,{pan});break;
     case 'reaper':yS('whoosh',0.42,{pan:-side});break;
     case 'eyes':yS('growl',0.35,{pan});break;
     case 'treeFace':yS('creak',0.45,{pan:-0.8,rate:0.8});break;
-    case 'fog':yS('gust',0.4);break;
+    case 'fog':yS(S.g<0.55&&yHas('breeze')?'breeze':'gust',0.4);break;
     case 'window':yS('squeak',0.25,{pan:-0.5,rate:0.8});break;
     case 'pumpkin':yS('fire',0.25);break;
     case 'peek':yS('chatter',0.3,{pan:-0.8});break;}}
-function yNight(){yS('gust',0.3,{rate:1});}
+function yNight(){const calm=YD.sc&&YD.sc.g<0.55&&yHas('breeze');yS(calm?'breeze':'gust',calm?0.35:0.3,{rate:1});}
 
 // ----- the Graveyard's own sounds (yard/*.mp3, made by tools/make_yard.py). They load the first time the Graveyard opens,
 // so the game's start-up download stays small. Each event or prop picks a different take each time (playS's shuffle bag).
 const Y_SND={crack:3,rumble:4,moan:4,boo:2,owl:4,ruffle:1,crow:3,meow:3,hiss:1,howl:2,bats:2,creak:3,knock:2,leaves:2,clink:2,clang:2,
   squeak:2,fire:2,bell:2,bonk:1,organ:2,xylo:3,rattle:2,chatter:2,burp:2,dirt:3,whoosh:2,gust:1,twinkle:2,shimmer:1,growl:2,
   quake:3,crumble:3,scrape:3,slab:2,lid:2,pop:3,swirl:2,swarm:3,dress:3,night_calm:0,night_wild:0};
+// Real recordings (assets/audio/real/, CC0 from opengameart.org, see sounds-credits.txt) replace the made-in-code takes
+// group by group: [file, gain]. The gain matches each recording to the loudness of the code-made take it replaces, so
+// the mix against the music stays as it was. A recording that fails to load falls back to a code-made take, and the
+// owl, the cat's hiss, bells, organ, bones and the rest keep their code-made sounds. ?yardsfx=code plays only those.
+const Y_REAL={crack:[['lightning_crack_1',0.5],['lightning_crack_2',0.44],['lightning_crack_3',0.43],['lightning_crack_4',0.53],['lightning_crack_5',0.58]],
+  rumble:[['thunder_clap_1',1.03],['thunder_clap_2',1.05],['thunder_clap_3',1.03],['thunder_clap_4',1.01],['thunder_clap_5',1.12]],
+  moan:[['ghost_moan_1',1.15],['ghost_moan_2',1.09],['ghost_moan_3',0.8],['ghost_moan_4',0.82],['ghost_wail_5',1.64]],
+  gust:[['wind_gust_1',1.04],['wind_gust_2',0.91],['wind_gust_3',0.6]],
+  breeze:[['wind_breeze_1',0.61],['wind_breeze_2',0.37]],
+  meow:[['cat_meow_1',1.5],['cat_meow_2',1.15],['cat_meow_3',1.48],['cat_meow_4',1.15],['cat_meow_5',1.42]],
+  crow:[['crow_caw_1',2.09],['crow_caw_2',1.16],['crow_caw_3',1.46],['crows_flock_4',1.17]],
+  bats:[['bat_screech_1',1.29],['bat_screech_2',1.23],['bat_screech_3',0.99]],
+  swarm:[['wings_flap_1',0.77],['wings_flap_2',0.38],['wings_flap_3',0.76],['wings_flap_4',0.78]],
+  squeak:[['gate_creak_1',1.01],['gate_creak_2',1.14],['gate_creak_3',1.49],['gate_creak_4',1.25],['fence_creak_5',1.53]],
+  dirt:[['dig_dirt_1',1.49],['dig_dirt_2',1.16],['dig_dirt_3',2.15],['dig_dirt_4',1.37]],
+  crumble:[['earth_break_1',0.9],['earth_break_2',0.86],['earth_break_3',1.18],['earth_break_4',0.59]],
+  quake:[['ground_rumble_1',1.1],['ground_rumble_2',1.06],['ground_rumble_4',2.12]],
+  scrape:[['claw_scrape_1',0.76],['claw_scrape_2',1.19],['claw_scrape_3',1.11],['claw_scrape_4',1.17],['claw_scrape_5',1.09]],
+  dress:[['cloth_tug_1',0.72],['cloth_tug_2',1.35],['cloth_tug_3',0.68],['cloth_tug_4',0.43]],
+  pop:[['toon_pop_1',1.33],['toon_pop_2',1.33],['toon_pop_3',0.82]],
+  boing:[['toon_boing_1',1.15],['toon_boing_2',1.17],['toon_boing_3',0.55]],
+  toy:[['toon_squeak_4',1.33]],
+  zgroan:[['zombie_groan_1',0.67],['zombie_groan_2',0.82],['zombie_groan_3',1.05],['zombie_groan_4',0.7],['zombie_groan_5',0.96]]};
 let yLoaded=false,yAmb=null;
-function yLoad(){if(yLoaded||typeof SND==='undefined'||typeof fetch!=='function')return;yLoaded=true;
-  for(const g in Y_SND){const n=Y_SND[g],key='y_'+g;SND.groups[key]=n;
-    for(let i=1;i<=Math.max(1,n);i++){const file=n?g+i:g,name=n?key+i:key;
-      try{fetch('yard/'+file+'.mp3').then(r=>r&&r.ok?r.arrayBuffer():null).then(b=>{if(b){SND.raw[name]=b;decodeSnd(name);}}).catch(()=>{});}catch(e){}}}}
+function yRealOn(){if(typeof window!=='undefined'&&window.__YARD_CODE)return false;try{return window.ROTBALL_POKI||new URLSearchParams(location.search).get('yardsfx')!=='code';}catch(e){return true;}}
+function yLoad(){if(yLoaded||typeof SND==='undefined'||typeof fetch!=='function')return;yLoaded=true;if(!SND.gain)SND.gain={};
+  const get=(url,name,k,fb)=>{try{fetch(url).then(r=>r&&r.ok?r.arrayBuffer():Promise.reject()).then(b=>{if(k!==1)SND.gain[name]=k;SND.raw[name]=b;decodeSnd(name);})
+      .catch(()=>{if(fb)get(fb,name,1,null);});}catch(e){}},real=yRealOn();
+  for(const g of new Set([...Object.keys(Y_SND),...Object.keys(Y_REAL)])){const key='y_'+g,n=Y_SND[g],L=real?Y_REAL[g]:null;
+    if(L){SND.groups[key]=L.length;L.forEach(([f,k],i)=>get('assets/audio/real/'+f+'.mp3',key+(i+1),k,n==null?null:'yard/'+(n?g+(i%n+1):g)+'.mp3'));}
+    else if(n!=null){SND.groups[key]=n;for(let i=1;i<=Math.max(1,n);i++)get('yard/'+(n?g+i:g)+'.mp3',n?key+i:key,1,null);}}}
+const yHas=g=>{const n=SND.groups['y_'+g];if(!n)return !!SND.buf['y_'+g];for(let i=1;i<=n;i++)if(SND.buf['y_'+g+i])return true;return false;};
 function yS(g,vol,o){o=o||{};if(!sfx.ok||!sfx.ok()||typeof playS!=='function')return null;
   return playS('y_'+g,vol,o.rate==null?0.93+Math.random()*0.14:o.rate,o.delay||0,o.pan!=null?{pan:yClamp(o.pan,-1,1)}:null);}
 // the Graveyard's own song: Midnight in the Graveyard plays while you're here (at the music volume, and never with Music: Off),
@@ -263,7 +292,7 @@ function yAmbUpdate(){if(!yAmb&&!(YD.on&&mode==='yard'))return;const want=YD.on&
 const Y_PROP={
   owl:[['owl','HOO HOO!'],['owl','WHO?'],['ruffle','*RUFFLE*'],['owl','HOOOOO']],
   tree:[['creak','CREEEAK'],['knock','KNOCK KNOCK'],['leaves','RUSTLE'],['crow','CAW! CAW!'],['@groan','GROOOAN',0.6]],
-  pumpkin:[['knock','THONK'],['@splat','SQUISH',1.15],['burp','BUUURP'],['fire','FWOOSH'],['@chomp','CHOMP',0.8]],
+  pumpkin:[['knock','THONK'],['@splat','SQUISH',1.15],['burp','BUUURP'],['fire','FWOOSH'],['@chomp','CHOMP',0.8],['boing','BOING!'],['toy','SQUEAK']],
   lantern:[['clink','CLINK'],['squeak','SQUEEEAK'],['fire','FWOOMP'],['clink','TINK TINK']],
   bone:[['xylo','PLINK PLONK'],['rattle','RATTLE'],['chatter','CHATTER'],['@bone','CRACK',1.3],['xylo','BONE-O-PHONE']],
   chapel:[['bell','DONNNG'],['bonk','BONK'],['organ','DUN DUN DUNNN'],['bell','DING DONG']],
@@ -336,7 +365,7 @@ function yHangTick(g,dt){const T=YD.t,F=g.fid;if(!F)return;
 // tap a loafing zombie: it hops up and says something (a word and a sound from its own shuffled set)
 function yMateTap(g){const z=g.mate||g.z;if(!z)return;if(typeof audioInit==='function')audioInit();
   const pick=Y_MATE_SAY[typeof bagPick==='function'?bagPick('yMate',Y_MATE_SAY.length):Math.floor(Math.random()*Y_MATE_SAY.length)],pan=(g.x/YW-0.5)*1.2,snd=pick[0];
-  g.react={t0:YD.t,act:Math.random()<0.5?'jump':'cheer'};if(g.fid)g.fid.kind=null;
+  g.react={t0:YD.t,act:Math.random()<0.5?'jump':'cheer'};if(g.fid)g.fid.kind=null;if(g.react.act==='jump')yS('boing',0.4,{pan,delay:0.05});
   if(snd==='brains'){if(sfx.brains)sfx.brains();}else if(snd==='cheer'){if(sfx.cheer)sfx.cheer();}else if(snd.startsWith('y:'))yS(snd.slice(2),0.6,{pan});
   else yVox(snd,0.55,0.8+Math.random()*0.3,0,{pan});
   const R=g.rig||{x:g.x,y:yFoot(g),h:200*g.s};YD.pokes.push({x:yClamp(R.x,90,YW-90),y:Math.max(150,R.y-R.h-20*g.s),w:pick[1],t0:YD.t,tilt:(Math.random()-0.5)*0.25});}

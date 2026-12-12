@@ -227,6 +227,7 @@ canvas{display:block;width:720px;height:1280px;background:#000}
   <h2>Sound credits</h2>
   <p style="font-size:21px">Music: "Graveyard Surf", "Bone Crusher" and "Midnight in the Graveyard" were made for Rotball. From opengameart.org (CC0): "Zombies' March" by yd; "Halloween Hullabaloo" by Winter Frost; "Spooky Action Loop (Hallow Quest)" by Zane Little Music. Announcer voice: generated with the Kokoro text-to-speech model (Apache 2.0).</p>
   <p style="font-size:21px">Chewing and swallowing sounds: made for Rotball.</p>
+  <p style="font-size:21px">Graveyard sounds: thunder, wind, ghosts, the cat, crows, bats, creaking gates, digging, claws, zombie groans, cloth and cartoon pops are public domain (CC0) recordings from opengameart.org by rubberduck, WuxiaScrub, kindland, qubodup, Fupi, Tsorthan Grove, Thimras, Bashar3A, Kerzoven, IgnasD, zeroisnotnull, AntumDeluge, VishwaJai, Timopy, w.forster, Kenney, themightyglider, TinyWorlds, Independent.nu, StarNinjas, OwlishMedia, mieki256, EmoPreben, Darsycho, cogitollc, bart and Aeva, cut and balanced by Draclif Games. The owl, bells, organ, bones and the rest of the Graveyard were made for Rotball.</p>
   <p style="font-size:21px">Halftime songs: zombie lyrics and band arrangements made for Rotball, set to melodies in the public domain (all published before 1930).</p>
   <p style="font-size:21px">Crowd cheering: "Free Crowd Cheering Sounds" by Gregor Quendel (opengameart.org), licensed CC-BY 4.0 (creativecommons.org/licenses/by/4.0), trimmed and compressed. Zombie voice, eating, lunge, laugh and growl sounds: "ZombiePackSFX 2" and "ZombiePackSFX 3" by colodical (opengameart.org), licensed CC-BY 3.0 (creativecommons.org/licenses/by/3.0), trimmed and compressed. All other recorded sounds are public domain (CC0) from OpenGameArt: "Zombies Sound Pack" by artisticdude, "Monster Sound Effects Pack" by Ogrebane, "37 hits/punches" and "8 wet squish, slurp impacts" by Independent.nu, "Squish Sound Effects" by EZduzziteh, "Deep Bone Crack/Break SFX" by Zane Little Music, "7 Eating Crunches" by starninjas, "5 break, crunch impacts" by Independent.nu, and "Applause in a large hall or church" by eXpl0it3r. The referee whistle is synthesized.</p>
   <h2>Touch controls (iPhone)</h2>
@@ -290,9 +291,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.11"></script>
+<script src="models.js?v=0.14.12"></script>
 <script>
-const VERSION='0.14.11';
+const VERSION='0.14.12';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -430,11 +431,11 @@ function audioInit(){annUnlock();
 function noiseBuf(dur){const n=Math.max(1,Math.floor(AC.sampleRate*dur)),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b;}
 function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec);}
 // ===== recorded sound clips (sounds/*.mp3); synthesized sounds are the fallback =====
-const SND={groups:{hit:6,splat:6,burst:2,bone:7,groan:9,grunt:8,snarl:5,chomp:6,chew:4,swallow:2,brains:1,laugh:1,ooh:2,aww:2,boo:2,yeah:2,eww:2,gogo:1,chant_brains:1,chant_def:1,laughc:1,cheer_td:0,cheer_small:0,crowd_amb:0,applause:0,ghost:5,ahem:3,anthem:0,finale:0},raw:{},buf:{},bags:{},last:{}};
+const SND={gain:{},groups:{hit:6,splat:6,burst:2,bone:7,groan:9,grunt:8,snarl:5,chomp:6,chew:4,swallow:2,brains:1,laugh:1,ooh:2,aww:2,boo:2,yeah:2,eww:2,gogo:1,chant_brains:1,chant_def:1,laughc:1,cheer_td:0,cheer_small:0,crowd_amb:0,applause:0,ghost:5,ahem:3,anthem:0,finale:0},raw:{},buf:{},bags:{},last:{}};
 function sndNames(){const L=[];for(const k in SND.groups){const n=SND.groups[k];if(n)for(let i=1;i<=n;i++)L.push(k+i);else L.push(k);}return L;}
 for(const n of sndNames())fetch('sounds/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){SND.raw[n]=b;decodeSnd(n);}}).catch(()=>{});
 function decodeSnd(n){if(!AC||!SND.raw[n]||SND.buf[n])return;const b=SND.raw[n];SND.raw[n]=null;
-  try{AC.decodeAudioData(b,x=>{SND.buf[n]=x;},()=>{});}catch(e){}}
+  try{AC.decodeAudioData(b,x=>{const k=SND.gain[n];if(k&&k!==1)for(let c=0;c<x.numberOfChannels;c++){const d=x.getChannelData(c);for(let i=0;i<d.length;i++)d[i]*=k;}SND.buf[n]=x;},()=>{});}catch(e){}}   // gain: a clip's loudness trim (the Graveyard's recordings)
 function decodeAll(){for(const n in SND.raw)decodeSnd(n);}
 // shuffle bag: every clip in a pool plays once before any repeats, and never the same one twice in a row
 function bagPick(key,n){let bag=SND.bags[key];
@@ -3081,16 +3082,15 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.11"></script>
-<script src="halftime.js?v=0.14.11"></script>
-<script src="ceremony.js?v=0.14.11"></script>
-<script src="season.js?v=0.14.11"></script>
-<script src="yard.js?v=0.14.11"></script>
-<script src="altar.js?v=0.14.11"></script>
-<script src="book.js?v=0.14.11"></script>
-<script src="playbook.js?v=0.14.11"></script>
-<script src="a11y.js?v=0.14.11"></script>
-<script src="wide.js?v=0.14.11"></script>
-<script src="poki.js?v=0.14.11"></script>
+<script src="field.js?v=0.14.12"></script>
+<script src="halftime.js?v=0.14.12"></script>
+<script src="ceremony.js?v=0.14.12"></script>
+<script src="season.js?v=0.14.12"></script>
+<script src="yard.js?v=0.14.12"></script>
+<script src="altar.js?v=0.14.12"></script>
+<script src="book.js?v=0.14.12"></script>
+<script src="playbook.js?v=0.14.12"></script>
+<script src="a11y.js?v=0.14.12"></script>
+<script src="wide.js?v=0.14.12"></script>
 </body>
 </html>

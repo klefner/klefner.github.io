@@ -1,0 +1,434 @@
+Rotball - Graveyard sound effects (assets/audio/real/)
+Compiled and processed for Rotball by Draclif Games.
+
+Every sound below comes from a page on opengameart.org whose license was checked to be CC0 1.0
+(Creative Commons Zero, public domain dedication: https://creativecommons.org/publicdomain/zero/1.0/).
+CC0 asks for no attribution; the original uploaders are listed anyway as a courtesy and as a record of where each file came from.
+Licenses checked on the source pages on 2026-12-12. Pages offering several licenses or any non-CC0 license were not used.
+
+Processing by Draclif Games: cut to a single event, silence trimmed, short fades added, converted to mono,
+loudness normalized (one-shots about -16 to -18 LUFS, wind/rumble beds about -18 to -25 LUFS, peaks at or below -1.5 dBFS),
+then encoded as Ogg Vorbis (q2) and MP3 (64 kbps). Each sound ships as NAME.ogg and NAME.mp3.
+
+Not found as CC0 on opengameart.org: an owl hoot, and a zombie voice saying "brains". kenney.nl could not be reached from the build machine; the Kenney sounds used here are Kenney's own CC0 uploads on opengameart.org.
+
+== Lightning crack ==
+lightning_crack_1.ogg / lightning_crack_1.mp3  (2.0 s)
+   Source: "100 CC0 SFX #2" by rubberduck - https://opengameart.org/content/100-cc0-sfx-2
+   Original file: sfx100v2_thunder_01.ogg
+   License: CC0 1.0 (public domain)
+
+lightning_crack_2.ogg / lightning_crack_2.mp3  (2.4 s)
+   Source: "Rain + Long Thunder" by WuxiaScrub - https://opengameart.org/content/rain-long-thunder
+   Original file: rain-thunder.ogg
+   License: CC0 1.0 (public domain)
+
+lightning_crack_3.ogg / lightning_crack_3.mp3  (2.4 s)
+   Source: "rain and thunders" by kindland - https://opengameart.org/content/rain-and-thunders
+   Original file: Dark_Rainy_Night(ambience).ogg
+   License: CC0 1.0 (public domain)
+
+lightning_crack_4.ogg / lightning_crack_4.mp3  (2.4 s)
+   Source: "rain and thunders" by kindland - https://opengameart.org/content/rain-and-thunders
+   Original file: Dark_Rainy_Night(ambience).ogg
+   License: CC0 1.0 (public domain)
+
+lightning_crack_5.ogg / lightning_crack_5.mp3  (2.2 s)
+   Source: "rain and thunders" by kindland - https://opengameart.org/content/rain-and-thunders
+   Original file: Dark_Rainy_Night(ambience).ogg
+   License: CC0 1.0 (public domain)
+
+== Thunder clap ==
+thunder_clap_1.ogg / thunder_clap_1.mp3  (5.0 s)
+   Source: "rain and thunders" by kindland - https://opengameart.org/content/rain-and-thunders
+   Original file: Dark_Rainy_Night(ambience).ogg
+   License: CC0 1.0 (public domain)
+
+thunder_clap_2.ogg / thunder_clap_2.mp3  (4.6 s)
+   Source: "rain and thunders" by kindland - https://opengameart.org/content/rain-and-thunders
+   Original file: Dark_Rainy_Night(ambience).ogg
+   License: CC0 1.0 (public domain)
+
+thunder_clap_3.ogg / thunder_clap_3.mp3  (5.0 s)
+   Source: "rain and thunders" by kindland - https://opengameart.org/content/rain-and-thunders
+   Original file: Dark_Rainy_Night(ambience).ogg
+   License: CC0 1.0 (public domain)
+
+thunder_clap_4.ogg / thunder_clap_4.mp3  (4.6 s)
+   Source: "rain and thunders" by kindland - https://opengameart.org/content/rain-and-thunders
+   Original file: Dark_Rainy_Night(ambience).ogg
+   License: CC0 1.0 (public domain)
+
+thunder_clap_5.ogg / thunder_clap_5.mp3  (5.0 s)
+   Source: "rain and thunders" by kindland - https://opengameart.org/content/rain-and-thunders
+   Original file: Dark_Rainy_Night(ambience).ogg
+   License: CC0 1.0 (public domain)
+
+== Long rolling thunder rumble (fades out) ==
+thunder_rumble_1.ogg / thunder_rumble_1.mp3  (23.1 s)
+   Source: "Rain + Long Thunder" by WuxiaScrub - https://opengameart.org/content/rain-long-thunder
+   Original file: rain-thunder.ogg
+   License: CC0 1.0 (public domain)
+
+thunder_rumble_2.ogg / thunder_rumble_2.mp3  (16.0 s)
+   Source: "rain and thunders" by kindland - https://opengameart.org/content/rain-and-thunders
+   Original file: Dark_Rainy_Night(ambience).ogg
+   License: CC0 1.0 (public domain)
+
+thunder_rumble_3.ogg / thunder_rumble_3.mp3  (15.0 s)
+   Source: "rain and thunders" by kindland - https://opengameart.org/content/rain-and-thunders
+   Original file: Dark_Rainy_Night(ambience).ogg
+   License: CC0 1.0 (public domain)
+
+thunder_rumble_4.ogg / thunder_rumble_4.mp3  (16.0 s)
+   Source: "rain and thunders" by kindland - https://opengameart.org/content/rain-and-thunders
+   Original file: Dark_Rainy_Night(ambience).ogg
+   License: CC0 1.0 (public domain)
+
+== Ghost moan / wail ==
+ghost_moan_1.ogg / ghost_moan_1.mp3  (3.0 s)
+   Source: "Ghost Monster Voice Moaning & Growling" by qubodup - https://opengameart.org/content/ghost-monster-voice-moaning-growling
+   Original file: qubodup-GhostMoan01.wav
+   License: CC0 1.0 (public domain)
+
+ghost_moan_2.ogg / ghost_moan_2.mp3  (4.8 s)
+   Source: "Ghost Monster Voice Moaning & Growling" by qubodup - https://opengameart.org/content/ghost-monster-voice-moaning-growling
+   Original file: qubodup-GhostMoan02.wav
+   License: CC0 1.0 (public domain)
+
+ghost_moan_3.ogg / ghost_moan_3.mp3  (5.7 s)
+   Source: "Ghost Monster Voice Moaning & Growling" by qubodup - https://opengameart.org/content/ghost-monster-voice-moaning-growling
+   Original file: qubodup-GhostMoan03.wav
+   License: CC0 1.0 (public domain)
+
+ghost_moan_4.ogg / ghost_moan_4.mp3  (4.9 s)
+   Source: "Ghost Monster Voice Moaning & Growling" by qubodup - https://opengameart.org/content/ghost-monster-voice-moaning-growling
+   Original file: qubodup-GhostMoan04.wav
+   License: CC0 1.0 (public domain)
+
+ghost_wail_5.ogg / ghost_wail_5.mp3  (7.0 s)
+   Source: "Scary High-pitched Ghost" by Fupi - https://opengameart.org/content/scary-high-pitched-ghost
+   Original file: scaryhighpitchedghost.wav
+   License: CC0 1.0 (public domain)
+
+== Night wind and breeze ==
+wind_gust_1.ogg / wind_gust_1.mp3  (12.0 s)
+   Source: "Storm Arwen 2022" by Tsorthan Grove - https://opengameart.org/content/storm-arwen-2022
+   Original file: storm_arwen_2022.flac
+   License: CC0 1.0 (public domain)
+
+wind_gust_2.ogg / wind_gust_2.mp3  (12.0 s)
+   Source: "Storm Arwen 2022" by Tsorthan Grove - https://opengameart.org/content/storm-arwen-2022
+   Original file: storm_arwen_2022.flac
+   License: CC0 1.0 (public domain)
+
+wind_gust_3.ogg / wind_gust_3.mp3  (12.0 s)
+   Source: "Park ambiences" by Thimras - https://opengameart.org/content/park-ambiences
+   Original file: park_ambience_wind.wav
+   License: CC0 1.0 (public domain)
+
+wind_breeze_1.ogg / wind_breeze_1.mp3  (12.0 s)
+   Source: "Park ambiences" by Thimras - https://opengameart.org/content/park-ambiences
+   Original file: park_ambience_wind.wav
+   License: CC0 1.0 (public domain)
+
+wind_breeze_2.ogg / wind_breeze_2.mp3  (12.0 s)
+   Source: "Mild Wind Background Noise" by Bashar3A - https://opengameart.org/content/mild-wind-background-noise
+   Original file: wind background noise 2.wav
+   License: CC0 1.0 (public domain)
+
+== Cat ==
+cat_meow_1.ogg / cat_meow_1.mp3  (1.1 s)
+   Source: "Cat Purr & Meow" by Kerzoven - https://opengameart.org/content/cat-purr-meow
+   Original file: cat_mewfood.wav
+   License: CC0 1.0 (public domain)
+
+cat_meow_2.ogg / cat_meow_2.mp3  (2.0 s)
+   Source: "Cat Purr & Meow" by Kerzoven - https://opengameart.org/content/cat-purr-meow
+   Original file: cat_softmew.wav
+   License: CC0 1.0 (public domain)
+
+cat_meow_3.ogg / cat_meow_3.mp3  (1.4 s)
+   Source: "Cat Purr & Meow" by Kerzoven - https://opengameart.org/content/cat-purr-meow
+   Original file: cat_mewpurr.wav
+   License: CC0 1.0 (public domain)
+
+cat_meow_4.ogg / cat_meow_4.mp3  (2.4 s)
+   Source: "Cat Purr & Meow" by Kerzoven - https://opengameart.org/content/cat-purr-meow
+   Original file: cat_mewpurr2.wav
+   License: CC0 1.0 (public domain)
+
+cat_meow_5.ogg / cat_meow_5.mp3  (0.5 s)
+   Source: "Meow" by IgnasD - https://opengameart.org/content/meow
+   Original file: Meow.ogg
+   License: CC0 1.0 (public domain)
+
+== Crows ==
+crow_caw_1.ogg / crow_caw_1.mp3  (0.6 s)
+   Source: "Crow caw" by zeroisnotnull - https://opengameart.org/content/crow-caw
+   Original file: crow_caw.wav
+   License: CC0 1.0 (public domain)
+
+crow_caw_2.ogg / crow_caw_2.mp3  (2.6 s)
+   Source: "Crows singing" by IgnasD - https://opengameart.org/content/crows-singing
+   Original file: Crows.ogg
+   License: CC0 1.0 (public domain)
+
+crow_caw_3.ogg / crow_caw_3.mp3  (1.3 s)
+   Source: "Crows singing" by IgnasD - https://opengameart.org/content/crows-singing
+   Original file: Crows.ogg
+   License: CC0 1.0 (public domain)
+
+== crows ==
+crows_flock_4.ogg / crows_flock_4.mp3  (9.3 s)
+   Source: "Crows singing" by IgnasD - https://opengameart.org/content/crows-singing
+   Original file: Crows.ogg
+   License: CC0 1.0 (public domain)
+
+== Bats ==
+bat_screech_1.ogg / bat_screech_1.mp3  (1.3 s)
+   Source: "Bat Screeches" by AntumDeluge - https://opengameart.org/content/bat-screeches
+   Original file: bat_01.flac
+   License: CC0 1.0 (public domain)
+   Note: Uploader notes it is extracted from a recording by polymorpheva, noise removed.
+
+bat_screech_2.ogg / bat_screech_2.mp3  (1.8 s)
+   Source: "Bat Screeches" by AntumDeluge - https://opengameart.org/content/bat-screeches
+   Original file: bat_02.flac
+   License: CC0 1.0 (public domain)
+   Note: Uploader notes it is extracted from a recording by polymorpheva, noise removed.
+
+bat_screech_3.ogg / bat_screech_3.mp3  (1.3 s)
+   Source: "Bat Screeches" by AntumDeluge - https://opengameart.org/content/bat-screeches
+   Original file: bat_03.flac
+   License: CC0 1.0 (public domain)
+   Note: Uploader notes it is extracted from a recording by polymorpheva, noise removed.
+
+== Wings flapping ==
+wings_flap_1.ogg / wings_flap_1.mp3  (2.6 s)
+   Source: "Large Wings Flap" by AntumDeluge - https://opengameart.org/content/large-wings-flap
+   Original file: wings_flap_large.flac
+   License: CC0 1.0 (public domain)
+   Note: Uploader notes it is based on a chop sound by dave.des.
+
+wings_flap_2.ogg / wings_flap_2.mp3  (2.0 s)
+   Source: "Dragon Flap" by VishwaJai - https://opengameart.org/content/dragon-flap-0
+   Original file: dragonflap.wav
+   License: CC0 1.0 (public domain)
+
+wings_flap_3.ogg / wings_flap_3.mp3  (1.9 s)
+   Source: "Misc SFX Pack" by Timopy - https://opengameart.org/content/misc-sfx-pack
+   Original file: FlappyNoise1.ogg
+   License: CC0 1.0 (public domain)
+
+wings_flap_4.ogg / wings_flap_4.mp3  (1.9 s)
+   Source: "Misc SFX Pack" by Timopy - https://opengameart.org/content/misc-sfx-pack
+   Original file: FlappyNoise2.ogg
+   License: CC0 1.0 (public domain)
+
+== Creaking gate and fence ==
+gate_creak_1.ogg / gate_creak_1.mp3  (4.3 s)
+   Source: "Creaky Door Hinge Spooky" by w.forster.1@gmail.com - https://opengameart.org/content/creaky-door-hinge-spooky
+   Original file: creaky_door_hinge.wav
+   License: CC0 1.0 (public domain)
+
+gate_creak_2.ogg / gate_creak_2.mp3  (6.4 s)
+   Source: "Tree Creaking" by AntumDeluge - https://opengameart.org/content/tree-creaking
+   Original file: tree_creak.flac
+   License: CC0 1.0 (public domain)
+   Note: Uploader notes it is a cleaned-up recording by Department64.
+
+gate_creak_3.ogg / gate_creak_3.mp3  (0.6 s)
+   Source: "50 RPG sound effects" by Kenney - https://opengameart.org/content/50-rpg-sound-effects
+   Original file: creak1.ogg
+   License: CC0 1.0 (public domain)
+   Note: Kenney (kenney.nl) pack, mirrored by Kenney on opengameart.org.
+
+gate_creak_4.ogg / gate_creak_4.mp3  (0.8 s)
+   Source: "50 RPG sound effects" by Kenney - https://opengameart.org/content/50-rpg-sound-effects
+   Original file: creak2.ogg
+   License: CC0 1.0 (public domain)
+   Note: Kenney (kenney.nl) pack, mirrored by Kenney on opengameart.org.
+
+fence_creak_5.ogg / fence_creak_5.mp3  (0.4 s)
+   Source: "100 CC0 metal and wood SFX" by rubberduck - https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+   Original file: wood_squeak_01.ogg
+   License: CC0 1.0 (public domain)
+
+== Dirt digging ==
+dig_dirt_1.ogg / dig_dirt_1.mp3  (0.8 s)
+   Source: "Shovel Sound" by themightyglider - https://opengameart.org/content/shovel-sound
+   Original file: shovel_0.ogg
+   License: CC0 1.0 (public domain)
+   Note: Uploader notes it is derived from Freesound sound #503672 by RavenWolfProds.
+
+dig_dirt_2.ogg / dig_dirt_2.mp3  (0.7 s)
+   Source: "Different steps on wood, stone, leaves, gravel and mud" by TinyWorlds - https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud
+   Original file: gravel.ogg
+   License: CC0 1.0 (public domain)
+
+dig_dirt_3.ogg / dig_dirt_3.mp3  (0.4 s)
+   Source: "100 CC0 SFX #2" by rubberduck - https://opengameart.org/content/100-cc0-sfx-2
+   Original file: sfx100v2_stones_01.ogg
+   License: CC0 1.0 (public domain)
+
+dig_dirt_4.ogg / dig_dirt_4.mp3  (0.4 s)
+   Source: "100 CC0 SFX #2" by rubberduck - https://opengameart.org/content/100-cc0-sfx-2
+   Original file: sfx100v2_stones_02.ogg
+   License: CC0 1.0 (public domain)
+
+== Earth breaking ==
+earth_break_1.ogg / earth_break_1.mp3  (0.6 s)
+   Source: "5 break, crunch impacts" by Independent.nu - https://opengameart.org/content/5-break-crunch-impacts
+   Original file: impactcrunch01.mp3.flac
+   License: CC0 1.0 (public domain)
+
+earth_break_2.ogg / earth_break_2.mp3  (1.1 s)
+   Source: "5 break, crunch impacts" by Independent.nu - https://opengameart.org/content/5-break-crunch-impacts
+   Original file: impactcrunch05.mp3.flac
+   License: CC0 1.0 (public domain)
+
+earth_break_3.ogg / earth_break_3.mp3  (0.5 s)
+   Source: "75 CC0 breaking / falling / hit sfx" by rubberduck - https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+   Original file: bfh1_rock_breaking_01.ogg
+   License: CC0 1.0 (public domain)
+
+earth_break_4.ogg / earth_break_4.mp3  (4.0 s)
+   Source: "Cave In" by StarNinjas - https://opengameart.org/content/cave-in
+   Original file: cave_in_-_starninjas_0.ogg
+   License: CC0 1.0 (public domain)
+   Note: Foley: lentils poured into a pot, slowed down.
+
+== Rumbling ground ==
+ground_rumble_1.ogg / ground_rumble_1.mp3  (8.0 s)
+   Source: "Sound Effects Pack" by OwlishMedia - https://opengameart.org/content/sound-effects-pack
+   Original file: earthquake.wav
+   License: CC0 1.0 (public domain)
+
+ground_rumble_2.ogg / ground_rumble_2.mp3  (6.0 s)
+   Source: "Sound Effects Pack" by OwlishMedia - https://opengameart.org/content/sound-effects-pack
+   Original file: earthquake.wav
+   License: CC0 1.0 (public domain)
+
+ground_rumble_3.ogg / ground_rumble_3.mp3  (19.1 s)
+   Source: "rumble fx" by cinameng - https://opengameart.org/content/rumble-fx
+   Original file: rumble.wav
+   License: CC0 1.0 (public domain)
+
+ground_rumble_4.ogg / ground_rumble_4.mp3  (5.0 s)
+   Source: "Earthquake and Open sesame" by mieki256 - https://opengameart.org/content/earthquake-and-open-sesame
+   Original file: shake.flac
+   License: CC0 1.0 (public domain)
+
+== Claws scraping ==
+claw_scrape_1.ogg / claw_scrape_1.mp3  (1.1 s)
+   Source: "Scrapes" by AntumDeluge - https://opengameart.org/content/scrapes
+   Original file: scrape-1.wav
+   License: CC0 1.0 (public domain)
+
+claw_scrape_2.ogg / claw_scrape_2.mp3  (1.4 s)
+   Source: "Scrapes" by AntumDeluge - https://opengameart.org/content/scrapes
+   Original file: scrape-3.wav
+   License: CC0 1.0 (public domain)
+
+claw_scrape_3.ogg / claw_scrape_3.mp3  (1.6 s)
+   Source: "Scrapes" by AntumDeluge - https://opengameart.org/content/scrapes
+   Original file: scrape-5.wav
+   License: CC0 1.0 (public domain)
+
+claw_scrape_4.ogg / claw_scrape_4.mp3  (1.3 s)
+   Source: "Scrapes" by AntumDeluge - https://opengameart.org/content/scrapes
+   Original file: scrape-7.wav
+   License: CC0 1.0 (public domain)
+
+claw_scrape_5.ogg / claw_scrape_5.mp3  (0.7 s)
+   Source: "Sound Effects Pack" by OwlishMedia - https://opengameart.org/content/sound-effects-pack
+   Original file: scrape2.wav
+   License: CC0 1.0 (public domain)
+
+== Zombie groans and moans ==
+zombie_groan_1.ogg / zombie_groan_1.mp3  (2.1 s)
+   Source: "Zombie Moans 01 - By EmoPreben" by EmoPreben - https://opengameart.org/content/zombie-moans-01-by-emopreben
+   Original file: ZombieMoans - Track 5 - ZombieMoan1.wav
+   License: CC0 1.0 (public domain)
+
+zombie_groan_2.ogg / zombie_groan_2.mp3  (1.9 s)
+   Source: "Zombie Moans 01 - By EmoPreben" by EmoPreben - https://opengameart.org/content/zombie-moans-01-by-emopreben
+   Original file: ZombieMoans - Track 6 - ZombieMoan2.wav
+   License: CC0 1.0 (public domain)
+
+zombie_groan_3.ogg / zombie_groan_3.mp3  (2.3 s)
+   Source: "Undead Moans" by AntumDeluge - https://opengameart.org/content/undead-moans
+   Original file: undead-1.ogg
+   License: CC0 1.0 (public domain)
+
+zombie_groan_4.ogg / zombie_groan_4.mp3  (2.8 s)
+   Source: "Zombie moans" by Darsycho - https://opengameart.org/content/zombie-moans
+   Original file: darsycho__zombie-moans_0.ogg
+   License: CC0 1.0 (public domain)
+
+zombie_groan_5.ogg / zombie_groan_5.mp3  (2.4 s)
+   Source: "Hungry ghoul" by Darsycho - https://opengameart.org/content/hungry-ghoul
+   Original file: hungry-ghoul_0.ogg
+   License: CC0 1.0 (public domain)
+
+== Cloth tug ==
+cloth_tug_1.ogg / cloth_tug_1.mp3  (0.6 s)
+   Source: "50 RPG sound effects" by Kenney - https://opengameart.org/content/50-rpg-sound-effects
+   Original file: cloth1.ogg
+   License: CC0 1.0 (public domain)
+   Note: Kenney (kenney.nl) pack, mirrored by Kenney on opengameart.org.
+
+cloth_tug_2.ogg / cloth_tug_2.mp3  (0.4 s)
+   Source: "50 RPG sound effects" by Kenney - https://opengameart.org/content/50-rpg-sound-effects
+   Original file: cloth2.ogg
+   License: CC0 1.0 (public domain)
+   Note: Kenney (kenney.nl) pack, mirrored by Kenney on opengameart.org.
+
+cloth_tug_3.ogg / cloth_tug_3.mp3  (0.5 s)
+   Source: "50 RPG sound effects" by Kenney - https://opengameart.org/content/50-rpg-sound-effects
+   Original file: cloth3.ogg
+   License: CC0 1.0 (public domain)
+   Note: Kenney (kenney.nl) pack, mirrored by Kenney on opengameart.org.
+
+cloth_tug_4.ogg / cloth_tug_4.mp3  (1.1 s)
+   Source: "Sound Effects Pack" by OwlishMedia - https://opengameart.org/content/sound-effects-pack
+   Original file: 320144__owlstorm__blanket-movement-6.wav
+   License: CC0 1.0 (public domain)
+
+== Cartoon pops and boings (tappable props) ==
+toon_pop_1.ogg / toon_pop_1.mp3  (0.2 s)
+   Source: "Pop sounds" by cogitollc - https://opengameart.org/content/pop-sounds
+   Original file: pop1.ogg
+   License: CC0 1.0 (public domain)
+
+toon_pop_2.ogg / toon_pop_2.mp3  (0.1 s)
+   Source: "Pop sounds" by cogitollc - https://opengameart.org/content/pop-sounds
+   Original file: pop5.ogg
+   License: CC0 1.0 (public domain)
+
+toon_pop_3.ogg / toon_pop_3.mp3  (0.6 s)
+   Source: "Balloon Sounds" by AntumDeluge - https://opengameart.org/content/balloon-sounds
+   Original file: balloon_pop.flac
+   License: CC0 1.0 (public domain)
+
+toon_boing_1.ogg / toon_boing_1.mp3  (1.9 s)
+   Source: "Spring sounds" by bart - https://opengameart.org/content/spring-sounds
+   Original file: door spring - Region #1.wav
+   License: CC0 1.0 (public domain)
+
+toon_boing_2.ogg / toon_boing_2.mp3  (2.0 s)
+   Source: "Spring sounds" by bart - https://opengameart.org/content/spring-sounds
+   Original file: door spring - Region #2.wav
+   License: CC0 1.0 (public domain)
+
+toon_boing_3.ogg / toon_boing_3.mp3  (3.4 s)
+   Source: "BOING!" by Aeva - https://opengameart.org/content/boing
+   Original file: boing.flac
+   License: CC0 1.0 (public domain)
+   Note: Synthesized by the author on a hardware synthesizer (cartoon prop sound).
+
+toon_squeak_4.ogg / toon_squeak_4.mp3  (0.8 s)
+   Source: "Squeak toy sounds" by bart - https://opengameart.org/content/squeak-toy-sounds
+   Original file: squeak toy - squeak1.wav
+   License: CC0 1.0 (public domain)
