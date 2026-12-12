@@ -1,4 +1,4 @@
-// Dead Ball cartoon zombie renderer, ¾ view.
+// Rotball cartoon zombie renderer, ¾ view.
 // drawZombie(ctx, x, y, size, o): (x,y) = feet on the ground, size = on-screen height in px of a standing QB.
 // o = {team:STYLE, body:'line'|'wr'|'qb'|'rb', view:'front'|'back'|'side', flip:bool, phase:rad, speed:0..1,
 //      look:{skin:hex, hair:{c,s}} (optional), prop:'bone' (optional),

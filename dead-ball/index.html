@@ -287,9 +287,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.3"></script>
+<script src="models.js?v=0.14.4"></script>
 <script>
-const VERSION='0.14.3';
+const VERSION='0.14.4';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -426,7 +426,7 @@ function audioInit(){annUnlock();
 function noiseBuf(dur){const n=Math.max(1,Math.floor(AC.sampleRate*dur)),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b;}
 function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec);}
 // ===== recorded sound clips (sounds/*.mp3); synthesized sounds are the fallback =====
-const SND={groups:{hit:6,splat:6,burst:2,bone:7,groan:9,grunt:8,snarl:5,chomp:6,chew:4,swallow:2,brains:1,laugh:1,quip:6,halfq:4,ooh:2,aww:2,boo:2,yeah:2,eww:2,gogo:1,chant_brains:1,chant_def:1,laughc:1,cheer_td:0,cheer_small:0,crowd_amb:0,applause:0,ghost:5,ahem:3,anthem:0,finale:0},raw:{},buf:{},bags:{},last:{}};
+const SND={groups:{hit:6,splat:6,burst:2,bone:7,groan:9,grunt:8,snarl:5,chomp:6,chew:4,swallow:2,brains:1,laugh:1,ooh:2,aww:2,boo:2,yeah:2,eww:2,gogo:1,chant_brains:1,chant_def:1,laughc:1,cheer_td:0,cheer_small:0,crowd_amb:0,applause:0,ghost:5,ahem:3,anthem:0,finale:0},raw:{},buf:{},bags:{},last:{}};
 function sndNames(){const L=[];for(const k in SND.groups){const n=SND.groups[k];if(n)for(let i=1;i<=n;i++)L.push(k+i);else L.push(k);}return L;}
 for(const n of sndNames())fetch('sounds/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){SND.raw[n]=b;decodeSnd(n);}}).catch(()=>{});
 function decodeSnd(n){if(!AC||!SND.raw[n]||SND.buf[n])return;const b=SND.raw[n];SND.raw[n]=null;
@@ -903,12 +903,8 @@ const screenAud={mode:null,quip:false};
 function screenSound(kind){if(music.el&&kind&&!music.el.src.endsWith('music/'+settings.music+'.mp3'))music.el.removeAttribute('src');djClear();                 // called on entering the title or halftime screen, and again on the first tap
   if(screenAud.mode!==kind){screenAud.mode=kind;screenAud.quip=false;}
   if(!sfx.ok())return;musicPlay();
-  if(!screenAud.quip&&settings.ann!==false){screenAud.quip=true;const k=kind;
-    const go=(tries)=>{if(screenAud.mode!==k||!sfx.ok())return;
-      if(ANN.cur||now_s()<ANN.busyUntil){if(tries<15)setTimeout(()=>go(tries+1),400);return;}   // wait for the announcer to finish
-      const src=playS('quip',1.25);
-      if(src&&src.buffer){ANN.quipSrc=src;ANN.busyUntil=now_s()+src.buffer.duration+0.2;musicDuck(true);setTimeout(()=>musicDuck(false),src.buffer.duration*1000+150);}};
-    setTimeout(()=>go(0),1200);}}
+  // the vampire's title quips (sounds/quip1-6) were recorded under the old name and say "Dead Ball", so they no longer play
+}
 function screenLeave(){screenAud.mode=null;annQuipStop();}   // music keeps playing; musicUpdate silences it during live plays
 function cycleMusic(d){const ids=[...TRACKS.map(t=>t.id),'off'];settings.music=ids[(ids.indexOf(settings.music)+(d||1)+ids.length)%ids.length];
   store.set('rotball_settings',settings);if(settings.music==='off')musicStop();else musicPlay();}
@@ -2664,7 +2660,7 @@ function clawPlayer(a,b,sx,sy,ss,u){
 // of possession). The winner celebrates, his fans roar, the vampire calls it, and the knockout gets a Claw Cam replay.
 const BRAWL_LINES={start:['Uh oh! We have a fight!','A brawl breaks out after the whistle!',"They're throwing hands! And sometimes the hands come off!",'Somebody stop them! Actually, don\'t.'],
   ko:["That's a knockout! Here come the bats!","He's out cold! The winner is soaking it in."],
-  color:['The crowd loves it. The league office does not.',"That's the most exercise he's had in two hundred years.","I'd say he got what he deserved, but I don't know what he did.",'Now that is what I call a dead ball foul.']};
+  color:['The crowd loves it. The league office does not.',"That's the most exercise he's had in two hundred years.","I'd say he got what he deserved, but I don't know what he did."]};
 let lastBrawl=-9;
 function brawlCheck(){                              // once per play, half a second after the whistle
   const P=G.play;if(!P||P.brawlChecked||G.brawl)return;P.brawlChecked=1;
@@ -3070,14 +3066,14 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.3"></script>
-<script src="halftime.js?v=0.14.3"></script>
-<script src="ceremony.js?v=0.14.3"></script>
-<script src="season.js?v=0.14.3"></script>
-<script src="yard.js?v=0.14.3"></script>
-<script src="altar.js?v=0.14.3"></script>
-<script src="book.js?v=0.14.3"></script>
-<script src="playbook.js?v=0.14.3"></script>
-<script src="wide.js?v=0.14.3"></script>
+<script src="field.js?v=0.14.4"></script>
+<script src="halftime.js?v=0.14.4"></script>
+<script src="ceremony.js?v=0.14.4"></script>
+<script src="season.js?v=0.14.4"></script>
+<script src="yard.js?v=0.14.4"></script>
+<script src="altar.js?v=0.14.4"></script>
+<script src="book.js?v=0.14.4"></script>
+<script src="playbook.js?v=0.14.4"></script>
+<script src="wide.js?v=0.14.4"></script>
 </body>
 </html>

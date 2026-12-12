@@ -54,7 +54,7 @@ Generated with the Kokoro text-to-speech model (Apache 2.0). Re-encoded to 32 kb
 | "Free Crowd Cheering Sounds" by Gregor Quendel | CC-BY 4.0 | Checked on the author's itch.io page; credit required |
 | "ZombiePackSFX 2" and "ZombiePackSFX 3" by colodical, opengameart.org | CC-BY 3.0 as credited | To confirm; credit required |
 | "Zombies Sound Pack" by artisticdude; "Monster Sound Effects Pack" by Ogrebane; "37 hits/punches", "8 wet squish, slurp impacts" and "5 break, crunch impacts" by Independent.nu; "Squish Sound Effects" by EZduzziteh; "Deep Bone Crack/Break SFX" by Zane Little Music; "7 Eating Crunches" by starninjas; "Applause in a large hall or church" by eXpl0it3r (all opengameart.org) | CC0 as credited | To confirm one by one |
-| `quip1-6`, `halfq1-4`, `brains1`, `chant_brains1`, `chant_def1`, `gogo1`, `yeah1-2`, `boo1-2`, `ooh1-2`, `aww1-2`, `eww1-2`, `laughc1`, `laugh1` | Unknown | Source not recorded: find the source or replace before a paid release |
+| `quip1-6`, `halfq1-4` (not played since 0.14.4: they say the old name), `brains1`, `chant_brains1`, `chant_def1`, `gogo1`, `yeah1-2`, `boo1-2`, `ooh1-2`, `aww1-2`, `eww1-2`, `laughc1`, `laugh1` | Unknown | Source not recorded: find the source or replace before a paid release |
 
 | `chew1-4`, `swallow1-2` | Original, made for Rotball | Synthesized from scratch by `tools/make_sfx.py` (no samples) |
 | `ghost1-5` | Original, made for Rotball | Synthesized from scratch by `tools/make_ghost.py` (no samples) |
