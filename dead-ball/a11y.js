@@ -39,10 +39,10 @@ const css=document.createElement('style');css.id='a11yCSS';css.textContent=`
 #a11yBtns{position:absolute;right:6px;top:8px;display:flex;flex-direction:column;gap:8px}
 #a11yBtns .ab{pointer-events:auto;width:54px;height:54px;border-radius:50%;background:rgba(20,30,15,.88);border:2px solid #9dff57;color:#fff;font:bold 30px 'Roboto Condensed',Arial;display:none;align-items:center;justify-content:center;cursor:pointer;user-select:none;touch-action:manipulation}
 #a11yBtns .ab.on{display:flex}#a11yBtns .ab.lit{background:#9dff57;color:#111}
-#a11yScr .panel{width:600px;max-height:1060px;padding:10px 18px}
+#a11yScr .panel{width:640px;max-height:1060px;padding:10px 18px}
 #a11yNote{font:22px 'Roboto Condensed',Arial;color:#dbe6cf;margin:-4px 0 8px;text-align:center;max-width:620px;min-height:28px}
-#a11yMenu .mi{font-size:25px;padding:2px 16px;text-align:left;display:flex;justify-content:space-between;gap:16px}
-#a11yMenu .mi .kk{font-family:Arial;font-weight:bold;font-size:20px;letter-spacing:0;color:#151a12;background:#e9efe0;border-radius:6px;padding:1px 9px;box-shadow:0 2px 0 #7f8a74;align-self:center;white-space:nowrap}
+#a11yMenu .mi{font-size:34px;padding:6px 18px;text-align:left;display:flex;justify-content:space-between;gap:16px}
+#a11yMenu .mi .kk{font-family:Arial;font-weight:bold;font-size:25px;letter-spacing:0;color:#151a12;background:#e9efe0;border-radius:6px;padding:1px 9px;box-shadow:0 2px 0 #7f8a74;align-self:center;white-space:nowrap}
 #a11yMenu .mi{flex-wrap:wrap}#a11yMenu .mi .sub{flex-basis:100%;text-align:left}#a11yMenu .mi.plain .sub{text-align:center}
 #a11yMenu .mi .kk{max-width:62%;white-space:normal;text-align:center}
 #a11yMenu .mi.plain{justify-content:center;text-align:center}
@@ -52,7 +52,7 @@ body.ts1 .panel table,body.ts1 .sn-tbl{font-size:25px}body.ts2 .panel table,body
 body.ts1 .card .d{font-size:24px}body.ts2 .card .d{font-size:27px}body.ts1 .card .n{font-size:33px}body.ts2 .card .n{font-size:36px}
 body.ts1 .pchint,body.ts1 .pcsit,body.ts1 .hint,body.ts1 #keysNote,body.ts1 #benchNote,body.ts1 #a11yNote,body.ts1 .sn-line,body.ts1 .sn-verdict,body.ts1 .sn-bio,body.ts1 .sn-scores,body.ts1 .stats,body.ts1 .sub2{font-size:26px}
 body.ts2 .pchint,body.ts2 .pcsit,body.ts2 .hint,body.ts2 #keysNote,body.ts2 #benchNote,body.ts2 #a11yNote,body.ts2 .sn-line,body.ts2 .sn-verdict,body.ts2 .sn-bio,body.ts2 .sn-scores,body.ts2 .stats,body.ts2 .sub2{font-size:30px}
-body.ts1 #a11yMenu .mi{font-size:28px}body.ts2 #a11yMenu .mi{font-size:31px}body.ts1 #keysMenu .mi{font-size:28px}body.ts2 #keysMenu .mi{font-size:30px}
+body.ts1 #a11yMenu .mi{font-size:38px}body.ts2 #a11yMenu .mi{font-size:42px}body.ts1 #a11yMenu .mi .kk{font-size:28px}body.ts2 #a11yMenu .mi .kk{font-size:31px}body.ts1 #keysMenu .mi{font-size:28px}body.ts2 #keysMenu .mi{font-size:30px}
 body.ts1 #a11yUi .cap{font-size:28px}body.ts2 #a11yUi .cap{font-size:33px}body.ts1 #a11yTip{font-size:23px;max-width:470px}body.ts2 #a11yTip{font-size:27px;max-width:540px}
 body.easy #wrap,body.easy #wrap *:not(.logo),body.easy #a11yUi *{font-family:'Roboto Condensed',Arial,sans-serif!important;letter-spacing:0!important}
 body.easy #wrap .mi,body.easy #wrap .big,body.easy #wrap .logo,body.easy #wrap .pchead,body.easy #wrap h1,body.easy #wrap h2{font-weight:700!important}
