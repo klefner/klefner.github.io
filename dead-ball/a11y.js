@@ -2,11 +2,11 @@
 // Tool tips: a pop-up box on every screen that explains, in a few plain words, what each part of the screen does.
 //   It opens by itself the first time a screen has something you haven't seen explained; ← → (or the arrows in the box)
 //   step through the rest, ✕ / Esc / a click elsewhere closes it, and it fades away on its own after a few seconds.
-//   The ? button (or the ? key) shows every tip for the screen again. Settings > Tool tips turns all of it off.
-// Accessibility (Settings > Accessibility): text size, an easy-read font, colour-blind filters, a magnifier, captions for
+//   The ? button (or the ? key) shows every tip for the screen again. Settings > Help & Captions > Tool tips turns it off.
+// Accessibility, spread over the Settings pages (Game, Controls, Sound, Screen, Help & Captions): text size, an easy-read font, colour-blind filters, a magnifier, captions for
 // voices, sounds and music (with the side a sound comes from), sound lights at the screen edge, mono sound, separate
 // volumes, slower game speed, a longer or no play clock, tap-to-skip shows, and a calm screen (no shaking or flashing).
-// Splatter (Settings): red blood, green slime or none. Everything is saved with the other settings.
+// Splatter (Settings > Game): red blood, green slime or none. Everything is saved with the other settings.
 'use strict';
 const A11Y=(function(){
 const POKI=!!window.ROTBALL_POKI;
@@ -43,7 +43,8 @@ const css=document.createElement('style');css.id='a11yCSS';css.textContent=`
 #a11yNote{font:22px 'Roboto Condensed',Arial;color:#dbe6cf;margin:-4px 0 8px;text-align:center;max-width:620px;min-height:28px}
 #a11yMenu .mi{font-size:25px;padding:2px 16px;text-align:left;display:flex;justify-content:space-between;gap:16px}
 #a11yMenu .mi .kk{font-family:Arial;font-weight:bold;font-size:20px;letter-spacing:0;color:#151a12;background:#e9efe0;border-radius:6px;padding:1px 9px;box-shadow:0 2px 0 #7f8a74;align-self:center;white-space:nowrap}
-#a11yMenu .mi.hdr{opacity:1;background:none;border:none;color:#f3c34b;font-size:24px;padding:8px 4px 0;cursor:default;box-shadow:none}
+#a11yMenu .mi{flex-wrap:wrap}#a11yMenu .mi .sub{flex-basis:100%;text-align:left}#a11yMenu .mi.plain .sub{text-align:center}
+#a11yMenu .mi .kk{max-width:62%;white-space:normal;text-align:center}
 #a11yMenu .mi.plain{justify-content:center;text-align:center}
 body.ts1 .mi .sub{font-size:28px}body.ts2 .mi .sub{font-size:31px}
 body.ts1 .panel p,body.ts1 .panel li{font-size:29px}body.ts2 .panel p,body.ts2 .panel li{font-size:33px}
@@ -161,6 +162,13 @@ function say(text,voice){cap('say',text,null,voice==='color'?'color':'pbp');}
 const TO={on:false,ret:0,m:new Map(),moan:1,bub:[]};
 const TT={open:false,list:[],i:0,key:null,pend:0,life:0,hover:false,all:false,avail:0,availT:0,fading:false};
 const strip=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+// which hints to show: whatever the player used last (a finger, or a keyboard and mouse); before that, the kind of screen
+const DEV={last:null};
+addEventListener('pointerdown',e=>{DEV.last=e.pointerType==='touch'||e.pointerType==='pen'?'touch':'kbm';},true);
+addEventListener('keydown',e=>{if(!/^(Shift|Control|Alt|Meta)/.test(e.code))DEV.last='kbm';},true);
+const touchDev=()=>DEV.last?DEV.last==='touch':(typeof touchOn!=='undefined'&&!!touchOn);
+const D=(kbm,tch)=>()=>touchDev()?(typeof tch==='function'?tch():tch):(typeof kbm==='function'?kbm():kbm);   // a tip with a keyboard-and-mouse wording and a touch wording
+const kn=id=>{try{return keyName(keyBinds()[id][0]);}catch(e){return {act:'Space',sprint:'Shift',skill:'R',switch:'Tab'}[id]||id;}};
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36);};
 // menu buttons, matched by their words (label + small text)
 const MENU_TIPS=[
@@ -168,25 +176,29 @@ const MENU_TIPS=[
   [/^Season\b/,'Coach your team through a whole season. Win games, earn Bones, build your team.'],
   [/^Continue\b(?! later)/,'Pick up where you left off.'],
   [/^How to Play/,'The rules and the controls.'],
-  [/^Settings/,'Sound, controls, tool tips, accessibility and more.'],
+  [/^Settings/,'Sound, controls, tool tips, text size, colors and more.'],
+  [/^Game match length/,'How long a game lasts, how tough it is, splatter and replays.'],
+  [/^Controls simple or pro/,'Simple or Pro controls, your keys, a slower game and a longer play clock.'],
+  [/^Sound music, announcer/,'Music, the announcer and how loud everything is.'],
+  [/^Screen text size/,'Bigger text, easier colors, a magnifier and a calmer screen.'],
+  [/^Help & Captions/,'Tool tips, coaching tips, and captions for what you hear.'],
   [/^Exit Game/,'Close the game.'],
-  [/^Match:/,'How long a game lasts. Quick is 2 halves, Classic is 4 quarters.'],
+  [/^Match\b/,'How long a game lasts. Quick is 2 halves, Classic is 4 quarters.'],
   [/^Difficulty/,'How tough the other team plays.'],
-  [/^Controls:/,'Simple: one button throws to the open player. Pro: you pick each receiver and switch players yourself.'],
+  [/^Controls (Simple|Pro)/,'Simple: one button throws to the open player. Pro: you pick each receiver and switch players yourself.'],
   [/^Coaching tips/,'Hints on the field during your first plays.'],
   [/^Tool tips/,'These pop-up boxes. Turn them off once you know your way around.'],
   [/^Splatter/,POKI?'Slime shows green goo when zombies get hit. Off shows none.':'Gory shows red blood, Slime shows green goo, Off shows none.'],
-  [/^Accessibility/,'Bigger text, color help, captions, a magnifier, slower play and more.'],
-  [/^Keyboard Keys/,'Change which key does what.'],
-  [/^Sound:/,'All game sound on or off.'],
+  [/^Keyboard Keys/,D('Change which key does what.','Change which key does what, if you play with a keyboard.')],
+  [/^Sound (On|Off)$/,'All game sound on or off.'],
   [/^Announcer/,'The spooky voice that calls the game.'],
-  [/^Music:/,'Pick a song, or turn the music off.'],
+  [/^Music (?!volume)/,'Pick a song, or turn the music off.'],
   [/^Halftime subtitles/,'Show the words of the halftime songs.'],
   [/^Claw Cam/,'Slow-motion replays of the nastiest hits.'],
   [/^Text size/,'Makes the words on menus and screens bigger.'],
   [/^Easy-read font/,'Swaps the spooky letters for plain, bold ones that are easier to read.'],
   [/^Color help/,'Changes the colors so they are easier to tell apart if you are color-blind. High contrast makes everything bolder.'],
-  [/^Magnifier/,'Zooms in where your mouse or finger is. During a play it brings the camera closer. The Z key or the magnifier button turns it on and off.'],
+  [/^Magnifier/,D('Zooms in where your mouse is. During a play it brings the camera closer. Press Z (or click the magnifier button) to turn it on and off, and + or - to zoom more or less.','Zooms in where your finger is. During a play it brings the camera closer. Tap the magnifier button to turn it on and off.')],
   [/^Captions/,'Shows the announcer\'s words, and if you like the sounds and music too, written under the scoreboard.'],
   [/^Sound lights/,'Lights up the left or right edge of the screen when a sound comes from that side.'],
   [/^Mono sound/,'Plays everything in both ears. Good for one earbud or hearing in one ear.'],
@@ -195,9 +207,10 @@ const MENU_TIPS=[
   [/^Effects volume/,'How loud hits, crowds and other sounds are.'],
   [/^Game speed/,'Slows down the action on the field so you have more time to react.'],
   [/^Play clock/,'How long you get to pick a play. Off means take all the time you need.'],
-  [/^Skip shows/,'Hold: hold the skip box to skip a show. Tap: one tap skips it.'],
+  [/^Skip shows/,D('Hold: hold the mouse on the skip box, or hold Space, to skip a show. Tap: one click or one press of Space skips it.','Hold: hold your finger on the skip box to skip a show. Tap: one tap skips it.')],
   [/^Calm screen/,'No screen shaking and no bright flashes.'],
-  [/^Reset accessibility/,'Puts every accessibility setting back to how it started.'],
+  [/^Reset this page/,'Puts everything on this page back to how it started.'],
+  [/^Reset Season Career|^Bury this career/,'Start your Season career over. Pick it twice to be sure.'],
   [/^Resume/,'Back to the game.'],
   [/^The Coffin Corner/,'Swap tired or broken zombies with ones from the bench.'],
   [/^Save & Quit/,'Save this game and leave. Pick Continue on the title screen to come back.'],
@@ -205,7 +218,7 @@ const MENU_TIPS=[
   [/^Quit without Saving/,'Leave this game without saving it.'],
   [/^Play Again/,'Play another game.'],
   [/^(Main Menu|Back to Title)/,'Back to the title screen.'],
-  [/^Run up|^Run down|^Run left|^Run right|^Dive|^Sprint$|^Skill$|^Switch player|^Throw to receiver/,'Click an action, then press the key you want for it.'],
+  [/^Run up|^Run down|^Run left|^Run right|^Dive|^Sprint$|^Skill$|^Switch player|^Throw to receiver/,D('Click an action, then press the key you want for it.','Tap an action, then press the key you want for it on your keyboard.')],
   [/^Key hints/,'Shows your keys next to your player during a play.'],
   [/^Reset to Default Keys/,'Puts every key back to how it started.'],
   [/^Start My Career/,'Start your own team and play a full season.'],
@@ -230,10 +243,10 @@ const MENU_TIPS=[
 // parts of a screen, found by CSS selector in the open overlay
 const SEL_TIPS=[
   ['#rec','Your wins and losses so far.'],
-  ['#keysNote','Pick an action, then press the new key for it. Esc cancels.'],
-  ['#cards .card','A play you can call. Click it, or press its number.'],
+  ['#keysNote',D('Pick an action, then press the new key for it. Esc cancels.','Pick an action, then press the new key for it on your keyboard.')],
+  ['#cards .card',D('A play you can call. Click it, or press its number.','A play you can call. Tap it.')],
   ['.pctimer',()=>settings.clock===0?'The play clock is off, so take your time.':'The play clock. Pick before it runs out, or the highlighted play is picked for you.'],
-  ['#pcbar','Your keys for this play. They light up when you can use them.'],
+  ['#pcbar',D('Your keys for this play. They light up when you can use them.','Your buttons for this play. They light up when you can use them.')],
   ['.pcsit','What is happening and what you need on this play.'],
   ['.sn-head','The week, your record and your Bones (the money you spend).'],
   ['.sn-card','Your team and this week\'s opponent. Higher Team Power means a stronger team.'],
@@ -241,6 +254,13 @@ const SEL_TIPS=[
   ['.sn-who','This zombie: its Power, its body type and where it plays.'],
   ['#benchNote','Pick a zombie on the field, then pick who comes in for it.'],
   ['.sb-shelf','Your scrapbooks. Pick one to flip through it.']];
+// the touch buttons on the field (only when playing by touch)
+const TOUCH_TIPS=[
+  ['#btnAct','Your big button. It throws, dives or stiff-arms, whichever fits right now.'],
+  ['#btnBurst','A short burst of speed. You get one each play.'],
+  ['#btnSkill','Your zombie\'s special skill.'],
+  ['#btnSwitch','Take over another zombie.'],
+  ['#thr1','Throw to this receiver. Each letter matches a receiver on the field.']];
 // parts drawn on the canvas (game coordinates), per screen
 function canvasTips(key){const L=[];
   if(key==='playcall'&&G){const bw=(W-24)/2;
@@ -254,16 +274,17 @@ function canvasTips(key){const L=[];
     L.push({r:{x:16+bw,y:8,w:bw,h:56},t:'The other team and their score.'});
     L.push({r:{x:120,y:66,w:480,h:28},t:'Time left, and where the ball is on the field.'});
     L.push({r:{x:90,y:88,w:540,h:30},t:'The brain. Gain the yards shown or the defense takes a bite. Three bites and they eat it.'});
-    if(me&&!me.out)L.push({r:()=>pRect(me),t:typeof touchOn!=='undefined'&&touchOn?'The yellow ring is you. Drag the stick to move.':'The yellow ring is you. Move with '+(typeof moveKeysLabel==='function'?moveKeysLabel():'WASD')+' or the arrow keys, or hold the mouse where you want to go.'});
+    if(me&&!me.out)L.push({r:()=>pRect(me),t:D(()=>'The yellow ring is you. Move with '+(typeof moveKeysLabel==='function'?moveKeysLabel():'WASD')+' or the arrow keys, or hold the mouse where you want to go.','The yellow ring is you. Drag the stick to move.')});
+    if(me&&!me.out&&!touchDev())L.push({r:()=>pRect(me),t:()=>kn('act')+' throws, dives or stiff-arms. '+kn('sprint')+' sprints, '+kn('skill')+' uses your skill, '+kn('switch')+' switches players.'});
     if(car&&car!==me&&!car.out)L.push({r:()=>pRect(car),t:car.team===0?'Your zombie with the brain. Get it past the other team.':'They have the brain. Tackle this zombie!'});
     try{const bx=G.los+dir(G.poss)*biteYds(),y=SY(bx);if(bx>10&&bx<110&&y>HUD+20&&y<H-40)L.push({r:{x:SW,y:y-14,w:W-2*SW,h:28},t:'The green bite line. Reach it this play to keep the brain safe.'});}catch(e){}
     if(me){let op=null,d=1e9;for(const q of G.teams[1-(me.team||0)]||[])if(!q.out&&q!==car){const dd=Math.hypot(q.x-me.x,q.y-me.y);if(dd<d){d=dd;op=q;}}
       if(op)L.push({r:()=>pRect(op),t:G.poss===(me.team||0)?'The other team. They try to tackle whoever has the brain.':'The other team. Stop the one carrying the brain.'});}}
-  if(key==='show'){try{const r=holdRect();L.push({r,t:settings.tapSkip?'Tap here (or press Space) to skip this show.':'Hold here (or hold Space) to skip this show.'});}catch(e){}}
+  if(key==='show'){try{const r=holdRect();L.push({r,t:D(()=>settings.tapSkip?'Click here (or press Space) to skip this show.':'Hold the mouse here (or hold Space) to skip this show.',()=>settings.tapSkip?'Tap here to skip this show.':'Hold your finger here to skip this show.')});}catch(e){}}
   if(key==='yard0'&&typeof Y_BACK!=='undefined'){L.push({r:Y_BACK,t:'Back to the Season menu.'});
-    try{const g=YD.graves.find(g=>g.state==='buried');if(g){const s=g.s;L.push({r:{x:g.x-80*s,y:g.y-215*s,w:160*s,h:215*s},t:'A fresh grave. Point at the headstone to see the zombie and its price.'});
-      const fy=typeof yFoot==='function'?yFoot(g):g.y+30*s;L.push({r:{x:g.x-92*s,y:fy-34*s,w:184*s,h:68*s},t:'Double-click (or double-tap) the dirt to dig the zombie up and sign it.'});}}catch(e){}
-    if(typeof Y_SIDE!=='undefined')L.push({r:{x:20,y:1180,w:680,h:80},t:'Tap the spooky things around the graveyard. Some of them do something!'});
+    try{const g=YD.graves.find(g=>g.state==='buried');if(g){const s=g.s;L.push({r:{x:g.x-80*s,y:g.y-215*s,w:160*s,h:215*s},t:D('A fresh grave. Point at the headstone to see the zombie and its price.','A fresh grave. Tap the headstone to see the zombie and its price.')});
+      const fy=typeof yFoot==='function'?yFoot(g):g.y+30*s;L.push({r:{x:g.x-92*s,y:fy-34*s,w:184*s,h:68*s},t:D('Double-click the dirt to dig the zombie up and sign it.','Double-tap the dirt to dig the zombie up and sign it.')});}}catch(e){}
+    if(typeof Y_SIDE!=='undefined')L.push({r:{x:20,y:1180,w:680,h:80},t:D('Click the spooky things around the graveyard. Some of them do something!','Tap the spooky things around the graveyard. Some of them do something!')});
     if(typeof Y_SIDE!=='undefined')L.push({r:Y_SIDE,t:'The signpost walks you to the Parlor, where you can sell zombies for Bones.'});}
   if(key==='yard1'&&typeof A_SIDE!=='undefined'){L.push({r:A_SIDE,t:'Back to the graves.'});
     try{L.push({r:{x:20,y:A_LINE_Y-150,w:W-40,h:170},t:'Your zombies wait in line. Pick one first.'});
@@ -272,7 +293,7 @@ function canvasTips(key){const L=[];
 function pRect(p){const sz=SS*2.75,o=TO.m.get(p),x=SX(p.y)+(o?o.dx:0),y=SY(p.x)+(o?o.dy:0);return {x:x-sz*0.45,y:y-sz*1.1,w:sz*0.9,h:sz*1.2};}
 function scrKey(){try{
   switch(mode){case 'title':case 'pause':case 'over':case 'keys':case 'howto':case 'bench':return mode;
-    case 'settings':return A.sub?'a11y':'settings';
+    case 'settings':return A.sub?'set-'+A.cat:'settings';
     case 'playcall':return 'playcall';
     case 'presnap':case 'live':case 'dead':return 'field';
     case 'season':return 'season';
@@ -283,12 +304,13 @@ function gather(key){const out=[],seenT=new Set(),add=(t,tgt,y)=>{if(!t||seenT.h
   for(const c of canvasTips(key))add(c.t,{r:c.r},c.r.y);
   let ov=null;try{ov=document.querySelector('.overlay.show');}catch(e){}
   if(ov&&key!=='show'&&!/^yard/.test(key)){
-    if(key==='howto'){const h=ov.querySelector('.panel h1');if(h)add('Scroll down to read it all. Press Back (or Esc) when you are done.',{sel:'.panel h1',ov},0);}
-    for(const [s,t] of SEL_TIPS){const e=ov.querySelector(s);if(visible(e)){const tt=typeof t==='function'?t():t;const g=elCenterGame(e);add(tt,{sel:s,ov},g?g.y:0);}}
+    if(key==='howto'){const h=ov.querySelector('.panel h1');if(h)add(D('Scroll down to read it all. Click Back (or press Esc) when you are done.','Swipe up to read it all. Tap Back when you are done.'),{sel:'.panel h1',ov},0);}
+    for(const [s,t] of SEL_TIPS){const e=ov.querySelector(s);if(visible(e)){const g=elCenterGame(e);add(t,{sel:s,ov},g?g.y:0);}}
     for(const m of ov.querySelectorAll('.menu'))for(const b of m.querySelectorAll('.mi')){if(b.classList.contains('dis')&&b.classList.contains('hdr'))continue;
       const txt=strip(b.innerHTML);const hit=MENU_TIPS.find(([re])=>re.test(txt));if(hit&&visible(b)){const g=elCenterGame(b);add(hit[1],{menu:m.id,idx:b.dataset.idx,ov},g?g.y:0);}}}
   if((key==='playcall'||key==='field')&&visible($('menuBtn')))add('Pause the game.',{sel:'#menuBtn',ov:wrap},70);
-  if(key==='field')add('Press ? (or tap ?) during a play to call a timeout and see these tips again.',{sel:'#a11yHelp',ov:document,ui:true},9999);
+  if(key==='field'&&touchDev())for(const [s,t] of TOUCH_TIPS){const e=document.querySelector(s);if(visible(e)&&!e.classList.contains('hide')){const g=elCenterGame(e);add(t,{sel:s,ov:document},g?g.y:H);}}
+  if(key==='field')add(D('Press ? (or click the ? button) during a play to call a timeout and see these tips again.','Tap the ? button during a play to call a timeout and see these tips again.'),{sel:'#a11yHelp',ov:document,ui:true},9999);
   if(key==='field'){const rank=x=>x.tgt.ui?9:typeof x.tgt.r==='function'?0:x.tgt.sel?8:/bite line/.test(x.t)?1:2+x.y/H;out.sort((a,b)=>rank(a)-rank(b));}   // on the field: you first, the ? button last
   else out.sort((a,b)=>a.y-b.y);return out;}
 function tgtEl(g){if(!g)return null;if(g.menu){const m=document.getElementById(g.menu);return m&&m.querySelector(`[data-idx="${g.idx}"]`);}if(g.sel)return (g.ov||document).querySelector(g.sel);return null;}
@@ -403,57 +425,73 @@ addEventListener('keydown',e=>{const c=e.code;if(typeof keyCap!=='undefined'&&ke
   if((c==='Minus'||c==='NumpadSubtract')&&free(c)){magStep(-1);return;}
   if(c==='Slash'&&free(c)&&settings.tooltips&&mode!=='punt'){e.preventDefault();e.stopImmediatePropagation();helpPress();}},true);
 
-// ---------- the Accessibility screen (a sub-screen of Settings; mode stays 'settings')
-const A={sub:false,keysFrom:false};
+// ---------- Settings, in five short pages: Game, Controls, Sound, Screen, Help & Captions
+// The Settings screen lists only the five pages; each page is a short list of its own (mode stays 'settings').
+const A={sub:false,cat:null,keysFrom:null};
 const ov=document.createElement('div');ov.id='a11yScr';ov.className='overlay dim';
-ov.innerHTML='<div class="big" style="font-size:60px">ACCESSIBILITY</div><div id="a11yNote">Make Rotball easier to see, hear and play.</div><div class="panel"><div id="a11yMenu" class="menu"></div></div>';
+ov.innerHTML='<div class="big" id="catTitle" style="font-size:60px">SETTINGS</div><div id="a11yNote"></div><div class="panel"><div id="a11yMenu" class="menu"></div></div>';
 {const t=document.getElementById('title');((t&&t.parentNode)||wrap||document.body).appendChild(ov);}
 const cyc=(arr,cur,d)=>arr[(arr.indexOf(cur)+(d||1)+arr.length)%arr.length];
 const pct=v=>v+'%';
 const set=(k,v)=>{settings[k]=v;save();applyAll();};
-const hdr=t=>({label:t,disabled:true,cls:'hdr'});
 const row=(name,val,f)=>({label:()=>`<span>${name}</span><span class="kk">${val()}</span>`,act:()=>f(1),side:d=>f(d)});
+// the rows the game already has (built in index.html and season.js), shown the same way as the rows here: name on the left, setting on the right
+const lbl=it=>typeof it.label==='function'?it.label():it.label;
+const old=re=>{const it=settingsMenu.items.find(x=>re.test(strip(lbl(x))));if(!it)return null;const o=Object.create(it);
+  o.label=()=>{const h=lbl(it),m=/^([^<:]+):\s*<b>([\s\S]*)<\/b>$/.exec(h);return m?`<span>${m[1]}</span><span class="kk">${m[2]}</span>`:h;};return o;};
 const TS=['Normal','Large','Largest'],CBN={off:'Off',red:'Red-blind',green:'Green-blind',blue:'Blue-blind',contrast:'High contrast'},CAPN={off:'Off',say:'Voices',all:'Voices + sounds'};
-const a11yItems=[
-  hdr('SEEING'),
-  row('Text size',()=>TS[settings.tsize],d=>set('tsize',(settings.tsize+d+3)%3)),
-  row('Easy-read font',()=>settings.easy?'On':'Off',()=>set('easy',!settings.easy)),
-  row('Color help',()=>CBN[settings.cblind]||'Off',d=>set('cblind',cyc(Object.keys(CBN),settings.cblind,d))),
-  row('Magnifier',()=>settings.mag?settings.mag+'×':'Off',d=>{settings.mag=cyc([0,1.5,2,3],settings.mag,d);mag.on=true;save();}),
-  hdr('HEARING'),
-  row('Captions',()=>CAPN[settings.caps]||'Off',d=>{set('caps',cyc(['off','say','all'],settings.caps,d));if(settings.caps!=='off')cap('ui','Captions will show here.');}),
-  row('Sound lights',()=>settings.lights?'On':'Off',()=>{set('lights',!settings.lights);if(settings.lights){glow('L');setTimeout(()=>glow('R'),500);}}),
-  row('Mono sound',()=>settings.mono?'On':'Off',()=>set('mono',!settings.mono)),
-  row('Music volume',()=>pct(settings.volM),d=>set('volM',clampN(settings.volM+d*10,0,100))),
-  row('Voice volume',()=>pct(settings.volV),d=>{set('volV',clampN(settings.volV+d*10,0,100));}),
-  row('Effects volume',()=>pct(settings.volF),d=>{set('volF',clampN(settings.volF+d*10,0,100));sfx.hit&&sfx.hit();}),
-  hdr('PLAYING'),
-  row('Game speed',()=>pct(settings.speed),d=>set('speed',cyc([100,90,80,70,60],settings.speed,d))),
-  row('Play clock',()=>settings.clock?settings.clock+' sec':'Off',d=>set('clock',cyc([10,20,0],settings.clock,d))),
-  row('Skip shows',()=>settings.tapSkip?'Tap':'Hold',()=>set('tapSkip',!settings.tapSkip)),
-  {label:()=>`<span>Keyboard Keys</span><span class="kk">›</span>`,act:()=>{A.keysFrom=true;showKeys();}},
-  hdr('COMFORT'),
-  row('Calm screen',()=>settings.calm?'On':'Off',()=>set('calm',!settings.calm)),
-  {label:'Reset accessibility',cls:'plain',act:()=>{for(const k of ['tsize','easy','cblind','mag','caps','lights','mono','volM','volV','volF','speed','clock','tapSkip','calm'])settings[k]=DEF[k];save();applyAll();el('a11yNote').textContent='Back to how it started.';}},
-  {label:'Back',cls:'plain',act:()=>a11yClose()}];
-const a11yMenu=new Menu(el('a11yMenu'),a11yItems);
-{const r0=a11yMenu.render.bind(a11yMenu);a11yMenu.render=function(){r0();for(const c of this.el.children){const it=this.items[+c.dataset.idx];if(it&&it.cls)c.classList.add(it.cls);}};a11yMenu.render();}
-function a11yOpen(){A.sub=true;activeMenu=a11yMenu;a11yMenu.i=1;a11yMenu.render();el('a11yNote').textContent='Make Rotball easier to see, hear and play.';showOverlay('a11yScr');}
-function a11yClose(){A.sub=false;sfx.select&&sfx.select();activeMenu=settingsMenu;settingsMenu.render();showOverlay('settings');}
-// Esc on the Accessibility screen goes back to Settings; the Keys screen opened from here comes back here
-{const cs=closeSettings;closeSettings=function(){if(A.sub){a11yClose();return;}return cs.apply(this,arguments);};
- const ck=closeKeys;closeKeys=function(){const r=ck.apply(this,arguments);if(A.keysFrom){A.keysFrom=false;a11yOpen();}return r;};
- const ss=showSettings;showSettings=function(){A.sub=false;return ss.apply(this,arguments);};}
-
-// ---------- new rows in Settings: Tool tips, Splatter, Accessibility
-{const GN=POKI?{green:'Slime',off:'Off'}:{red:'Gory',green:'Slime',off:'Off'};
- const cycleGore=d=>{settings.gore=cyc(Object.keys(GN),goreMode(),d);save();applyGore();applyLook();try{PITCH.seed=null;}catch(e){}};
- const i=settingsMenu.items.findIndex(x=>x.label==='Keyboard Keys');
- settingsMenu.items.splice(i<0?settingsMenu.items.length-1:i,0,
-  {label:()=>`Tool tips: <b>${settings.tooltips?'On':'Off'}</b>`,act:()=>ttToggle(),side:()=>ttToggle()},
-  {label:()=>`Splatter: <b>${GN[goreMode()]}</b>`,act:()=>cycleGore(1),side:d=>cycleGore(d)},
-  {label:'Accessibility',sub:'text, colors, captions, zoom, speed',act:()=>a11yOpen()});}
+const GN=POKI?{green:'Slime',off:'Off'}:{red:'Gory',green:'Slime',off:'Off'};
+const cycleGore=d=>{settings.gore=cyc(Object.keys(GN),goreMode(),d);save();applyGore();applyLook();try{PITCH.seed=null;}catch(e){}};
 function ttToggle(){settings.tooltips=!settings.tooltips;if(settings.tooltips){settings.ttSeen=[];TT.key=null;}else tipClose();save();}
+const R={
+  match:old(/^Match:/),diff:old(/^Difficulty:/),claw:old(/^Claw Cam/),career:old(/^Reset Season Career|^Bury this career/),
+  ctl:old(/^Controls:/),keys:old(/^Keyboard Keys/),tips:old(/^Coaching tips/),sound:old(/^Sound:/),ann:old(/^Announcer:/),music:old(/^Music:/),subs:old(/^Halftime subtitles/)};
+if(R.keys)R.keys.act=()=>{A.keysFrom=A.cat;showKeys();};
+const CATS=[
+  {id:'game',name:'Game',title:'GAME',sub:'match length, difficulty, splatter, replays',note:'How a game plays out.',defs:{len:'quick',diff:'Normal',claw:true,tapSkip:false},
+   rows:[R.match,R.diff,{label:()=>`<span>Splatter</span><span class="kk">${GN[goreMode()]}</span>`,act:()=>cycleGore(1),side:d=>cycleGore(d)},R.claw,
+     row('Skip shows',()=>settings.tapSkip?'Tap':'Hold',()=>set('tapSkip',!settings.tapSkip)),R.career],
+   reset(){settings.len='quick';settings.diff='Normal';settings.claw=true;settings.tapSkip=false;delete settings.gore;applyGore();}},
+  {id:'controls',name:'Controls',title:'CONTROLS',sub:'simple or pro, keys, game speed, play clock',note:'How you play, and how much time you get.',
+   rows:[R.ctl,R.keys,row('Game speed',()=>pct(settings.speed),d=>set('speed',cyc([100,90,80,70,60],settings.speed,d))),
+     row('Play clock',()=>settings.clock?settings.clock+' sec':'Off',d=>set('clock',cyc([10,20,0],settings.clock,d)))],
+   reset(){settings.ctl='simple';settings.speed=DEF.speed;settings.clock=DEF.clock;}},
+  {id:'sound',name:'Sound',title:'SOUND',sub:'music, announcer, volumes',note:'What you hear, and how loud.',
+   rows:[R.sound,R.music,R.ann,row('Music volume',()=>pct(settings.volM),d=>set('volM',clampN(settings.volM+d*10,0,100))),
+     row('Voice volume',()=>pct(settings.volV),d=>set('volV',clampN(settings.volV+d*10,0,100))),
+     row('Effects volume',()=>pct(settings.volF),d=>{set('volF',clampN(settings.volF+d*10,0,100));sfx.hit&&sfx.hit();}),
+     row('Mono sound',()=>settings.mono?'On':'Off',()=>set('mono',!settings.mono))],
+   reset(){for(const k of ['volM','volV','volF','mono'])settings[k]=DEF[k];}},
+  {id:'screen',name:'Screen',title:'SCREEN',sub:'text size, colors, magnifier, calm screen',note:'Make Rotball easier to see.',
+   rows:[row('Text size',()=>TS[settings.tsize],d=>set('tsize',(settings.tsize+d+3)%3)),
+     row('Easy-read font',()=>settings.easy?'On':'Off',()=>set('easy',!settings.easy)),
+     row('Color help',()=>CBN[settings.cblind]||'Off',d=>set('cblind',cyc(Object.keys(CBN),settings.cblind,d))),
+     row('Magnifier',()=>settings.mag?settings.mag+'×':'Off',d=>{settings.mag=cyc([0,1.5,2,3],settings.mag,d);mag.on=true;save();}),
+     row('Calm screen',()=>settings.calm?'On':'Off',()=>set('calm',!settings.calm))],
+   reset(){for(const k of ['tsize','easy','cblind','mag','calm'])settings[k]=DEF[k];}},
+  {id:'help',name:'Help & Captions',title:'HELP & CAPTIONS',sub:'tool tips, coaching tips, captions',note:'Hints on screen, and words for what you hear.',
+   rows:[{label:()=>`<span>Tool tips</span><span class="kk">${settings.tooltips?'On':'Off'}</span>`,act:()=>ttToggle(),side:()=>ttToggle()},R.tips,
+     row('Captions',()=>CAPN[settings.caps]||'Off',d=>{set('caps',cyc(['off','say','all'],settings.caps,d));if(settings.caps!=='off')cap('ui','Captions will show here.');}),
+     row('Sound lights',()=>settings.lights?'On':'Off',()=>{set('lights',!settings.lights);if(settings.lights){glow('L');setTimeout(()=>glow('R'),500);}}),R.subs],
+   reset(){settings.tips=true;settings.subs=true;if(!settings.tooltips){settings.tooltips=true;settings.ttSeen=[];TT.key=null;}settings.caps=DEF.caps;settings.lights=DEF.lights;}}];
+const a11yMenu=new Menu(el('a11yMenu'),[{label:'Back',act:()=>a11yClose()}]);
+{const r0=a11yMenu.render.bind(a11yMenu);a11yMenu.render=function(){r0();for(const c of this.el.children){const it=this.items[+c.dataset.idx];if(it&&it.cls)c.classList.add(it.cls);}};}
+function catOpen(id,keepI){const C=CATS.find(c=>c.id===id)||CATS[0];A.sub=true;A.cat=C.id;
+  a11yMenu.items=[...C.rows.filter(Boolean),
+    {label:'Reset this page',cls:'plain',act:()=>{C.reset();save();applyAll();el('a11yNote').textContent='This page is back to how it started.';}},
+    {label:'Back',cls:'plain',act:()=>a11yClose()}];
+  if(!keepI)a11yMenu.i=0;activeMenu=a11yMenu;el('catTitle').textContent=C.title;el('a11yNote').textContent=C.note;a11yMenu.render();showOverlay('a11yScr');}
+function a11yOpen(){catOpen('screen');}   // older callers: the old Accessibility screen is now the Screen page
+function a11yClose(){const id=A.cat;A.sub=false;A.cat=null;sfx.select&&sfx.select();activeMenu=settingsMenu;
+  const j=settingsMenu.items.findIndex(x=>x.cat===id);if(j>=0)settingsMenu.i=j;settingsMenu.render();showOverlay('settings');}
+// the Settings screen itself: just the five pages and Back
+{const back=settingsMenu.items.find(x=>lbl(x)==='Back');
+ settingsMenu.items=[...CATS.map(C=>({label:C.name,sub:C.sub,cat:C.id,act:()=>catOpen(C.id)})),back];settingsMenu.i=0;settingsMenu.render();}
+// Esc on a page goes back to Settings; the Keys screen opened from Controls comes back to Controls
+{const cs=closeSettings;closeSettings=function(){if(A.sub){a11yClose();return;}return cs.apply(this,arguments);};
+ const ck=closeKeys;closeKeys=function(){const r=ck.apply(this,arguments);if(A.keysFrom){const c=A.keysFrom;A.keysFrom=null;catOpen(c);const j=a11yMenu.items.findIndex(x=>x===R.keys);if(j>=0){a11yMenu.i=j;a11yMenu.render();}}return r;};
+ const ss=showSettings;showSettings=function(){A.sub=false;A.cat=null;return ss.apply(this,arguments);};
+ const rm=refreshMenus;refreshMenus=function(){rm.apply(this,arguments);if(A.sub&&a11yMenu.el.offsetParent!==null)a11yMenu.render();};}
 
 function applyAll(){applyLook();audio();}
 function fit(){fitUi();mag.applied='';applyZoom();}
@@ -471,6 +509,6 @@ return {fit,frame,audio,snd,say,cap:(k,t)=>cap(k,t),mag,
   clockRate(){return TT.open||!settings.clock?0:10/settings.clock;},
   camZoom,_step:d=>tipStep(d),_close:()=>tipClose(),calm(){return !!settings.calm;},tapSkip(){return !!settings.tapSkip;},
   frozen(){return TO.on||TO.ret>0;},mill,get timeout(){return TO.on;},
-  get tipOpen(){return TT.open;},tipsHere,helpPress,open:a11yOpen,_TT:TT,_hash:hash,_gather:gather,_dalton:dalton};
+  get tipOpen(){return TT.open;},tipsHere,helpPress,open:a11yOpen,cat:catOpen,get page(){return A.cat;},_TT:TT,_hash:hash,_dev:DEV,touchDev,_gather:gather,_dalton:dalton};
 })();
 window.A11Y=A11Y;

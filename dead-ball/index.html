@@ -222,9 +222,8 @@ canvas{display:block;width:720px;height:1280px;background:#000}
    <tr><td><span class="kbd">Esc</span></td><td colspan="2">Pause</td></tr>
   </table>
   <h2>Tool tips and accessibility</h2>
-  <p><b>Tool tips</b> pop up the first time you see a screen and explain each part in a few words. Press <b>←</b> / <b>→</b> (or the arrows in the box) for the next one, click anywhere or press <b>Esc</b> to close it, or just let it fade. The <b>?</b> button (or the <b>?</b> key) shows them again. On the field, <b>?</b> calls a tool-tip timeout: the play stops, the crowd keeps going and the zombies shuffle about moaning for brains until you close the tips. Turn tool tips off in <b>Settings</b>.</p>
-  <p><b>Splatter</b> in <b>Settings</b> picks red blood, green slime or no splatter at all.</p>
-  <p><b>Settings › Accessibility</b> has: bigger text, an easy-read font, color help for red-, green- and blue-blind players plus high contrast, a magnifier (the <b>Z</b> key or the magnifier button; <b>+</b> and <b>-</b> change how far it zooms), captions for the announcer, sounds and music (arrows show which side a sound comes from), sound lights at the edges of the screen, mono sound, separate music, voice and effects volumes, a slower game speed, a longer or no play clock, tap-to-skip for shows, and a calm screen with no shaking or flashing.</p>
+  <p><b>Tool tips</b> pop up the first time you see a screen and explain each part in a few words. Press <b>←</b> / <b>→</b> (or the arrows in the box) for the next one, click anywhere or press <b>Esc</b> to close it, or just let it fade. The <b>?</b> button (or the <b>?</b> key) shows them again. On the field, <b>?</b> calls a tool-tip timeout: the play stops, the crowd keeps going and the zombies shuffle about moaning for brains until you close the tips. Turn tool tips off in <b>Settings › Help &amp; Captions</b>.</p>
+  <p><b>Settings</b> has five short pages. <b>Game:</b> match length, difficulty, splatter (red blood, green slime or none), Claw Cam replays and tap-to-skip for shows. <b>Controls:</b> Simple or Pro, your keyboard keys, a slower game speed and a longer or no play clock. <b>Sound:</b> sound on or off, the music, the announcer, separate music, voice and effects volumes, and mono sound. <b>Screen:</b> bigger text, an easy-read font, color help for red-, green- and blue-blind players plus high contrast, a magnifier (the <b>Z</b> key or the magnifier button; <b>+</b> and <b>-</b> change how far it zooms) and a calm screen with no shaking or flashing. <b>Help &amp; Captions:</b> tool tips, coaching tips, captions for the announcer, sounds and music (arrows show which side a sound comes from), sound lights at the edges of the screen and halftime subtitles. Each page has <b>Reset this page</b>.</p>
   <h2>Sound credits</h2>
   <p style="font-size:21px">Music: "Graveyard Surf", "Bone Crusher" and "Midnight in the Graveyard" were made for Rotball. From opengameart.org (CC0): "Zombies' March" by yd; "Halloween Hullabaloo" by Winter Frost; "Spooky Action Loop (Hallow Quest)" by Zane Little Music. Announcer voice: generated with the Kokoro text-to-speech model (Apache 2.0).</p>
   <p style="font-size:21px">Chewing and swallowing sounds: made for Rotball.</p>
@@ -291,9 +290,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.9"></script>
+<script src="models.js?v=0.14.10"></script>
 <script>
-const VERSION='0.14.9';
+const VERSION='0.14.10';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -410,7 +409,7 @@ if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 function toGame(cx,cy){const dx=cx-innerWidth/2,dy=cy-innerHeight/2,q={x:dx/FK+W/2,y:dy/FK+H/2},M=window.A11Y&&A11Y.mag;   // the magnifier (a11y.js) zooms the frame around a focus point
   if(M&&M.z>1.001){q.x=M.fx+(q.x-M.fx)/M.z;q.y=M.fy+(q.y-M.fy)/M.z;}return q;}
 // ===== audio =====
-let AC=null,master=null,musicBus=null,voiceBus=null;   // master carries the sound effects; music and the announcer have their own volume (Accessibility)
+let AC=null,master=null,musicBus=null,voiceBus=null;   // master carries the sound effects; music and the announcer have their own volume (Settings › Sound)
 // iPhone audio: (1) ask iOS to treat this as media playback so the silent switch doesn't mute it,
 // (2) a looping silent <audio> element does the same on older iOS, (3) unlock Web Audio inside a real tap.
 let silentEl=null,unlocked=false;
@@ -2468,7 +2467,7 @@ function drawKeyChips(){
   ctx.restore();}
 function coachOn(){return !!(G&&G.coach&&!G.coach.done);}
 function coachTip(){   // the guided first drive: one short tip for whatever the player is doing right now
-  if(!coachOn())return null;const P=G.play;if(!P)return null;const B=G.ball,c=G.ctrl,off=P.off===G.userTeam,T=touchOn;
+  if(!coachOn())return null;const P=G.play;if(!P)return null;const B=G.ball,c=G.ctrl,off=P.off===G.userTeam,T=window.A11Y&&A11Y.touchDev?A11Y.touchDev():touchOn;   // wording follows what the player last used: touch, or keyboard and mouse
   if(mode==='playcall'){if(!off)return 'Your turn on defense. Pick a coverage to stop them.';
     return G.coach.off===0?(T?'Pick a play: tap a card. There is no play clock while you learn.':'Pick a play: click a card or press 1 to 4. There is no play clock while you learn.')
       :`Reach the green line (${biteYds()} yds) or they take a bite.`;}
@@ -3082,16 +3081,16 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.9"></script>
-<script src="halftime.js?v=0.14.9"></script>
-<script src="ceremony.js?v=0.14.9"></script>
-<script src="season.js?v=0.14.9"></script>
-<script src="yard.js?v=0.14.9"></script>
-<script src="altar.js?v=0.14.9"></script>
-<script src="book.js?v=0.14.9"></script>
-<script src="playbook.js?v=0.14.9"></script>
-<script src="a11y.js?v=0.14.9"></script>
-<script src="wide.js?v=0.14.9"></script>
-<script src="poki.js?v=0.14.9"></script>
+<script src="field.js?v=0.14.10"></script>
+<script src="halftime.js?v=0.14.10"></script>
+<script src="ceremony.js?v=0.14.10"></script>
+<script src="season.js?v=0.14.10"></script>
+<script src="yard.js?v=0.14.10"></script>
+<script src="altar.js?v=0.14.10"></script>
+<script src="book.js?v=0.14.10"></script>
+<script src="playbook.js?v=0.14.10"></script>
+<script src="a11y.js?v=0.14.10"></script>
+<script src="wide.js?v=0.14.10"></script>
+<script src="poki.js?v=0.14.10"></script>
 </body>
 </html>
