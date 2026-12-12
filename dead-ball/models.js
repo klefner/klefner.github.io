@@ -17,6 +17,8 @@ const ZBODY={
   wr:  {w:0.84,leg:36,legW:7.4,arm:31,armW:6.6,torso:28,head:1.02,belly:0}};
 const ZOUT='#1b1a17';
 
+// Splatter setting (index.html goreMode): kid-friendly slime, red, or none. Returns the colour for this setting.
+function zGore(green,red,off){const g=(typeof window!=='undefined'&&window.ROTBALL_GORE)||(typeof window!=='undefined'&&window.ROTBALL_POKI?'green':'red');return g==='off'?off:g==='green'?green:red;}
 function zLimb(c,pts,w,col,hi){              // a cartoon limb: dark outline stroke, then color, then a thin highlight
   c.lineCap='round';c.lineJoin='round';
   c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);
@@ -26,8 +28,8 @@ function zLimb(c,pts,w,col,hi){              // a cartoon limb: dark outline str
 function zFill(c,col,lw){c.fillStyle=col;c.fill();c.strokeStyle=ZOUT;c.lineWidth=lw||3;c.stroke();}
 function zEll(c,x,y,rx,ry,col,lw){c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);zFill(c,col,lw);}
 function zStump(c,x,y,r,bone){                 // ragged bloody stump with a bone nub
-  c.beginPath();for(let i=0;i<10;i++){const a=i/10*Math.PI*2,rr=r*(i%2?0.78:1.05);c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}c.closePath();zFill(c,window.ROTBALL_POKI?'#5a8f2a':'#a3121a',2.2);
-  zEll(c,x,y,r*0.55,r*0.5,window.ROTBALL_POKI?'#2f5216':'#5e0a0e',0);if(bone){zEll(c,x+r*0.12,y-r*0.1,r*0.3,r*0.28,'#f4ecd6',1.6);}}
+  c.beginPath();for(let i=0;i<10;i++){const a=i/10*Math.PI*2,rr=r*(i%2?0.78:1.05);c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}c.closePath();zFill(c,zGore('#5a8f2a','#a3121a','#7d7668'),2.2);
+  zEll(c,x,y,r*0.55,r*0.5,zGore('#2f5216','#5e0a0e','#4a4539'),0);if(bone){zEll(c,x+r*0.12,y-r*0.1,r*0.3,r*0.28,'#f4ecd6',1.6);}}
 function zLeg(c,S,B,side,hip,foot,knee,mum){  // pants to the knee, team sock, chunky cleat
   zLimb(c,[hip,knee],B.legW+2,S.pants,'#fff');
   zLimb(c,[knee,foot],B.legW*0.85,mum?S.skin:S.sock,mum?S.skinHi:null);
@@ -246,7 +248,7 @@ function drawZombie(c,x,y,size,o){
   const hx=view==='side'?lean+4:0;
   if(view!=='back'||pose!=='zombie'){}
   if(L.head){if(CH)zCheerHead(c,S,B,o,hx,hd,view);else zHead(c,S,B,o,hx,hd,view);}
-  else{zStump(c,hx,sh+1,7,true);c.fillStyle=window.ROTBALL_POKI?'#6fa82c':'#c0141c';for(let i=0;i<5;i++){const a=(o.t||0)*9+i*1.3;c.beginPath();c.arc(hx+Math.sin(a)*5,sh-6-((a*4)%14),1.8,0,7);c.fill();}}
+  else{zStump(c,hx,sh+1,7,true);const dc=zGore('#6fa82c','#c0141c',null);c.fillStyle=dc||'#000';if(dc)for(let i=0;i<5;i++){const a=(o.t||0)*9+i*1.3;c.beginPath();c.arc(hx+Math.sin(a)*5,sh-6-((a*4)%14),1.8,0,7);c.fill();}}
   // ---------- front arms
   if(view==='front'){drawArm(-1,'l');drawArm(1,'r');}
   else if(view==='side'){drawArm(1,'r');}
@@ -259,7 +261,7 @@ function drawZombie(c,x,y,size,o){
     c.beginPath();c.ellipse(1,0,6.5,10,0,0,7);zFill(c,S.skin,2.6);c.strokeStyle=S.skinDk||'#333';c.lineWidth=2;
     for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(4,i*4.8);c.lineTo(9,i*5.6);c.stroke();}c.restore();}
   if(pose==='feed'&&o.feedLift&&L.ra){const [,,hn]=armPts(1);c.fillStyle='#e88a9c';c.beginPath();c.ellipse(hn[0]+4,hn[1]-3,7,5,0.4,0,7);c.fill();c.strokeStyle='#a8394e';c.lineWidth=1.4;c.stroke();
-    c.fillStyle=window.ROTBALL_POKI?'#d06a82':'#c3122c';c.beginPath();c.arc(hn[0]+8,hn[1]+1,1.8,0,7);c.fill();}   // a scrap of brain, lifted to the mouth
+    c.fillStyle=zGore('#d06a82','#c3122c','#d06a82');c.beginPath();c.arc(hn[0]+8,hn[1]+1,1.8,0,7);c.fill();}   // a scrap of brain, lifted to the mouth
   c.restore();}
 // ===== CHEERLEADERS: every team has its own squad, made up from the team's name. Each one has a monster kind, a size, a tempo and a
 // place on the fresh-to-foul scale (rot 0 = rosy cheeks and a sparkle, 1 = mold, flies and an eye on a string). They wear the team's
@@ -356,7 +358,7 @@ function zCheerHead(c,S,B,o,hx,hy,view){const cl=o.cheer,r=21*B.head,side=view==
   if(rot<0.15){const tw=Math.abs(Math.sin(t*3+sd));c.strokeStyle='#fff';c.lineWidth=1.6;c.globalAlpha=tw;const px=hx+r*0.95,py=hy-r*0.85;c.beginPath();c.moveTo(px-5,py);c.lineTo(px+5,py);c.moveTo(px,py-5);c.lineTo(px,py+5);c.stroke();c.globalAlpha=1;}
   if(rot>0.4){c.fillStyle='rgba(90,110,40,0.55)';c.beginPath();c.ellipse(hx-r*0.35,hy-r*0.55,r*0.22,r*0.14,0.4,0,7);c.fill();}   // mold
   if(rot>0.55&&!side){c.strokeStyle='#3d2a2a';c.lineWidth=1.3;c.beginPath();c.moveTo(hx+r*0.3,hy+r*0.25);c.lineTo(hx+r*0.8,hy+r*0.45);c.stroke();for(let i=0;i<4;i++){const sx=hx+r*0.35+i*r*0.13;c.beginPath();c.moveTo(sx,hy+r*0.2+i*0.04*r);c.lineTo(sx+r*0.03,hy+r*0.38+i*0.04*r);c.stroke();}}
-  if(cl.eye&&!side){const [ex,ey]=eyes[1],sw=Math.sin(t*3+sd)*r*0.18,ly=ey+r*0.75;c.strokeStyle=window.ROTBALL_POKI?'#5a6a3a':'#a3121a';c.lineWidth=1.6;c.beginPath();c.moveTo(ex,ey+r*0.1);c.quadraticCurveTo(ex+sw*0.5,ey+r*0.45,ex+sw,ly);c.stroke();
+  if(cl.eye&&!side){const [ex,ey]=eyes[1],sw=Math.sin(t*3+sd)*r*0.18,ly=ey+r*0.75;c.strokeStyle=zGore('#5a6a3a','#a3121a','#6b6a5e');c.lineWidth=1.6;c.beginPath();c.moveTo(ex,ey+r*0.1);c.quadraticCurveTo(ex+sw*0.5,ey+r*0.45,ex+sw,ly);c.stroke();
     zEll(c,ex+sw,ly,r*0.15,r*0.15,'#fffbe6',1.6);c.fillStyle='#e8442e';c.beginPath();c.arc(ex+sw,ly+r*0.04,r*0.07,0,7);c.fill();}   // an eye on a string
   if(rot>0.68){c.fillStyle='#111';for(let i=0;i<3;i++){const a=t*(5+i)+i*2.1+sd;c.beginPath();c.arc(hx+Math.cos(a)*r*1.35,hy-r*0.5+Math.sin(a*1.3)*r*0.6,1.8,0,7);c.fill();}}   // flies
   bow();}

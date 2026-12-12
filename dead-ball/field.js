@@ -92,7 +92,7 @@ function pitchPaint(c,P){
     c.save();c.translate(U(MID),V(x0+5));c.rotate((rnd()-0.5)*0.06);c.fillStyle='rgba(255,255,255,0.2)';c.font=`${Math.round(R*3.4)}px Creepster, Bangers, sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(TEAMS[t].name.toUpperCase(),0,0);c.restore();}
   // decals
   for(const d of P.decals){c.save();c.translate(U(d.y),V(d.x));c.rotate(d.r);const s=d.s*R;
-    if(d.k==='blood'){c.globalAlpha=0.32;c.fillStyle=window.ROTBALL_POKI?['#2c4a14','#3d6e1a','#2f5a3a','#55601a','#4a7a22'][Math.floor(d.r*7)%5]:'#4a0d0d';blob(0,0,s*0.9,10,0.6,rnd);c.fill();c.globalAlpha=0.25;c.beginPath();c.arc(s*1.1,s*0.2,s*0.18,0,7);c.arc(-s*0.9,-s*0.5,s*0.12,0,7);c.fill();}
+    if(d.k==='blood'){if(window.ROTBALL_GORE==='off'){c.restore();continue;}c.globalAlpha=0.32;c.fillStyle=window.ROTBALL_GORE==='green'||(!window.ROTBALL_GORE&&window.ROTBALL_POKI)?['#2c4a14','#3d6e1a','#2f5a3a','#55601a','#4a7a22'][Math.floor(d.r*7)%5]:'#4a0d0d';blob(0,0,s*0.9,10,0.6,rnd);c.fill();c.globalAlpha=0.25;c.beginPath();c.arc(s*1.1,s*0.2,s*0.18,0,7);c.arc(-s*0.9,-s*0.5,s*0.12,0,7);c.fill();}
     else if(d.k==='scorch'){c.globalAlpha=0.3;c.fillStyle='#0b0b0a';blob(0,0,s*1.2,12,0.5,rnd);c.fill();}
     else if(d.k==='bone'){c.globalAlpha=0.4;c.strokeStyle='#cfc6b0';c.lineWidth=s*0.12;c.lineCap='round';c.beginPath();c.moveTo(-s*0.4,0);c.lineTo(s*0.4,0);c.stroke();c.fillStyle='#cfc6b0';for(const e of [-0.45,0.45])for(const o of [-0.07,0.07]){c.beginPath();c.arc(s*e,s*o,s*0.09,0,7);c.fill();}}
     else{c.globalAlpha=0.4;pSkull(c,0,0,s*0.5);}
