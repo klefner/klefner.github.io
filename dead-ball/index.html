@@ -903,7 +903,7 @@ const screenAud={mode:null,quip:false};
 function screenSound(kind){if(music.el&&kind&&!music.el.src.endsWith('music/'+settings.music+'.mp3'))music.el.removeAttribute('src');djClear();                 // called on entering the title or halftime screen, and again on the first tap
   if(screenAud.mode!==kind){screenAud.mode=kind;screenAud.quip=false;}
   if(!sfx.ok())return;musicPlay();
-  // the vampire's title quips (sounds/quip1-6) were recorded under the old name and say "Dead Ball", so they no longer play
+  // the vampire's title quips (sounds/quip1-6) were recorded under the game's old name, so they no longer play
 }
 function screenLeave(){screenAud.mode=null;annQuipStop();}   // music keeps playing; musicUpdate silences it during live plays
 function cycleMusic(d){const ids=[...TRACKS.map(t=>t.id),'off'];settings.music=ids[(ids.indexOf(settings.music)+(d||1)+ids.length)%ids.length];
