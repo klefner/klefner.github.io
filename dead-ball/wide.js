@@ -44,7 +44,7 @@
   const set=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t;};
   const show=(id,on)=>{const e=$(id);if(e)e.style.display=on?'':'none';};
   const TIPS=['Reach the green line before the defense takes three bites of the brain.','A spry zombie is a fast zombie. Keep your stars healthy.',
-    'Sprint is a burst. Save it for the open field.','On defense, dive at the ball carrier to bring him down.','Every team has one special skill, ready once every 3 plays.'];
+    'Sprint is a burst. Save it for the open field.','On defense, dive when the red ring shows under the ball carrier.','Every team has one special skill, ready once every 3 plays.'];
   let tipI=0,tipT=0;
   function layout(){
     const vw=innerWidth,vh=innerHeight,k=(typeof FK==='number'&&FK>0)?FK:Math.min(vw/720,vh/1280),side=(vw-720*k)/2;

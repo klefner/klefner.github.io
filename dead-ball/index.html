@@ -166,9 +166,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
    <li><b>Pick a play</b>, then move your player (yellow ring) with the stick, WASD or by holding the mouse.</li>
    <li><b>THROW</b> (Space, or the big button) passes to the receiver marked OPEN. You can also tap or click any receiver.</li>
    <li><b>Gain 4 yards</b> every play or the defense takes a bite of your brain. Three bites is a turnover.</li>
-   <li>On defense, <b>DIVE</b> (Space) to tackle. Keep holding a direction to steer the dive on the way. You switch to whoever is closest to the ball.</li>
+   <li>On defense, chase the ball carrier and <b>DIVE</b> (Space) to tackle. When a <b style="color:#ff3b3b">red ring</b> shows under him, your dive goes straight at him (Auto-aim). You switch to the zombie best placed to stop him.</li>
   </ul>
-  <p>Your first game coaches you through the first few plays. Want every receiver on its own key and to switch players yourself? Set <b>Controls</b> to <b>Pro</b> in <b>Settings</b>.</p>
+  <p>Your first game coaches you through the first few plays. Want every receiver on its own key and a SWITCH button? Set <b>Controls</b> to <b>Pro</b> in <b>Settings</b>.</p>
   <h2>The goal</h2>
   <p>Your team (purple) attacks <b>up</b> the field toward the top end zone. Score touchdowns (<b>7 points</b>). Most points when time runs out wins: two 3-minute halves in a Quick Match, four 3-minute quarters in a Classic Match. Get tackled in your own end zone and it's a <b>safety</b>: 2 points for the other team. Zombies can't kick, so there are no field goals.</p>
   <p><b>Dead Time:</b> tied when time runs out? The game goes to Dead Time. A coin toss decides who gets a fresh brain at midfield, the clock keeps resetting, and the <b>next score wins</b>. The losing team dies right there on the field, each zombie in their own special way, and the bats clear away what's left. Tap to skip it.</p>
@@ -263,11 +263,11 @@ canvas{display:block;width:720px;height:1280px;background:#000}
    <tr><td><span class="kbd">Arrows</span> / <span class="kbd" data-key="move">WASD</span></td><td>Move your player</td><td>Move your player</td></tr>
    <tr><td><span class="kbd">Hold left mouse</span></td><td>Run toward the pointer (any angle, precise)</td><td>Run toward the pointer</td></tr>
    <tr><td><span class="kbd" data-key="skill">R</span> / SKILL</td><td colspan="2">Special skill, once every 3 plays. Zombies: Brain Wave (QB, perfect throw), Fall Apart (RB, slip tackles), Rubber Arm (WR, long catch), Gut Bomb (line), Horde Lunge (defense). Mummies: Curse of the Pharaoh, Sandstorm, Unravel, Entomb, Wrap Tackle.</td></tr>
-   <tr><td><span class="kbd" data-key="act">Space</span></td><td>Throw to the OPEN receiver (quarterback). Stiff-arm (ball carrier). With Pro controls Space only stiff-arms.</td><td>Dive tackle</td></tr>
+   <tr><td><span class="kbd" data-key="act">Space</span></td><td>Throw to the OPEN receiver (quarterback). Stiff-arm (ball carrier). With Pro controls Space only stiff-arms.</td><td>Dive tackle. With the red ring on the runner, the dive goes at him</td></tr>
    <tr><td><span class="kbd">Click a receiver</span></td><td>Throw to him</td><td>—</td></tr>
    <tr><td><span class="kbd" data-key="t1">Q</span> <span class="kbd" data-key="t2">E</span> <span class="kbd" data-key="t3">V</span></td><td>Throw to that receiver: <span data-key="t1">Q</span> = left receiver, <span data-key="t2">E</span> = right receiver, <span data-key="t3">V</span> = running back (Pro controls show the letters)</td><td>—</td></tr>
    <tr><td><span class="kbd" data-key="sprint">Shift</span></td><td>Sprint: a short speed boost, once per play</td><td>Same</td></tr>
-   <tr><td><span class="kbd" data-key="switch">Tab</span></td><td>Take over the ball carrier (or the receiver while the ball is in the air)</td><td>Switch to the defender nearest the ball</td></tr>
+   <tr><td><span class="kbd" data-key="switch">Tab</span></td><td>Take over the ball carrier (or the receiver while the ball is in the air)</td><td>Switch to the defender best placed to stop the runner</td></tr>
    <tr><td><span class="kbd">Tap a teammate</span></td><td>Touch screens: take over that zombie (not while you carry the brain; tap a receiver to throw to him)</td><td>Take over that defender</td></tr>
    <tr><td><span class="kbd">1</span>–<span class="kbd">8</span></td><td colspan="2">Call a play from the play cards. <span class="kbd">←</span> <span class="kbd">→</span> or <span class="kbd">Q</span> <span class="kbd">E</span> turn the page, <span class="kbd">9</span> <span class="kbd">0</span> call trick plays, <span class="kbd">H</span> Head Punt. On a touch screen, swipe the cards or tap the arrows.</td></tr>
    <tr><td><span class="kbd">Esc</span></td><td colspan="2">Pause</td></tr>
@@ -290,6 +290,7 @@ canvas{display:block;width:720px;height:1280px;background:#000}
    <tr><td>Skill button</td><td>Appears when your player's special skill is ready</td></tr>
    <tr><td>Pro controls</td><td>Adds yellow Q · E · V throw buttons and SWITCH / TAKE OVER</td></tr>
   </table>
+  <p><b>Dive aim</b> (Settings › Controls): with <b>Auto-aim</b>, a <b style="color:#ff3b3b">red ring</b> shows under the ball carrier whenever he's in front of you and close enough. Dive then and your zombie goes right at him, even if he cuts. He can still break the tackle or juke a late dive. Nobody ringed? The dive goes the way you point. <b>Manual</b> dives go the way you point, with a little help. <b>Auto switch</b> (on by default) makes you the defender best placed to stop the runner; <span class="kbd" data-key="switch">Tab</span> or SWITCH does the same in one press.</p>
   <p>The player you control has a <b style="color:#ffe14a">yellow ring</b>. When your quarterback's ring <b style="color:#ff3b3b">flashes red</b>, a rusher is about to hit him: throw now. After you throw, your receiver runs to the <b>X</b> where the brain will land and dives if he's just short. When he catches it, you take him over and run.</p>
   <div class="btnrow"><div class="btn" id="howBack">Back</div></div>
  </div>
@@ -344,9 +345,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.16"></script>
+<script src="models.js?v=0.14.17"></script>
 <script>
-const VERSION='0.14.16';
+const VERSION='0.14.17';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -459,7 +460,7 @@ function ballOn(t,x){const y=t===0?x-10:110-x;if(Math.round(y)===50)return 'MIDF
 
 // ===== storage =====
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
-const settings=Object.assign({diff:'Normal',sound:true,len:'quick',ctl:'simple',tips:true},store.get('rotball_settings',{}));
+const settings=Object.assign({diff:'Normal',sound:true,len:'quick',ctl:'simple',tips:true,diveAim:'auto',autoSw:true},store.get('rotball_settings',{}));
 if(settings.annV!==2){settings.ann=true;settings.annV=2;try{store.set('rotball_settings',settings);}catch(e){}}
 const record=Object.assign({w:0,l:0,t:0},store.get('rotball_record',{}));
 const D=()=>DIFFS[settings.diff]||DIFFS.Normal;
@@ -1299,7 +1300,7 @@ function toPlayCall(){
   G.sfx=[];G.hintMsg=null;for(const tm of G.teams)for(const p of tm){p.perfectThrow=false;p.reachT=p.slipT=p.noTackle=p.sandT=p.dead=p.bail=p.rigor=0;}
   if(G.brawl){G.brawl.a.brawling=G.brawl.b.brawling=false;G.brawl=null;}
   G.snap=snapshot();if(G.playsDone>0&&G.playsDone%3===0&&G.savedAt!==G.playsDone)saveNow();
-  G.pendingCtrl=null;G.ctrlHold=0;G.aim=null;G.play={off:G.poss,def:1-G.poss,offCall:null,defCall:null,time:0,qb:null,carrier:null,run:false,canPass:false,handed:false,thrown:false,ended:false,recv:{},drop:4};
+  G.pendingCtrl=null;G.ctrlHold=0;G.aim=null;G.diveBuf=null;G.aimTgt=null;G.tabAt=-9;G.play={off:G.poss,def:1-G.poss,offCall:null,defCall:null,time:0,qb:null,carrier:null,run:false,canPass:false,handed:false,thrown:false,ended:false,recv:{},drop:4};
   setupFormation();
   const P=G.play,userOff=P.off===G.userTeam;
   if(userOff)P.defCall=cpuDefCall();else P.offCall=cpuOffCall();
@@ -1400,25 +1401,55 @@ function steer(p,tvx,tvy,dt){const a=(p.type==='shambler'?5:8)*dt;const k=Math.m
 function autoCtrl(n){if(!n)return;const c=G.ctrl;if(c&&!c.out&&(c.dive>0||time<(G.ctrlHold||0))){G.pendingCtrl=n;return;}G.ctrl=n;G.pendingCtrl=null;}
 function heldAim(){const a=G&&G.aim;if(!a)return null;if(a.now||time-a.t<0.2)return a.ang;return null;}
 // Your dive is steerable: same top speed as ever, but you can bend it with the direction keys the whole way.
-const DIVE={t:0.42,turn:7.5,assistCone:0.5,assist:3.5,assistRange:5,endSlow:0.25,whiff:0.45,   // a dive
+// Before 0.14.17 a dive went down the line of the key you held: 8 keys only, so it could be 22 degrees off the runner, aimed at
+// where he was and not where he'd be, and the key out-turned the little aim assist (7.5 vs 3.5 a second). Half the dives at a
+// runner 2-4 yards away sailed past him. Now Manual leads him and lets the assist win while you hold roughly his way.
+const DIVE={t:0.42,turn:7.5,assistCone:0.8,assist:6,assistRange:5.5,endSlow:0.25,whiff:0.45,snap:0.42,   // a dive
   lunge:{t:0.45,speed:1.5,assistCone:0.85,assist:6.5,assistRange:6}};                          // Horde Lunge: faster, longer, stickier, sure tackle
-function startDive(p,ang,lunge){p.dive=0.3;if(Math.random()<0.45)sfx.snarl();const sp=Math.max(8,speedOf(p)*2);p.vx=Math.cos(ang)*sp;p.vy=Math.sin(ang)*sp;p.face=ang;
+// Auto-aim (Settings > Controls > Dive aim, the default): dive with the runner anywhere in a wide cone in front of you and the dive
+// goes at him, leading him, and keeps homing while he cuts. It turns fast but not instantly, so a sharp cut can still slip it,
+// and he breaks it a bit more often than a dive you aimed yourself. Nobody in the cone: the dive goes where you point.
+const AUTO={cone:1.3,range:7.5,turn:9,breakOff:2.4,brk:0.07};
+const autoAimOn=()=>settings.diveAim!=='manual';
+// what a dive should go for: the runner with the brain, or the spot a pass or a loose brain will be, for the other team only
+function diveTarget(p){const B=G.ball;if(!B)return null;
+  if(B.state==='held'&&B.carrier&&B.carrier.team!==p.team&&!B.carrier.out)return B.carrier;
+  if(B.state==='air'&&B.target&&B.target.team!==p.team)return {x:B.tx,y:B.ty,vx:0,vy:0,spot:1};
+  if(B.state==='loose')return {x:B.x,y:B.y,vx:0,vy:0,spot:1};return null;}
+// the angle that meets a target moving at (vx,vy) for a dive at speed sp, looking at most 0.45 s ahead
+function leadAim(p,t,sp){const dx=t.x-p.x,dy=t.y-p.y,vx=t.vx||0,vy=t.vy||0,a=vx*vx+vy*vy-sp*sp,b=2*(dx*vx+dy*vy),c=dx*dx+dy*dy;let T=Math.hypot(dx,dy)/Math.max(4,sp);
+  if(Math.abs(a)>1e-6){const D=b*b-4*a*c;if(D>=0){const r1=(-b-Math.sqrt(D))/(2*a),r2=(-b+Math.sqrt(D))/(2*a);const r=[r1,r2].filter(x=>x>0).sort((x,y)=>x-y)[0];if(r!=null)T=r;}}
+  T=Math.min(0.45,Math.max(0,T));return Math.atan2(dy+vy*T,dx+vx*T);}
+const wrapA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};
+// the target an Auto-aim dive would take right now, pointing at angle pt: inside the cone and in range, else null
+function autoTarget(p,pt){if(!p||p.out)return null;const t=diveTarget(p);if(!t)return null;const d=dist(p,t);if(d>AUTO.range)return null;
+  if(d>0.8&&Math.abs(wrapA(Math.atan2(t.y-p.y,t.x-p.x)-pt))>AUTO.cone)return null;return t;}
+// which way the player you control is pointing: the direction held (or just let go), else the way he's facing
+function pointing(c){const a=heldAim();return a!=null?a:c.face;}
+function startDive(p,ang,lunge,home){p.dive=0.3;if(Math.random()<0.45)sfx.snarl();const sp=Math.max(8,speedOf(p)*2);p.vx=Math.cos(ang)*sp;p.vy=Math.sin(ang)*sp;p.face=ang;
   p.steerDive=null;p.sureDive=false;
   if(p===G.ctrl){const L=lunge?DIVE.lunge:null;p.dive=L?L.t:DIVE.t;p.steerDive={ang,sp:sp*(L?L.speed:1),T:p.dive,cone:L?L.assistCone:DIVE.assistCone,assist:L?L.assist:DIVE.assist,range:L?L.assistRange:DIVE.assistRange};
     p.sureDive=!!lunge;p.vx*=L?L.speed:1;p.vy*=L?L.speed:1;
     if(lunge){if(p.blockedBy){p.blockedBy.engaged=null;p.blockedBy=null;}if(p.engaged){p.engaged.blockedBy=null;p.engaged=null;}   // a Sure Tackle tears free of a blocker
-      const car=G.ball.state==='held'?G.ball.carrier:null;if(car&&car.team!==p.team&&dist(p,car)<SURE.range){p.steerDive.lock=car;p.steerDive.ang=sureAim(p,car,p.steerDive.sp);}}}}
+      const car=G.ball.state==='held'?G.ball.carrier:null;if(car&&car.team!==p.team&&dist(p,car)<SURE.range){p.steerDive.lock=car;p.steerDive.ang=sureAim(p,car,p.steerDive.sp);}}
+    else if(home){const S=p.steerDive;S.home=home;S.ang=leadAim(p,home,S.sp*0.9);p.vx=Math.cos(S.ang)*S.sp;p.vy=Math.sin(S.ang)*S.sp;p.face=S.ang;}   // Auto-aim
+    else{const S=p.steerDive,t=diveTarget(p);   // Manual: held roughly at him (an 8-way key is up to 22 degrees off), so dive where he'll be
+      if(t&&dist(p,t)<S.range){const w=leadAim(p,t,S.sp*0.9);if(Math.abs(wrapA(w-ang))<DIVE.snap){S.ang=w;p.vx=Math.cos(w)*S.sp;p.vy=Math.sin(w)*S.sp;p.face=w;}}}}}
 // Sure Tackle locks on to the ball carrier it was aimed near and homes in on where he's going. Hold the opposite way to call it off.
 const SURE={range:7,cone:1.4,turn:16,breakOff:2.2,extra:0.2,reach:1.6};
 function sureAim(p,car,sp){const d=dist(p,car),t=Math.min(0.4,d/Math.max(4,sp));return Math.atan2(car.y+car.vy*t-p.y,car.x+car.vx*t-p.x);}
-function steerDiveTick(c,ix,iy,m,dt){const S=c.steerDive;if(!S||c.dive<=0)return;const wrap=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};
+function steerDiveTick(c,ix,iy,m,dt){const S=c.steerDive;if(!S||c.dive<=0)return;const wrap=wrapA;
   const B=G.ball,car=B.state==='held'?B.carrier:null;
+  if(S.home){const t=diveTarget(c);if(!t)S.home=null;else if(t!==S.home)S.home=(t.spot&&S.home.spot)||dist(c,t)<AUTO.range?t:null;   // the catch or a hand-off moves the target
+    if(S.home){const want=leadAim(c,S.home,S.sp*0.9);if(m>0&&Math.abs(wrap(Math.atan2(iy,ix)-want))>AUTO.breakOff)S.home=null;   // holding hard the other way calls it off
+      else{const d=wrap(want-S.ang),mx=AUTO.turn*dt;S.ang+=Math.max(-mx,Math.min(mx,d));}}}
   if(S.lock&&(S.lock!==car||S.lock.out))S.lock=null;
   if(S.lock){const want=sureAim(c,S.lock,S.sp),d=wrap(want-S.ang);if(m>0&&Math.abs(wrap(Math.atan2(iy,ix)-want))>SURE.breakOff)S.lock=null;   // locked on: home in, unless you're holding hard the other way
     else{const mx=SURE.turn*dt;S.ang+=Math.max(-mx,Math.min(mx,d));if(dist(c,S.lock)<2.6&&!S.ext&&c.dive<0.06){S.ext=1;c.dive+=SURE.extra;S.T+=SURE.extra;}}}
-  if(!S.lock&&m>0){const d=wrap(Math.atan2(iy,ix)-S.ang),mx=DIVE.turn*dt;S.ang+=Math.max(-mx,Math.min(mx,d));}   // turn toward where you're holding
-  if(!S.lock&&car&&car.team!==c.team&&dist(c,car)<S.range){const d=wrap(Math.atan2(car.y-c.y,car.x-c.x)-S.ang);   // light aim assist: only when you're already heading roughly at him
-    if(Math.abs(d)<S.cone){const mx=S.assist*dt;S.ang+=Math.max(-mx,Math.min(mx,d));}}
+  if(!S.lock&&!S.home){let ast=null;const t=diveTarget(c);
+    if(t&&dist(c,t)<S.range){const w=leadAim(c,t,S.sp*0.9),d=wrap(w-S.ang);if(Math.abs(d)<S.cone&&(m===0||Math.abs(wrap(Math.atan2(iy,ix)-w))<S.cone))ast=w;}   // light aim assist: only while you're heading, and holding, roughly at him
+    if(ast!=null){const d=wrap(ast-S.ang),mx=S.assist*dt;S.ang+=Math.max(-mx,Math.min(mx,d));}
+    else if(m>0){const d=wrap(Math.atan2(iy,ix)-S.ang),mx=DIVE.turn*dt;S.ang+=Math.max(-mx,Math.min(mx,d));}}   // turn toward where you're holding
   const sp=S.sp*(1-DIVE.endSlow*(1-c.dive/S.T));c.vx=Math.cos(S.ang)*sp;c.vy=Math.sin(S.ang)*sp;c.face=S.ang;}
 function integrate(p,dt){
   if(p.stun>0&&p.dive<=0){p.vx*=Math.pow(0.02,dt);p.vy*=Math.pow(0.02,dt);}
@@ -1615,12 +1646,27 @@ function aiStep(p,dt){
 // ===== user =====
 function nearestTo(team,pt,excl){let b=null,bd=1e9;for(const p of G.teams[team]||[]){if(p.out||p===excl)continue;const d=dist(p,pt);if(d<bd){bd=d;b=p;}}return b;}
 function ballPt(){const B=G.ball;return B.state==='air'?{x:B.tx,y:B.ty}:{x:B.x,y:B.y};}
+// how soon a defender can stop the play, in seconds (lower is better): time to cut off the runner where he's heading,
+// plus time lost to being down, blocked or mid-dive, plus a little for chasing from behind him
+function meetTime(q,t,sp){const vx=t.vx||0,vy=t.vy||0,dx=t.x-q.x,dy=t.y-q.y,a=vx*vx+vy*vy-sp*sp,b=2*(dx*vx+dy*vy),c=dx*dx+dy*dy,T0=Math.hypot(dx,dy)/sp;
+  if(Math.abs(a)<1e-6)return T0;const D=b*b-4*a*c;if(D<0)return T0*2.5;const r=[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)].filter(x=>x>0).sort((x,y)=>x-y)[0];return r!=null?r:T0*2.5;}   // a runner faster than you away from you: you won't catch him
+function stopTime(q,car){const sp=Math.max(2,speedOf(q));let t;
+  if(car){t=Math.min(6,meetTime(q,car,sp));const f=G.play?dir(G.play.off):1;if(f*(car.x-q.x)>1.5&&Math.hypot(car.vx||0,car.vy||0)>2)t+=0.5;}   // he's already past you
+  else{const b=ballPt();t=Math.hypot(b.x-q.x,b.y-q.y)/sp;}
+  if(q.stun>0)t+=q.stun+0.2;if(q.blockedBy)t+=0.8;if(q.dive>0)t+=q.dive+0.4;if(q.dead>0)t+=1;return t;}
+// the defender best placed to stop the play; with excl, the best one other than excl
+function bestStopper(team,excl){const B=G.ball,car=B.state==='held'&&B.carrier&&B.carrier.team!==team?B.carrier:null;let b=null,bt=1e9;
+  for(const q of G.teams[team]||[]){if(q.out||q===excl)continue;const t=stopTime(q,car);if(t<bt){bt=t;b=q;}}return b;}
+function takeCtrl(n){if(!n||n===G.ctrl)return;G.ctrl=n;G.pendingCtrl=null;G.ctrlPop=time;sfx.blip();}
 function handleUser(dt){
   const P=G.play,B=G.ball;let c=G.ctrl;
   if(!c||c.out){G.ctrl=c=nearestTo(G.userTeam,ballPt());if(!c)return;}
-  if(settings.diff==='Easy'&&P.def===G.userTeam&&B.state==='held'&&B.carrier&&B.carrier.team===P.off&&c.dive<=0&&time>=(G.ctrlHold||0)&&time-(G.autoSwAt||0)>0.35){
-    const car=B.carrier;let n=null,nd=1e9;for(const q of G.teams[G.userTeam]){if(q.out||q.stun>0)continue;const d=dist(q,car);if(d<nd){nd=d;n=q;}}   // Easy: you're always the defender closest to the runner
-    if(n&&n!==c&&(c.stun>0||nd<dist(c,car)*0.8-0.4)){G.ctrl=c=n;G.pendingCtrl=null;G.autoSwAt=time;G.ctrlPop=time;}}   // only for a clearly closer man, so it never flickers
+  // Auto switch (Settings > Controls, on by default; always on in Easy): once the runner is past the line or the pass is caught,
+  // you become the defender best placed to stop him, when he's clearly better than yours. Never mid-dive, never right after you
+  // switched yourself, and not more than about once a second, so it doesn't flicker.
+  if((settings.autoSw!==false||settings.diff==='Easy')&&P.def===G.userTeam&&B.state==='held'&&B.carrier&&B.carrier.team===P.off&&(P.run||B.carrier!==P.qb)&&c.dive<=0&&time>=(G.ctrlHold||0)&&time-(G.autoSwAt||0)>(settings.diff==='Easy'?0.35:0.9)&&time-(G.tabAt||-9)>1.6){
+    const car=B.carrier,n=bestStopper(G.userTeam);
+    if(n&&n!==c){const tn=stopTime(n,car),tc=stopTime(c,car);if(c.stun>0||c.blockedBy||tn<tc*0.7-0.15){G.ctrl=c=n;G.pendingCtrl=null;G.autoSwAt=time;G.ctrlPop=time;}}}
   if(G.pendingCtrl&&c.dive<=0&&time>=(G.ctrlHold||0)){const n=nearestTo(G.userTeam,ballPt());G.pendingCtrl=null;if(n&&n!==c){G.ctrl=c=n;}}
   if(wasPressed('KeyR'))useSkill(c,false);
   let ix=0,iy=0,amag=1;if(isDown('ArrowLeft'))ix--;if(isDown('ArrowRight'))ix++;if(isDown('ArrowUp'))iy--;if(isDown('ArrowDown'))iy++;   // WASD arrive as arrows (see gameCode)
@@ -1642,14 +1688,17 @@ function handleUser(dt){
   if(wasPressed('Space')){
     if(isCar&&SIMPLE()&&canUserThrow())userThrow(c,bestReceiver(c));
     else if(isCar){if(c.stiffCd<=0&&armsOf(c)>0){startStiff(c);c.stiffCd=1.5;}}
-    else if(c.team!==P.off&&c.stun<=0&&c.dive<=0){const a=heldAim();startDive(c,a!=null?a:c.face);G.ctrlHold=time+0.5;}
+    else if(c.team!==P.off)G.diveBuf=time;   // on defense: dive now, or the moment you're back on your feet (mashing the key still works)
   }
+  if(G.diveBuf!=null&&c.team!==P.off&&!isCar){if(time-G.diveBuf>0.3)G.diveBuf=null;
+    else if(c.stun<=0&&c.dive<=0){G.diveBuf=null;const pt=pointing(c),tg=autoAimOn()?autoTarget(c,pt):null;startDive(c,pt,false,tg);G.ctrlHold=time+0.5;}}
+  G.aimTgt=c.team!==P.off&&autoAimOn()&&c.dive<=0&&mode==='live'?autoTarget(c,pointing(c)):null;   // drawn as a red ring: dive now and you go at him
   if(c.team===P.off&&isCar&&c===P.qb&&P.canPass){
     for(const k of ['KeyQ','KeyE','KeyV']){if(wasPressed(k)){const r=P.recv[k];
       if(r&&!r.out){if(armsOf(c)===0)announce(`${c.name} has no arms to throw with. Run it!`);else throwTo(c,r);}break;}}
   }
   if(wasPressed('Tab')){let n;
-    if(c.team!==P.off)n=nearestTo(G.userTeam,ballPt(),c);
+    if(c.team!==P.off){n=bestStopper(G.userTeam);if(!n||n===c)n=bestStopper(G.userTeam,c);G.tabAt=time;if(n&&n!==c)G.ctrlPop=time;}   // one press: the man best placed to stop him (if that's you already, the next best)
     else{const car=B.state==='held'&&B.carrier&&B.carrier.team===G.userTeam&&!B.carrier.out?B.carrier:null;
       n=car&&car!==c?car:(B.state==='air'&&B.target&&B.target!==c&&!B.target.out?B.target:nearestTo(G.userTeam,ballPt(),c));}
     if(n&&n!==c){G.ctrl=n;sfx.blip();}}
@@ -1674,7 +1723,7 @@ function tapControl(gx,gy){   // touch: tap one of your own zombies to take him 
   for(const q of G.teams[u]||[]){if(q.out)continue;const d=Math.hypot(q.x+1.2-tx,q.y-ty);if(d<bd){bd=d;best=q;}}
   if(!best||best===c)return false;
   if(P.off===u&&c&&!c.out&&B.state==='held'&&B.carrier===c&&mode==='live'){skillFx&&skillFx('label',c,{dur:0.9,follow:true,name:'YOU HAVE THE BRAIN',does:''});return true;}   // never walk away from the brain
-  G.ctrl=best;G.pendingCtrl=null;G.ctrlHold=time+0.6;G.autoSwAt=time+1.2;G.ctrlPop=time;sfx.blip();return true;}
+  G.ctrl=best;G.pendingCtrl=null;G.ctrlHold=time+0.6;G.autoSwAt=time+1.2;G.tabAt=time;G.ctrlPop=time;sfx.blip();return true;}
 function throwTo(qb,r){
   const P=G.play,B=G.ball,SPD=21;let tx=r.x,ty=r.y,fl=0;
   for(let i=0;i<3;i++){fl=Math.hypot(tx-qb.x,ty-qb.y)/SPD;tx=r.x+r.vx*fl;ty=r.y+r.vy*fl;}
@@ -1752,7 +1801,7 @@ function fumble(c){const B=G.ball,P=G.play;const a=Math.random()*Math.PI*2;Objec
 function impactOf(d,c){const dx=c.x-d.x,dy=c.y-d.y,L=Math.hypot(dx,dy)||1;return Math.max(0,((d.vx-c.vx)*dx+(d.vy-c.vy)*dy)/L);}
 function tryTackle(d,c){
   if(c.sandT>0&&!(d.sure||(d.sureDive&&d.dive>0)))return false;   // Sand Blind: every normal tackle misses
-  let brk=c.stiff>0?0.55:0.08;if(c.type==='shambler')brk+=0.08;if(c.burst>0)brk+=0.1;if(d.dive>0)brk*=0.5;if(d.sureDive&&d.dive>0)brk*=0.5;if(legsOf(d)===0)brk+=0.3;if(armsOf(d)===0)brk+=0.25;if(c.slipT>0)brk=0.92;if(d.sure)brk*=0.5;if(!(c.slipT>0))brk=Math.min(0.95,brk/SK(d,'bite'));if(d.sureDive&&d.dive>0)brk=Math.min(brk,0.2);
+  let brk=c.stiff>0?0.55:0.08;if(c.type==='shambler')brk+=0.08;if(c.burst>0)brk+=0.1;if(d.dive>0)brk*=d.steerDive&&d.steerDive.home?1:0.5;if(d.steerDive&&d.steerDive.home&&d.dive>0)brk+=AUTO.brk;if(d.sureDive&&d.dive>0)brk*=0.5;if(legsOf(d)===0)brk+=0.3;if(armsOf(d)===0)brk+=0.25;if(c.slipT>0)brk=0.92;if(d.sure)brk*=0.5;if(!(c.slipT>0))brk=Math.min(0.95,brk/SK(d,'bite'));if(d.sureDive&&d.dive>0)brk=Math.min(brk,0.2);
   if(Math.random()<brk){if(d===G.ctrl)skillFx('label',c,{dur:1.1,follow:true,name:c.slipT>0?'SLIPPED FREE!':c.stiff>0?'STIFF ARM!':'BROKE THE TACKLE!',does:''});d.stun=1.0;d.dive=0;d.vx=-d.vx*0.3;d.vy=-d.vy*0.3;sfx.hit();if(c.stiff>0){stiffShove(c,d);{const l=pickFor(LINES.stiff,c.name,d.name);if(l)announce(l.split('{n}').join(c.name));}c.stiff=Math.min(c.stiff,0.12);}return false;}
   // damage scales with closing speed (measured: median ~7 yd/s, top 5% above 13.5)
   const imp=impactOf(d,c),tier=imp>=13.5?3:imp>=10?2:imp>=4?1:0;
@@ -2523,6 +2572,7 @@ function drawPlayer(p){
   if(G&&G.ctrl===p&&live){const hot=mode==='live'&&G.play&&p===G.play.qb&&G.ball.carrier===p&&G.play.canPass&&pressureOn(p)<3.2;
     const calm=hot&&window.A11Y&&A11Y.calm();ctx.strokeStyle=hot?(calm||Math.sin(time*25)>0?'#ff3b3b':'#ff9a4a'):'#ffe14a';ctx.lineWidth=calm?5:3;ctx.beginPath();ctx.ellipse(x,y+1,size*0.42,size*0.13,0,0,7);ctx.stroke();
     const pu=time-(G.ctrlPop||-9);if(pu<0.35){const k=pu/0.35;ctx.globalAlpha=1-k;ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(x,y+1,size*(0.42+k*0.5),size*(0.13+k*0.16),0,0,7);ctx.stroke();ctx.globalAlpha=1;}}   // the ring pops when you're switched
+  if(G&&G.aimTgt===p&&live&&mode==='live'){ctx.save();ctx.strokeStyle='#ff3b3b';ctx.lineWidth=3;ctx.setLineDash([6,4]);ctx.beginPath();ctx.ellipse(x,y+1,size*0.5,size*0.16,0,0,7);ctx.stroke();ctx.restore();}   // Auto-aim: dive now and you go at him
   let [view,flip]=viewOf(p);let pose='run',diveRot=0;
   const carrier=G&&G.ball&&G.ball.state==='held'&&G.ball.carrier===p;
   const down=(p.stun>0&&live&&!(p.batT>0))||p.tumble>0||p.dead>0;
@@ -2677,7 +2727,7 @@ function coachTip(){   // the guided first drive: one short tip for whatever the
     return G.coach.off===0?(T?'Pick a play: tap a card. Swipe the cards for more plays. There is no play clock while you learn.':'Pick a play: click a card or press 1 to 8. The arrow keys turn the page. There is no play clock while you learn.')
       :`Reach the green line (${biteYds()} yds) or they take a bite.`;}
   if(mode!=='presnap'&&mode!=='live')return null;
-  if(!off)return T?'Chase the ball carrier and tap DIVE to tackle. You switch to whoever is closest to the ball.':'Chase the ball carrier and press Space to dive and tackle. You switch to whoever is closest to the ball.';
+  if(!off){const ring=autoAimOn()?' When a red ring shows under him, your dive goes right at him.':'';return (T?'Chase the ball carrier and tap DIVE to tackle.':'Chase the ball carrier and press '+(typeof keyName==='function'&&typeof keyBinds==='function'?keyName(keyBinds().act[0]):'Space')+' to dive and tackle.')+ring;}
   if(c&&B.state==='held'&&B.carrier===c&&c===P.qb&&P.canPass)return SIMPLE()
     ?(T?'Steer with your left thumb. Tap THROW to pass to the OPEN receiver, or tap any receiver.':'Move with WASD or hold the mouse. Press Space to throw to the OPEN receiver, or click any receiver.')
     :(T?'Tap a yellow letter to throw to that receiver.':'Press Q, E or V to throw to the receiver wearing that letter.');
@@ -3291,16 +3341,16 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.16"></script>
-<script src="halftime.js?v=0.14.16"></script>
-<script src="ceremony.js?v=0.14.16"></script>
-<script src="season.js?v=0.14.16"></script>
-<script src="yard.js?v=0.14.16"></script>
-<script src="altar.js?v=0.14.16"></script>
-<script src="book.js?v=0.14.16"></script>
-<script src="playbook.js?v=0.14.16"></script>
-<script src="a11y.js?v=0.14.16"></script>
-<script src="wide.js?v=0.14.16"></script>
-<script src="poki.js?v=0.14.16"></script>
+<script src="field.js?v=0.14.17"></script>
+<script src="halftime.js?v=0.14.17"></script>
+<script src="ceremony.js?v=0.14.17"></script>
+<script src="season.js?v=0.14.17"></script>
+<script src="yard.js?v=0.14.17"></script>
+<script src="altar.js?v=0.14.17"></script>
+<script src="book.js?v=0.14.17"></script>
+<script src="playbook.js?v=0.14.17"></script>
+<script src="a11y.js?v=0.14.17"></script>
+<script src="wide.js?v=0.14.17"></script>
+<script src="poki.js?v=0.14.17"></script>
 </body>
 </html>
