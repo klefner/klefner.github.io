@@ -13,17 +13,17 @@ const DIVS=['Crypt Division','Bog Division'];
 // Colors stay clear of the turf green and of the Shift's purple, so every opponent stands out on the field.
 const LEAGUE=[
   {name:'Graveyard Shift',div:0,sp:'zombie',jersey:'#6a2c9c',trim:'#f3c34b'},
-  {name:'Moldy Mummies',div:0,sp:'mummy',jersey:'#c25a26',trim:'#efe6cf',gm:'hoarder'},
-  {name:'Casket Crushers',div:0,sp:'zombie',jersey:'#2b3a8c',trim:'#c9d0de',gm:'spender'},
-  {name:'Wailing Banshees',div:0,sp:'zombie',jersey:'#1f7a7a',trim:'#e6f2ef',gm:'trainer'},
-  {name:'Tombstone Tumblers',div:0,sp:'zombie',jersey:'#555b63',trim:'#f2d14a',gm:'tinkerer'},
-  {name:'Crypt Creepers',div:0,sp:'mummy',jersey:'#7a1424',trim:'#e8d6a0',gm:'gambler'},
-  {name:'Swamp Stinkers',div:1,sp:'zombie',jersey:'#6e5a24',trim:'#c8e04a',gm:'patcher'},
-  {name:'Marrow Munchers',div:1,sp:'zombie',jersey:'#8a1f5c',trim:'#f2e6ea',gm:'spender'},
-  {name:'Night Shamblers',div:1,sp:'zombie',jersey:'#1b2048',trim:'#9fc2ff',gm:'trainer'},
-  {name:'Pumpkin Rotters',div:1,sp:'zombie',jersey:'#d4731a',trim:'#2a1a10',gm:'gambler'},
-  {name:'Ghoul Patrol',div:1,sp:'mummy',jersey:'#26262c',trim:'#9dff57',gm:'hoarder'},
-  {name:'Coffin Dodgers',div:1,sp:'mummy',jersey:'#6b4426',trim:'#f0c896',gm:'patcher'}];
+  {name:'Moldy Mummies',div:0,sp:'mummy',jersey:'#c25a26',trim:'#efe6cf',gm:'hoarder',idn:{tier:2,style:'Ground and pound',line:"They pound it up the middle and tackle hard, but they're slow. Spread them out.",off:{dive:2,draw:1.5,bomb:0.5},def:{wall:2,blitz:1.3},sk:{bite:1.1,spd:0.94}}},
+  {name:'Casket Crushers',div:0,sp:'zombie',jersey:'#9aa7b8',trim:'#1d2a6b',gm:'spender',kit:{pat:'hoops',hmark:'twin',sleeve:'double',socks:'hoops',pants:'#1d2a6b'},idn:{tier:3,style:'Blitz-happy',line:'They blitz all game and hit hard. Screens and draws punish it.',off:{slant:1.4,dive:1.3},def:{blitz:2.6,press:1.6,prevent:0.4},sk:{bite:1.1,grit:1.05,hands:0.92}}},
+  {name:'Wailing Banshees',div:0,sp:'zombie',jersey:'#1f7a7a',trim:'#e6f2ef',gm:'trainer',kit:{pat:'sash',hmark:'dot',sleeve:'band',socks:'tall',pants:'#e6f2ef'},idn:{tier:2,style:'Air raid',line:'They throw deep all game and catch everything, but they tackle softly.',off:{bomb:2.6,curl:1.6,rollout:1.3,dive:0.5},def:{zone:1.4},sk:{hands:1.1,arm:1.1,bite:0.9}}},
+  {name:'Tombstone Tumblers',div:0,sp:'zombie',jersey:'#555b63',trim:'#f2d14a',gm:'tinkerer',kit:{pat:'stripes',hmark:'bolt',sleeve:'solid',socks:'tall',pants:'#2f3338'},idn:{tier:1,style:'Trick plays',line:'Expect Rigor Mortis and fake punts. Fun to watch, and easy to bite.',off:{rollout:1.6,screen:1.4,rigor:2.5},def:{spy:1.5,fence:1.3},sk:{grit:0.92,bite:0.95},tricks:['rigor','fakepunt']}},
+  {name:'Crypt Creepers',div:0,sp:'mummy',jersey:'#7a1424',trim:'#e8d6a0',gm:'gambler',kit:{pat:'panels',hmark:'twin',sleeve:'band',socks:'band',pants:'#e8d6a0'},idn:{tier:3,style:'Brick wall defense',line:'A stingy defense that keeps everything in front of it. Their offense is plain.',off:{dive:1.4,curl:1.3,bomb:0.6},def:{zone:1.6,fence:1.6,prevent:1.4,blitz:0.6},sk:{bite:1.08,grit:1.08,spd:0.95}}},
+  {name:'Swamp Stinkers',div:1,sp:'zombie',jersey:'#6e5a24',trim:'#c8e04a',gm:'patcher',kit:{pat:'split',hmark:'dot',sleeve:'double',socks:'hoops',pants:'#3b3016'},idn:{tier:1,style:'Slow and sloppy',line:'They shamble up the middle and drop easy catches. A good first rival.',off:{dive:2,sweep:0.6,bomb:0.6},def:{man:1.3},sk:{spd:0.93,hands:0.9}}},
+  {name:'Marrow Munchers',div:1,sp:'zombie',jersey:'#8a1f5c',trim:'#f2e6ea',gm:'spender',kit:{pat:'yoke',hmark:'wide',sleeve:'solid',socks:'band',pants:'#f2e6ea'},idn:{tier:2,style:'Speed demons',line:'Fast runners who love sweeps and screens. They fall apart when you hit them.',off:{sweep:2.4,screen:1.6,draw:1.3,bomb:0.7},def:{press:1.4},sk:{spd:1.1,grit:0.9}}},
+  {name:'Night Shamblers',div:1,sp:'zombie',jersey:'#1b2048',trim:'#9fc2ff',gm:'trainer',kit:{pat:'hoops2',hmark:'bolt',sleeve:'band',socks:'hoops',pants:'#9fc2ff'},idn:{tier:2,style:'Deep threat',line:'A big arm, long throws, and a defense that drops deep. Run the ball on them.',off:{bomb:2,rollout:1.6},def:{prevent:2.2,zone:1.3,blitz:0.6},sk:{arm:1.1,spd:1.04,bite:0.94}}},
+  {name:'Pumpkin Rotters',div:1,sp:'zombie',jersey:'#d4731a',trim:'#2a1a10',gm:'gambler',kit:{pat:'pin',hmark:'none',sleeve:'solid',socks:'tall',pants:'#2a1a10'},idn:{tier:1,style:'Wild gamblers',line:'They blitz and bomb on every down. Big plays both ways, and lots of mistakes.',off:{bomb:2.2,rollout:1.4,dive:0.6},def:{blitz:2.2,press:1.4,zone:0.6},sk:{hands:0.9,arm:0.95}}},
+  {name:'Ghoul Patrol',div:1,sp:'mummy',jersey:'#26262c',trim:'#9dff57',gm:'hoarder',kit:{pat:'sash',hmark:'twin',sleeve:'double',socks:'band',pants:'#26262c'},idn:{tier:3,style:'Ball hawks',line:'Tight man coverage and grabby hands. Throw carefully or get picked off.',off:{curl:1.4,slant:1.3},def:{man:1.8,press:1.8,spy:1.3},sk:{hands:1.12,spd:1.03,grit:0.94}}},
+  {name:'Coffin Dodgers',div:1,sp:'mummy',jersey:'#6b4426',trim:'#f0c896',gm:'patcher',kit:{pat:'yoke',hmark:'dot',sleeve:'band',socks:'band',pants:'#f0c896'},idn:{tier:2,style:'Escape artists',line:'A scrambling QB who rolls out and runs, and slippery backs. Seal the edges.',off:{rollout:2.4,draw:1.6,sweep:1.3},def:{spy:1.4},sk:{spd:1.06,bite:0.92}}}];
 // What each General Manager does with his Bones every week: share spent, Power per Bone, and a quirk.
 const GMS={
   spender:{name:'The Spender',share:0.9,eff:1.0,bench:1},   // buys stars, even with an empty bench
@@ -241,11 +241,43 @@ function draftAuto(){if(!CAREER.draft)draftStart();if(draftNext()===0){const z=C
 // ----- putting a league team on the field: name, roster, colors and species for the engine's team slot 1 -----
 const TEAMS_HOME=JSON.parse(JSON.stringify(TEAMS[0])),TEAMS_AWAY=JSON.parse(JSON.stringify(TEAMS[1]));
 function lgStyle(id){const d=LEAGUE[id],B=ZSTYLE[d.sp];
-  return Object.assign({},B,{jersey:d.jersey,jerseyDk:lgShade(d.jersey,-0.3),sock:d.jersey,helmet:lgShade(d.jersey,-0.12),helmetHi:lgShade(d.jersey,0.35),trim:d.trim,stripe:d.trim});}
+  const k=d.kit||{},o=Object.assign({},B,{jersey:d.jersey,jerseyDk:lgShade(d.jersey,-0.3),sock:d.jersey,helmet:lgShade(d.jersey,-0.12),helmetHi:lgShade(d.jersey,0.35),trim:d.trim,stripe:d.trim},k);
+  if(k.pants)o.pantsDk=lgShade(k.pants,-0.22);return o;}
 function leagueApply(id){const d=LEAGUE[id],t=careerLoad()&&CAREER.teams[id];
   if(CAREER)TEAMS[0]=Object.assign({},TEAMS_HOME,{players:userTeam().squad.map(z=>[z.name,z.num,z.look])});
   TEAMS[1]=Object.assign({},TEAMS_AWAY,{name:d.name,jersey:d.jersey,trim:d.trim,skin:(d.sp==='zombie'?TEAMS_HOME:TEAMS_AWAY).skin,ez:lgShade(d.jersey,-0.45),players:t?t.roster.map(p=>p.slice()):lgRoster(d.sp)});
   TEAM_STYLE[1]=id===1?null:lgStyle(id);if(typeof PITCH!=='undefined')PITCH.seed=null;}
+// ----- team identity (0.14.14): each rival's style, what it calls more or less often, and a small stat tilt (a strength and a weakness).
+// The tilt keeps the average the same, so Team Power still means what it says in a Season. In a Quick Game the tier sets how good they are.
+const TIER_NAME=['','Easy','Medium','Tough'],TIER_K=[1,0.94,1,1.06];
+const teamIdn=id=>(LEAGUE[id]||{}).idn||null;
+function idnSk(id,base){const I=teamIdn(id);if(!I||!I.sk)return base;let g=1;for(const S of STATS)g*=I.sk[S.k]||1;g=Math.pow(g,1/STATS.length);
+  const o=Object.assign({},base);for(const S of STATS)o[S.k]=(o[S.k]||1)*(I.sk[S.k]||1)/g;return o;}
+// Quick Game: a random rival every time (never the same one twice running), shown on a matchup screen first.
+const QG={opp:null,last:null};
+function quickPick(){const ids=LEAGUE.map((d,i)=>i).filter(i=>i>0&&i!==QG.last);return lgPick(ids);}
+function quickApply(id,players){leagueReset();const d=LEAGUE[id];
+  TEAMS[1]=Object.assign({},TEAMS_AWAY,{name:d.name,jersey:d.jersey,trim:d.trim,skin:(d.sp==='zombie'?TEAMS_HOME:TEAMS_AWAY).skin,ez:lgShade(d.jersey,-0.45),
+    players:players?players.map(p=>p.slice()):id===1?TEAMS_AWAY.players.map(p=>p.slice()):lgRoster(d.sp)});
+  TEAM_STYLE[1]=id===1?null:lgStyle(id);if(typeof PITCH!=='undefined')PITCH.seed=null;}
+function quickStats(){if(!G||!G.quick)return;const id=G.quick.opp,I=teamIdn(id);if(!I)return;G.idn=[null,I];
+  const base={};for(const S of STATS)base[S.k]=TIER_K[I.tier]||1;G.teams[1].forEach(p=>{p.sk=idnSk(id,base);});
+  G.tricks=[[],(I.tricks||[]).slice()];}
+function quickGo(){const id=QG.opp;QG.last=id;quickApply(id);startGame();G.quick={opp:id};quickStats();}
+const tierDots=t=>'<span style="color:#f3c34b">'+'●'.repeat(t)+'</span><span style="opacity:.35">'+'●'.repeat(3-t)+'</span>';
+function quickOpen(again){if(!again||QG.opp==null)QG.opp=quickPick();else{const was=QG.opp;QG.last=was;QG.opp=quickPick();}
+  const id=QG.opp,D=LEAGUE[id],I=teamIdn(id)||{tier:2,style:'',line:''};
+  seasonSub('QUICK GAME',`<div class="sn-card"><div class="sn-team" style="background:${LEAGUE[0].jersey};color:#fff"><div class="nm">${LEAGUE[0].name}</div><div class="lb">You</div></div>
+      <div class="sn-vs">VS</div>
+      <div class="sn-team" style="background:${D.jersey};color:${D.trim}"><div class="nm">${D.name}</div><div class="lb">${I.style}</div></div></div>
+    <canvas id="qgPort" width="640" height="300" style="display:block;width:560px;height:262px;margin:0 auto 6px"></canvas>
+    <div class="sn-verdict"><b style="color:#f3c34b">${I.style}.</b> ${I.line}<br>Rival strength: ${tierDots(I.tier)} ${TIER_NAME[I.tier]}</div>`,
+    [{label:'Play',sub:'kick off against the '+D.name,act:()=>quickGo()},{label:'Another Rival',sub:'pick a different team',act:()=>quickOpen(true)},{label:'Main Menu',act:()=>toTitle()}],()=>toTitle());
+  quickPort(id);}
+function quickPort(id){const cv=document.getElementById('qgPort');if(!cv||!cv.getContext||typeof drawZombie!=='function')return;const c=cv.getContext('2d');if(!c)return;c.clearRect(0,0,640,300);
+  const S0=ZSTYLE.zombie,S1=id===1?ZSTYLE.mummy:lgStyle(id),L={la:1,ra:1,ll:1,rl:1,head:1},t=(typeof time==='number'?time:0);
+  drawZombie(c,170,250,190,{team:S0,body:'wr',view:'front',phase:0,speed:0,limbs:L,pose:'stand',num:'12',t,seed:3});
+  drawZombie(c,470,250,190,{team:S1,body:'wr',view:'front',flip:true,phase:0,speed:0,limbs:L,pose:'stand',num:'27',t,seed:id});}
 function leagueReset(){TEAMS[0]=JSON.parse(JSON.stringify(TEAMS_HOME));TEAMS[1]=JSON.parse(JSON.stringify(TEAMS_AWAY));TEAM_STYLE[0]=TEAM_STYLE[1]=null;if(typeof PITCH!=='undefined')PITCH.seed=null;}
 
 // ----- the game itself: start your week's game, and book the result when it ends -----
@@ -261,7 +293,7 @@ function skOf(z){const o={};for(const S of STATS)o[S.k]=skFactor(zEff(z,S.k));re
 function oppSk(power,frail){const L=Math.max(-2,Math.min(6,(power-30)/13))-(frail?0.9:0),o={};for(const S of STATS)o[S.k]=skFactor(L+lgRand(-0.3,0.3));return o;}
 function seasonStats(){if(!G||!G.season||!careerLoad())return;const u=userTeam(),op=CAREER.teams[G.season.opp];
   G.teams[0].forEach((p,i)=>{const z=u.squad[i];if(z){p.sk=skOf(z);p.zid=z.id;}});
-  G.teams[1].forEach(p=>{p.sk=oppSk(op.power);});
+  G.teams[1].forEach(p=>{p.sk=idnSk(G.season.opp,oppSk(op.power));});G.idn=[null,teamIdn(G.season.opp)];
   G.season.benchList=[u.bench.map(z=>({name:z.name,num:z.num,look:z.look,sk:skOf(z),zid:z.id})),
     (op.bench||[]).map(b=>({name:b[0],num:b[1],look:b[2]||null,sk:oppSk(op.power,true)}))];
   G.tricks=[(u.plays||[]).slice(),(op.plays||[]).slice()];   // each side's trick plays, for the play calls
@@ -453,7 +485,7 @@ function snShops(){const due=pendingEnd()[0],parts=yourZombies().reduce((n,z)=>n
 function matchCard(opp,home){const u=userTeam(),o=CAREER.teams[opp],D=LEAGUE[opp];
   return `<div class="sn-card"><div class="sn-team" style="background:${LEAGUE[0].jersey};color:#fff"><div class="nm">${LEAGUE[0].name}</div><div class="pw">${Math.round(u.power)}</div><div class="lb">Team Power · ${recStr(u)}</div></div>
       <div class="sn-vs">${home?'VS':'AT'}</div>
-      <div class="sn-team" style="background:${D.jersey};color:${D.trim}"><div class="nm">${D.name}</div><div class="pw">${Math.round(o.power)}</div><div class="lb">Team Power · ${recStr(o)}</div></div></div>`;}
+      <div class="sn-team" style="background:${D.jersey};color:${D.trim}"><div class="nm">${D.name}</div><div class="pw">${Math.round(o.power)}</div><div class="lb">Team Power · ${recStr(o)}</div></div></div>${D.idn?`<div class="sn-verdict" style="font-size:21px;margin-bottom:6px"><b style="color:#f3c34b">${D.idn.style}.</b> ${D.idn.line}</div>`:''}`;}
 function standingsHTML(){return [0,1].map(d=>`<h2>${DIVS[d]}</h2><table class="sn-tbl"><tr><th>Team</th><th>W</th><th>L</th><th>+/-</th><th>Power</th></tr>${
   standings(d).map(t=>`<tr class="${t.id===0?'you':''}"><td>${teamDot(t.id)}${LEAGUE[t.id].name}</td><td>${t.w}</td><td>${t.l}</td><td>${t.pf-t.pa>0?'+':''}${t.pf-t.pa}</td><td>${Math.round(t.power)}</td></tr>`).join('')}</table>`).join('');}
 function seasonSub(title,html,items,back,keep){seasonDOM();SN.sub=title;SN.back=back||null;$('snSubH').textContent=title;$('snSubBody').innerHTML=html;

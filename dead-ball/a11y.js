@@ -245,6 +245,8 @@ const SEL_TIPS=[
   ['#rec','Your wins and losses so far.'],
   ['#keysNote',D('Pick an action, then press the new key for it. Esc cancels.','Pick an action, then press the new key for it on your keyboard.')],
   ['#cards .card',D('A play you can call. Click it, or press its number.','A play you can call. Tap it.')],
+  ['#pcNav .pcarr',D('More plays. Click the arrows, or press the left and right arrow keys or Q and E.','More plays. Tap the arrows, or swipe the cards.')],
+  ['#pcPunt','Head Punt: your QB heads the brain 35 yards downfield. Only when the brain has two bites.'],
   ['.pctimer',()=>settings.clock===0?'The play clock is off, so take your time.':'The play clock. Pick before it runs out, or the highlighted play is picked for you.'],
   ['#pcbar',D('Your keys for this play. They light up when you can use them.','Your buttons for this play. They light up when you can use them.')],
   ['.pcsit','What is happening and what you need on this play.'],
@@ -304,7 +306,7 @@ function gather(key){const out=[],seenT=new Set(),add=(t,tgt,y)=>{if(!t||seenT.h
   for(const c of canvasTips(key))add(c.t,{r:c.r},c.r.y);
   let ov=null;try{ov=document.querySelector('.overlay.show');}catch(e){}
   if(ov&&key!=='show'&&!/^yard/.test(key)){
-    if(key==='howto'){const h=ov.querySelector('.panel h1');if(h)add(D('Scroll down to read it all. Click Back (or press Esc) when you are done.','Swipe up to read it all. Tap Back when you are done.'),{sel:'.panel h1',ov},0);}
+    if(key==='howto'){const h=ov.querySelector('.panel h1');if(h)add(D('Scroll down to read it all. Click the X at the top right, or press Esc, to close it any time.','Swipe up to read it all. Tap the X at the top right to close it any time.'),{sel:'.panel h1',ov},0);}
     for(const [s,t] of SEL_TIPS){const e=ov.querySelector(s);if(visible(e)){const g=elCenterGame(e);add(t,{sel:s,ov},g?g.y:0);}}
     for(const m of ov.querySelectorAll('.menu'))for(const b of m.querySelectorAll('.mi')){if(b.classList.contains('dis')&&b.classList.contains('hdr'))continue;
       const txt=strip(b.innerHTML);const hit=MENU_TIPS.find(([re])=>re.test(txt));if(hit&&visible(b)){const g=elCenterGame(b);add(hit[1],{menu:m.id,idx:b.dataset.idx,ov},g?g.y:0);}}}

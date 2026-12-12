@@ -72,6 +72,11 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 .panel th{color:#9dff57;font-weight:700}
 .kbd{display:inline-block;background:#26381c;border:1px solid #5c7d47;border-radius:4px;padding:0 6px;font-weight:700;color:#fff}
 .btnrow{display:flex;justify-content:center;margin-top:14px}
+#howto .panel{width:594px;padding-right:70px}
+.xclose{position:sticky;top:0;float:right;margin:-4px -60px -52px 0;width:52px;height:52px;box-sizing:border-box;border-radius:50%;background:#2f5a1c;border:2px solid #9dff57;color:#fff;font:34px/46px 'Bangers',Arial,sans-serif;text-align:center;cursor:pointer;z-index:2;box-shadow:0 2px 10px #000}
+.xclose::before,.xclose::after{content:'';position:absolute;left:50%;top:50%;width:26px;height:5px;margin:-2.5px 0 0 -13px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+.xclose::after{transform:rotate(-45deg)}
+.xclose:hover,.xclose:focus-visible{background:#3e7a24;outline:none;box-shadow:0 0 14px rgba(157,255,87,.6)}
 .btn{font-family:'Bangers';font-size:26px;letter-spacing:2px;padding:6px 30px;border-radius:8px;background:#2f5a1c;border:2px solid #9dff57;color:#fff;cursor:pointer}
 #playcall{justify-content:flex-end;padding-bottom:18px;background:linear-gradient(to top,rgba(5,8,4,.92) 0%,rgba(5,8,4,.55) 45%,rgba(5,8,4,0) 70%)}
 .pchead{font-family:'Bangers';font-size:38px;letter-spacing:2px;text-align:center;color:#fff;text-shadow:0 2px 0 #000}
@@ -88,6 +93,17 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 .pctimer{height:6px;background:#26381c;border-radius:3px;width:500px;margin:10px auto 4px;overflow:hidden}
 .pctimer div{height:100%;background:#9dff57;width:100%}
 .pchint{text-align:center;font-size:20px;color:#b7c4a8}
+.cards{touch-action:none}
+.card{min-height:214px}
+.card.punt{border-color:#8a6d1f}.card.punt.on{border-color:#ffd84a}
+#pcNav{display:none;align-items:center;justify-content:center;gap:16px;margin-top:10px;position:relative;width:680px}
+.pcarr{width:72px;height:56px;border-radius:12px;background:rgba(20,30,16,.9);border:2px solid #9dff57;color:#fff;font:52px/50px 'Bangers',Arial,sans-serif;text-align:center;cursor:pointer;user-select:none}
+.pcarr:hover{background:#2f5a1c}.pcarr:active{transform:scale(.94)}
+.pcmid{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:210px}
+#pcDots{display:flex;gap:10px}#pcDots span{width:16px;height:16px;border-radius:50%;background:#34502a;border:2px solid #5e8a46;cursor:pointer}
+#pcDots span.on{background:#9dff57;border-color:#9dff57}#pcDots span.sp{border-color:#ffd84a}#pcDots span.sp.on{background:#ffd84a}
+#pcLab{font:24px 'Bangers',Arial,sans-serif;letter-spacing:1.5px;color:#f3c34b;text-shadow:0 1px 0 #000}
+.hpill{position:absolute;right:0;top:50%;transform:translateY(-50%);display:none;align-items:center;padding:6px 12px;border-radius:10px;background:rgba(60,48,8,.9);border:2px solid #ffd84a;color:#ffd84a;font:22px 'Bangers',Arial,sans-serif;letter-spacing:1px;cursor:pointer}
 #keysMenu .mi{font-size:25px;padding:3px 18px;text-align:left;display:flex;justify-content:space-between;gap:18px;min-width:470px}
 #keysMenu .mi .kk{font-family:Arial;font-weight:bold;font-size:20px;letter-spacing:0;color:#151a12;background:#e9efe0;border-radius:6px;padding:1px 9px;box-shadow:0 2px 0 #7f8a74;align-self:center;white-space:nowrap}
 #keysMenu .mi .kk i{font-style:normal;color:#5d6b52;font-weight:normal}
@@ -138,6 +154,7 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <div id="howto" class="overlay dim">
  <div class="panel">
+  <div class="xclose" id="howX" role="button" tabindex="0" aria-label="Close How to Play" title="Close (Esc)"></div>
   <h1>How to Play</h1>
   <h2>Quick start</h2>
   <ul>
@@ -169,16 +186,26 @@ canvas{display:block;width:720px;height:1280px;background:#000}
   <p>Every zombie is a little different: some are quicker than others, and any of them can stumble mid-run. A zombie missing a leg stumbles a lot more often.</p>
   <p><b>Shamblers</b> (linemen): slow and very tough. <b>Fresh Ones</b> (running back, receivers): fast and fragile. <b>Brainiac</b> (quarterback): best arm, fragile.</p>
   <h2>Plays</h2>
+  <p>You get 8 plays on each side of the ball, four to a page. Turn the page with the arrows under the cards, the <span class="kbd">←</span> <span class="kbd">→</span> keys or <span class="kbd">Q</span> <span class="kbd">E</span>, or swipe the cards on a touch screen, and press <span class="kbd">1</span>–<span class="kbd">8</span> to call any play from any page. Trick plays you own and the Head Punt sit on a third page. The play clock gets a few extra seconds when there is more than one page, so looking costs you nothing. Every play beats something and loses to something, and the other team notices if you keep calling the same thing.</p>
   <table>
    <tr><th>Offense</th><th>What it does</th></tr>
-   <tr><td>1 · Shamble Dive</td><td>Hand-off to the running back up the middle.</td></tr>
-   <tr><td>2 · Slant</td><td>Receivers cut toward the middle. Quick, short throws.</td></tr>
-   <tr><td>3 · Screen</td><td>Short toss to the running back behind blockers. Beats the Blitz.</td></tr>
-   <tr><td>4 · Hail Mummy</td><td>Both receivers go deep. Big gain or big trouble.</td></tr>
+   <tr><td>1 · Shamble Dive</td><td>Hand-off to the running back straight up the middle. Safe, short gain. Beats Deep Grave.</td></tr>
+   <tr><td>2 · Slant</td><td>Receivers cut toward the middle for quick throws. Beats Zone and Deep Grave.</td></tr>
+   <tr><td>3 · Screen</td><td>Short toss to the running back behind a blocker. Beats Grabby Hands and Deep Grave.</td></tr>
+   <tr><td>4 · Hail Mummy</td><td>Both receivers go deep. Big gain or big trouble. Best against Zone.</td></tr>
+   <tr><td>5 · Ghost Draw</td><td>Fake a pass, then slip the brain to the back late. Beats Grabby Hands and Deep Grave. Man stops it.</td></tr>
+   <tr><td>6 · Body Bag Sweep</td><td>Pitch to the running back racing wide while a receiver blocks. Beats Horde Wall. Grabby Hands stops it.</td></tr>
+   <tr><td>7 · Coffin Rollout</td><td>Your QB rolls out to one side. Nobody following? Run it yourself. Beats Horde Wall and Deep Grave.</td></tr>
+   <tr><td>8 · Grave Curl</td><td>Receivers run 9 yards and turn back for the brain. Sits in the holes of a Zone, and beats Man.</td></tr>
    <tr><th>Defense</th><th></th></tr>
-   <tr><td>1 · Blitz</td><td>Rush the quarterback with almost everyone. Leaves the running back open.</td></tr>
-   <tr><td>2 · Zone</td><td>Defenders guard areas of the field. Good against deep passes.</td></tr>
-   <tr><td>3 · Man</td><td>Each defender shadows one receiver. Solid all-around.</td></tr>
+   <tr><td>1 · Blitz</td><td>Rush the QB with almost everyone. Stops deep throws before they are thrown.</td></tr>
+   <tr><td>2 · Zone</td><td>Defenders guard areas of the field. Curls, slants and long bombs find the holes.</td></tr>
+   <tr><td>3 · Man</td><td>Each defender shadows one zombie. Stops draws and slants. Curls beat it.</td></tr>
+   <tr><td>4 · Brain Spy</td><td>One defender shadows the QB while the rest cover. Stops runs up the middle and QB scrambles.</td></tr>
+   <tr><td>5 · Grabby Hands</td><td>Corners grab receivers at the line and the linebacker rushes. Stops curls and sweeps. Nobody has the back.</td></tr>
+   <tr><td>6 · Deep Grave</td><td>Everybody drops back deep. Deep throws get knocked down more, but short gains come easy.</td></tr>
+   <tr><td>7 · Graveyard Fence</td><td>The outside linemen rush wide and pin the QB inside. Stops slants and deep throws. Sweeps still get around.</td></tr>
+   <tr><td>8 · Horde Wall</td><td>Pack everyone into the line and swarm the QB. Stops deep throws. Sweeps and rollouts go around it.</td></tr>
   </table>
   <h2>Skills</h2>
   <p>Each player has one special skill (<span class="kbd" data-key="skill">R</span> or the SKILL button), ready once every 3 plays, one per team per play. When anyone uses one, it flashes above them. On Simple controls the button and the flash say what it does (the bold words below); on Pro they show the skill's name.</p>
@@ -195,6 +222,23 @@ canvas{display:block;width:720px;height:1280px;background:#000}
    <tr><td><span style="color:#ffd23a">〰</span> Unravel · WR</td><td><b>Long Reach:</b> Whip out a bandage to catch a far throw.</td></tr>
    <tr><td><span style="color:#efe6cf">▤</span> Entomb · Line</td><td><b>Wrap Up:</b> Wrap up the man in front of you so he can't move.</td></tr>
    <tr><td><span style="color:#efe6cf">➰</span> Wrap Tackle · Defense</td><td><b>Lasso:</b> Lasso the ball carrier from range and pull him back.</td></tr>
+  </table>
+  <h2>Quick Game and rival teams</h2>
+  <p><b>Quick Game</b> sends a random rival every time, never the same team twice in a row. The matchup screen shows who it is, their uniforms, how they play and how tough they are. Don't like the draw? Pick <b>Another Rival</b>. Easy, Normal and Hard in Settings still work on top: a Tough rival on Hard is the hardest game there is.</p>
+  <p>Every team has its own uniform (stripes, sashes, helmet marks, socks) so you can tell them apart even with the color filters on, and its own way of playing: the plays it loves to call and what its players are good and bad at.</p>
+  <table>
+   <tr><th>Team</th><th>Style</th></tr>
+   <tr><td><span style="display:inline-block;width:14px;height:14px;background:#c25a26;border:2px solid #efe6cf;vertical-align:-2px"></span> Moldy Mummies</td><td><b>Ground and pound</b> (Medium). They pound it up the middle and tackle hard, but they're slow. Spread them out.</td></tr>
+   <tr><td><span style="display:inline-block;width:14px;height:14px;background:#9aa7b8;border:2px solid #1d2a6b;vertical-align:-2px"></span> Casket Crushers</td><td><b>Blitz-happy</b> (Tough). They blitz all game and hit hard. Screens and draws punish it.</td></tr>
+   <tr><td><span style="display:inline-block;width:14px;height:14px;background:#1f7a7a;border:2px solid #e6f2ef;vertical-align:-2px"></span> Wailing Banshees</td><td><b>Air raid</b> (Medium). They throw deep all game and catch everything, but they tackle softly.</td></tr>
+   <tr><td><span style="display:inline-block;width:14px;height:14px;background:#555b63;border:2px solid #f2d14a;vertical-align:-2px"></span> Tombstone Tumblers</td><td><b>Trick plays</b> (Easy). Expect Rigor Mortis and fake punts. Fun to watch, and easy to bite.</td></tr>
+   <tr><td><span style="display:inline-block;width:14px;height:14px;background:#7a1424;border:2px solid #e8d6a0;vertical-align:-2px"></span> Crypt Creepers</td><td><b>Brick wall defense</b> (Tough). A stingy defense that keeps everything in front of it. Their offense is plain.</td></tr>
+   <tr><td><span style="display:inline-block;width:14px;height:14px;background:#6e5a24;border:2px solid #c8e04a;vertical-align:-2px"></span> Swamp Stinkers</td><td><b>Slow and sloppy</b> (Easy). They shamble up the middle and drop easy catches. A good first rival.</td></tr>
+   <tr><td><span style="display:inline-block;width:14px;height:14px;background:#8a1f5c;border:2px solid #f2e6ea;vertical-align:-2px"></span> Marrow Munchers</td><td><b>Speed demons</b> (Medium). Fast runners who love sweeps and screens. They fall apart when you hit them.</td></tr>
+   <tr><td><span style="display:inline-block;width:14px;height:14px;background:#1b2048;border:2px solid #9fc2ff;vertical-align:-2px"></span> Night Shamblers</td><td><b>Deep threat</b> (Medium). A big arm, long throws, and a defense that drops deep. Run the ball on them.</td></tr>
+   <tr><td><span style="display:inline-block;width:14px;height:14px;background:#d4731a;border:2px solid #2a1a10;vertical-align:-2px"></span> Pumpkin Rotters</td><td><b>Wild gamblers</b> (Easy). They blitz and bomb on every down. Big plays both ways, and lots of mistakes.</td></tr>
+   <tr><td><span style="display:inline-block;width:14px;height:14px;background:#26262c;border:2px solid #9dff57;vertical-align:-2px"></span> Ghoul Patrol</td><td><b>Ball hawks</b> (Tough). Tight man coverage and grabby hands. Throw carefully or get picked off.</td></tr>
+   <tr><td><span style="display:inline-block;width:14px;height:14px;background:#6b4426;border:2px solid #f0c896;vertical-align:-2px"></span> Coffin Dodgers</td><td><b>Escape artists</b> (Medium). A scrambling QB who rolls out and runs, and slippery backs. Seal the edges.</td></tr>
   </table>
   <h2>Season</h2>
   <p>Pick <b>Season</b> on the title screen to coach the Graveyard Shift through a 12-team zombie league: 12 weekly games, standings in two divisions, and rival teams whose managers get stronger every week. Every game pays <b>Bones</b> (100 for a win, 30 for a loss, 10 per touchdown). Your career saves itself after every game.</p>
@@ -219,6 +263,8 @@ canvas{display:block;width:720px;height:1280px;background:#000}
    <tr><td><span class="kbd" data-key="t1">Q</span> <span class="kbd" data-key="t2">E</span> <span class="kbd" data-key="t3">V</span></td><td>Throw to that receiver: <span data-key="t1">Q</span> = left receiver, <span data-key="t2">E</span> = right receiver, <span data-key="t3">V</span> = running back (Pro controls show the letters)</td><td>—</td></tr>
    <tr><td><span class="kbd" data-key="sprint">Shift</span></td><td>Sprint: a short speed boost, once per play</td><td>Same</td></tr>
    <tr><td><span class="kbd" data-key="switch">Tab</span></td><td>Take over the ball carrier (or the receiver while the ball is in the air)</td><td>Switch to the defender nearest the ball</td></tr>
+   <tr><td><span class="kbd">Tap a teammate</span></td><td>Touch screens: take over that zombie (not while you carry the brain; tap a receiver to throw to him)</td><td>Take over that defender</td></tr>
+   <tr><td><span class="kbd">1</span>–<span class="kbd">8</span></td><td colspan="2">Call a play from the play cards. <span class="kbd">←</span> <span class="kbd">→</span> or <span class="kbd">Q</span> <span class="kbd">E</span> turn the page, <span class="kbd">9</span> <span class="kbd">0</span> call trick plays, <span class="kbd">H</span> Head Punt. On a touch screen, swipe the cards or tap the arrows.</td></tr>
    <tr><td><span class="kbd">Esc</span></td><td colspan="2">Pause</td></tr>
   </table>
   <h2>Tool tips and accessibility</h2>
@@ -248,8 +294,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
   <div class="pchead"><span class="side" id="pcSide">OFFENSE</span> — CALL YOUR PLAY</div>
   <div class="pcsit" id="pcSit"></div>
   <div class="cards" id="cards"></div>
+  <div id="pcNav"><div class="pcarr" id="pcPrev" role="button" aria-label="Previous page of plays">‹</div><div class="pcmid"><div id="pcDots"></div><div id="pcLab"></div></div><div class="pcarr" id="pcNext" role="button" aria-label="Next page of plays">›</div><div class="hpill" id="pcPunt" role="button">HEAD PUNT</div></div>
   <div class="pctimer"><div id="pcBar"></div></div>
-  <div class="pchint">Press the number or click a play &nbsp;·&nbsp; ← → and Enter also work &nbsp;·&nbsp; Esc to pause</div>
+  <div class="pchint" id="pcHint">Press the number or click a play &nbsp;·&nbsp; ← → and Enter also work &nbsp;·&nbsp; Esc to pause</div>
 </div>
 
 <div id="settings" class="overlay dim">
@@ -291,9 +338,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.12"></script>
+<script src="models.js?v=0.14.13"></script>
 <script>
-const VERSION='0.14.12';
+const VERSION='0.14.13';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -324,21 +371,42 @@ const DIFFS={Easy:{cpuSpd:0.85,intc:0.1,read:1.9,stiff:0.3,reach:0.9,dive:0.55,l
              Normal:{cpuSpd:0.93,intc:0.18,read:1.45,stiff:0.6,reach:0.97,dive:0.85,lag:1.0},
              Hard:{cpuSpd:1.0,intc:0.26,read:1.1,stiff:1.0,reach:1.05,dive:1.2,lag:0.7}};
 const OFF_PLAYS=[
-  {id:'dive',name:'Shamble Dive',d:'Hand-off to the running back straight up the middle. Safe, short gain.',
+  {id:'dive',name:'Shamble Dive',d:'Hand-off to the running back straight up the middle. Safe, short gain. Beats Deep Grave.',
    svg:'<path d="M60 52 L60 8" stroke="#9dff57" stroke-width="3" marker-end="url(#a)"/>'},
-  {id:'slant',name:'Slant',d:'Receivers cut toward the middle. Quick, short throws.',
+  {id:'slant',name:'Slant',d:'Receivers cut toward the middle for quick throws. Beats Zone and Deep Grave.',
    svg:'<path d="M14 52 L14 38 L50 14" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M106 52 L106 38 L70 14" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/>'},
-  {id:'screen',name:'Screen',d:'Short toss to the running back behind a wall of blockers. Beats the Blitz.',
+  {id:'screen',name:'Screen',d:'Short toss to the running back behind a blocker. Beats Grabby Hands and Deep Grave.',
    svg:'<path d="M60 54 L92 50" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M80 40 h24" stroke="#f3c34b" stroke-width="3"/><path d="M78 30 h24" stroke="#f3c34b" stroke-width="3"/>'},
-  {id:'bomb',name:'Hail Mummy',d:'Both receivers go deep. Big gain or big trouble.',
-   svg:'<path d="M18 54 L26 6" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M102 54 L94 6" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/>'}];
+  {id:'bomb',name:'Hail Mummy',d:'Both receivers go deep. Big gain or big trouble. Best against Zone.',
+   svg:'<path d="M18 54 L26 6" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M102 54 L94 6" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/>'},
+  // page 2 (0.14.13): each new play beats something on the other side and loses to something else
+  {id:'draw',name:'Ghost Draw',d:'Fake a pass, then slip the brain to the back late. Beats Grabby Hands and Deep Grave. Man stops it.',
+   svg:'<path d="M60 50 L60 57" stroke="#f3c34b" stroke-width="2" stroke-dasharray="3 2"/><path d="M14 52 L14 14" stroke="#9dff57" stroke-width="2" opacity=".45" marker-end="url(#a)"/><path d="M106 52 L106 14" stroke="#9dff57" stroke-width="2" opacity=".45" marker-end="url(#a)"/><path d="M66 57 Q60 46 60 8" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><text x="80" y="30" font-size="11" fill="#cfe8ff" font-family="Arial" font-weight="bold" opacity=".8">BOO</text>'},
+  {id:'sweep',name:'Body Bag Sweep',d:'Pitch to the running back racing wide while a receiver blocks. Beats Horde Wall. Grabby Hands stops it.',
+   svg:'<path d="M60 54 Q92 58 100 40 L104 8" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M86 34 h22" stroke="#f3c34b" stroke-width="3"/><path d="M30 34 h22" stroke="#f3c34b" stroke-width="3" opacity=".6"/>'},
+  {id:'rollout',name:'Coffin Rollout',d:'Your QB rolls out to one side. Nobody following? Run it yourself. Beats Horde Wall and Deep Grave.',
+   svg:'<path d="M60 52 Q74 58 86 54" stroke="#f3c34b" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M104 52 L104 22 L116 14" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M70 50 L100 44" stroke="#9dff57" stroke-width="2.5" fill="none" marker-end="url(#a)"/><path d="M16 52 L16 30 L70 14" stroke="#9dff57" stroke-width="2.5" fill="none" marker-end="url(#a)"/>'},
+  {id:'curl',name:'Grave Curl',d:'Receivers run 9 yards and turn back for the brain. Sits in the holes of a Zone, and beats Man.',
+   svg:'<path d="M20 52 L20 16 Q20 10 26 14 L26 20" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M100 52 L100 16 Q100 10 94 14 L94 20" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M60 54 L60 36" stroke="#9dff57" stroke-width="2.5" fill="none" marker-end="url(#a)"/>'}];
 const DEF_PLAYS=[
-  {id:'blitz',name:'Blitz',d:'Rush the quarterback with almost everyone. Leaves the running back open.',
+  {id:'blitz',name:'Blitz',d:'Rush the QB with almost everyone. Stops deep throws before they are thrown.',
    svg:'<path d="M20 8 L52 46" stroke="#ff7a5a" stroke-width="3" marker-end="url(#b)"/><path d="M60 6 L60 46" stroke="#ff7a5a" stroke-width="3" marker-end="url(#b)"/><path d="M100 8 L68 46" stroke="#ff7a5a" stroke-width="3" marker-end="url(#b)"/>'},
-  {id:'zone',name:'Zone',d:'Defenders guard areas of the field. Good against deep passes.',
+  {id:'zone',name:'Zone',d:'Defenders guard areas of the field. Curls, slants and long bombs find the holes.',
    svg:'<circle cx="28" cy="22" r="14" stroke="#ff7a5a" stroke-width="2.5" fill="none"/><circle cx="92" cy="22" r="14" stroke="#ff7a5a" stroke-width="2.5" fill="none"/><circle cx="60" cy="40" r="14" stroke="#ff7a5a" stroke-width="2.5" fill="none"/>'},
-  {id:'man',name:'Man',d:'Each defender shadows one receiver. Solid all-around.',
-   svg:'<circle cx="24" cy="40" r="5" fill="#9dff57"/><circle cx="30" cy="26" r="5" fill="#ff7a5a"/><circle cx="60" cy="40" r="5" fill="#9dff57"/><circle cx="60" cy="26" r="5" fill="#ff7a5a"/><circle cx="96" cy="40" r="5" fill="#9dff57"/><circle cx="90" cy="26" r="5" fill="#ff7a5a"/>'}];
+  {id:'man',name:'Man',d:'Each defender shadows one zombie. Stops draws and slants. Curls beat it.',
+   svg:'<circle cx="24" cy="40" r="5" fill="#9dff57"/><circle cx="30" cy="26" r="5" fill="#ff7a5a"/><circle cx="60" cy="40" r="5" fill="#9dff57"/><circle cx="60" cy="26" r="5" fill="#ff7a5a"/><circle cx="96" cy="40" r="5" fill="#9dff57"/><circle cx="90" cy="26" r="5" fill="#ff7a5a"/>'},
+  {id:'spy',name:'Brain Spy',d:'One defender shadows the QB while the rest cover. Stops runs up the middle and QB scrambles.',
+   svg:'<circle cx="60" cy="52" r="5" fill="#9dff57"/><circle cx="60" cy="30" r="6" fill="#ff7a5a"/><path d="M60 37 L60 45" stroke="#ff7a5a" stroke-width="2" stroke-dasharray="3 2"/><ellipse cx="60" cy="30" rx="10" ry="5" stroke="#ffd84a" stroke-width="1.5" fill="none"/><circle cx="18" cy="26" r="5" fill="#ff7a5a"/><circle cx="102" cy="26" r="5" fill="#ff7a5a"/>'},
+  {id:'press',name:'Grabby Hands',d:'Corners grab receivers at the line and the linebacker rushes. Stops curls and sweeps. Nobody has the back.',
+   svg:'<circle cx="18" cy="52" r="5" fill="#9dff57"/><circle cx="102" cy="52" r="5" fill="#9dff57"/><circle cx="18" cy="40" r="5" fill="#ff7a5a"/><circle cx="102" cy="40" r="5" fill="#ff7a5a"/><path d="M10 46 h16 M94 46 h16" stroke="#ffd84a" stroke-width="3"/><circle cx="60" cy="10" r="5" fill="#ff7a5a"/>'},
+  {id:'prevent',name:'Deep Grave',d:'Everybody drops back deep. Deep throws get knocked down more, but short gains come easy.',
+   svg:'<circle cx="24" cy="16" r="12" stroke="#ff7a5a" stroke-width="2.5" fill="none"/><circle cx="96" cy="16" r="12" stroke="#ff7a5a" stroke-width="2.5" fill="none"/><circle cx="60" cy="10" r="9" stroke="#ff7a5a" stroke-width="2.5" fill="none"/><circle cx="60" cy="32" r="9" stroke="#ff7a5a" stroke-width="2" fill="none" opacity=".6"/>'},
+  {id:'fence',name:'Graveyard Fence',d:'The outside linemen rush wide and pin the QB inside. Stops slants and deep throws. Sweeps still get around.',
+   svg:'<path d="M8 50 Q10 30 30 34" stroke="#ff7a5a" stroke-width="3" fill="none" marker-end="url(#b)"/><path d="M112 50 Q110 30 90 34" stroke="#ff7a5a" stroke-width="3" fill="none" marker-end="url(#b)"/><path d="M4 20 v-8 M10 20 v-8 M16 20 v-8 M2 16 h16 M104 20 v-8 M110 20 v-8 M116 20 v-8 M102 16 h16" stroke="#c9ccd2" stroke-width="1.5"/>'},
+  {id:'wall',name:'Horde Wall',d:'Pack everyone into the line and swarm the QB. Stops deep throws. Sweeps and rollouts go around it.',
+   svg:'<circle cx="36" cy="42" r="5" fill="#ff7a5a"/><circle cx="48" cy="40" r="5" fill="#ff7a5a"/><circle cx="60" cy="42" r="5" fill="#ff7a5a"/><circle cx="72" cy="40" r="5" fill="#ff7a5a"/><circle cx="84" cy="42" r="5" fill="#ff7a5a"/><path d="M36 36 L40 28 M60 36 L60 28 M84 36 L80 28" stroke="#ff7a5a" stroke-width="2"/>'}];
+// how the play-call screen pages: 4 cards a page. Run plays hand the brain off by themselves at these times.
+const PC_PER=4,HANDOFF={dive:0.32,sweep:0.3,draw:0.95};
 const HEAD_PUNT={id:'headpunt',name:'Head Punt',d:'Give up the ball on purpose: your QB heads the brain 35 yards downfield. Avoids the third bite.',
    svg:'<circle cx="60" cy="50" r="5" fill="#9dff57"/><path d="M60 44 Q60 4 60 6" stroke="#ffd84a" stroke-width="3" stroke-dasharray="4 3" fill="none" marker-end="url(#a)"/><circle cx="60" cy="10" r="6" fill="#8dab78" stroke="#ffd84a" stroke-width="1.5"/>'};
 // Season trick plays, bought in the Playbook. Each one shows up in your play calls once you own it.
@@ -954,7 +1022,7 @@ function djUpdate(){            // start a new cue each time the ball goes dead;
   if(mode==='playcall'&&!CROWD.gap){CROWD.gap=true;cheerStart();}if(mode==='live')CROWD.gap=false;
   if(mode==='live'&&dj.gap){dj.gap=false;setTimeout(()=>{if(mode==='live'){djClear();if(music.el)music.el.pause();}},500);}}
 const titleMenu=new Menu($('titleMenu'),[
-  {label:'Quick Game',sub:'one game, no strings attached',act:()=>{leagueReset();startGame();}},
+  {label:'Quick Game',sub:'one game against a random rival',act:()=>{if(typeof quickOpen==='function')quickOpen();else{leagueReset();startGame();}}},
   {label:'Season',get sub(){return typeof seasonLabel==='function'?seasonLabel():'';},act:()=>seasonOpen()},
   {label:'Continue',get hidden(){return !hasSave();},get sub(){return saveLabel();},act:()=>continueGame()},
   {label:'How to Play',act:()=>showHowTo()},
@@ -1002,7 +1070,14 @@ function closeKeys(){keyCap=null;sfx.select();mode='settings';activeMenu=setting
 function refreshMenus(){for(const m of [titleMenu,pauseMenu,settingsMenu])if(m.el.isConnected&&m.el.offsetParent!==null)m.render();}
 annLoad();   // start fetching the announcer voice right away; no tap needed
 {const iv=setInterval(()=>{refreshMenus();if(ANN.status!=='loading')clearInterval(iv);},700);}
-$('howBack').onclick=()=>closeHowTo();
+$('howBack').onclick=()=>closeHowTo();$('howX').onclick=e=>{e.stopPropagation();closeHowTo();};
+$('pcPrev').onclick=e=>{e.stopPropagation();audioInit();pcGo(pcPage-1);};$('pcNext').onclick=e=>{e.stopPropagation();audioInit();pcGo(pcPage+1);};
+$('pcPunt').onclick=e=>{e.stopPropagation();audioInit();pcFind('headpunt');};
+{let sw=null;const cz=$('cards');   // swipe the cards sideways to turn the page
+  cz.addEventListener('pointerdown',e=>{sw={x:e.clientX,y:e.clientY,id:e.pointerId};});
+  cz.addEventListener('pointerup',e=>{if(!sw||e.pointerId!==sw.id||mode!=='playcall'){sw=null;return;}const k=(cz.getBoundingClientRect().width/680)||1,dx=(e.clientX-sw.x)/k,dy=(e.clientY-sw.y)/k;sw=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2&&pcPages.length>1){pcSwipeAt=time;pcGo(pcPage+(dx<0?1:-1));}});
+  cz.addEventListener('pointercancel',()=>{sw=null;});}
 
 let mode='title',prevMode=null,howFrom=null,activeMenu=titleMenu;
 function showOverlay(id){for(const o of document.querySelectorAll('.overlay'))o.classList.toggle('show',o.id===id);}
@@ -1050,20 +1125,25 @@ function onKey(c){
     else if(c==='ArrowDown')$('howto').querySelector('.panel').scrollTop+=60;else if(c==='ArrowUp')$('howto').querySelector('.panel').scrollTop-=60;return;}
   if(mode==='playcall'){
     if(c==='Escape'){pauseGame();return;}
-    const m=c.match(/^(Digit|Numpad)([1-9])$/);if(m){const i=+m[2]-1;if(i<pcCards.length)choosePlay(pcCards[i].id);return;}
-    if(c==='ArrowLeft'||c==='KeyA'){pcSel=(pcSel+pcCards.length-1)%pcCards.length;markCards();sfx.blip();}
-    if(c==='ArrowRight'||c==='KeyD'){pcSel=(pcSel+1)%pcCards.length;markCards();sfx.blip();}
+    const m=c.match(/^(Digit|Numpad)([0-9])$/);if(m){const id=Object.keys(pcKeys).find(k=>pcKeys[k]===m[2]&&pcCards.some(x=>x.id===k));if(id)choosePlay(id);return;}   // a play's number works from any page
+    if(c==='KeyH'){if(pcCards.some(x=>x.id==='headpunt'))pcFind('headpunt');return;}   // H shows the Head Punt card; Enter or its number calls it
+    const step=dd=>{const n=pcCards.length,ni=(pcSel+dd+n)%n,pg=pcPages.findIndex(p=>p.includes(pcCards[ni]));if(pg!==pcPage)pcGo(pg,ni);else{pcSel=ni;markCards();sfx.blip();}};
+    if(c==='ArrowLeft'||c==='KeyA')step(-1);
+    if(c==='ArrowRight'||c==='KeyD')step(1);
+    if(c==='ArrowUp'||c==='KeyW'||c==='ArrowDown'||c==='KeyS'){const pg=pcPages[pcPage],j=pg.indexOf(pcCards[pcSel]),k=j^2;if(pg[k]){pcSel=pcCards.indexOf(pg[k]);markCards();sfx.blip();}}   // up and down within the 2 x 2 grid
+    if(c==='KeyQ'||c==='PageUp'||c==='BracketLeft'||c==='Comma')pcGo(pcPage-1);
+    if(c==='KeyE'||c==='PageDown'||c==='BracketRight'||c==='Period'||c==='Tab')pcGo(pcPage+1);
     if(c==='Enter'||c==='NumpadEnter')choosePlay(pcCards[pcSel].id);
     return;}
   if((mode==='live'||mode==='presnap'||mode==='dead')&&(c==='Escape'||c==='KeyP'))pauseGame();
 }
 
 // ===== game state =====
-let G=null,demo=[],demoT=0,pcCards=[],pcSel=0,pcTimer=10,time=0;
+let G=null,demo=[],demoT=0,pcCards=[],pcSel=0,pcTimer=10,pcMax=10,pcPages=[],pcPage=0,pcKeys={},pcSwipeAt=-9,time=0;
 function makePlayer(t,i){const r=ROSTER[i],info=TEAMS[t].players[i];
   const p={team:t,idx:i,type:r.type,ty:TYPES[r.type],name:info[0],num:info[1],x:0,y:0,vx:0,vy:0,face:0,phase:Math.random()*6,
     limbs:{la:1,ra:1,ll:1,rl:1,head:1},out:false,role:r.off,spd:rand(0.86,1.14),look:info[2]||null};resetPlay(p);return p;}
-function resetPlay(p){Object.assign(p,{stun:0,blockedBy:null,blockTimer:0,engaged:null,shedCd:0,burst:0,burstUsed:false,stiff:0,stiffCd:0,dive:0,route:null,ri:0,after:null,ai:'idle',mark:null,zone:null,delay:0,vx:0,vy:0,tumble:0,stumble:0,rt:0,tgt:null,hustle:false,catchDive:0,batT:0});}
+function resetPlay(p){Object.assign(p,{stun:0,blockedBy:null,blockTimer:0,engaged:null,shedCd:0,burst:0,burstUsed:false,stiff:0,stiffCd:0,dive:0,route:null,ri:0,after:null,ai:'idle',mark:null,zone:null,delay:0,vx:0,vy:0,tumble:0,stumble:0,rt:0,tgt:null,hustle:false,catchDive:0,batT:0,jammed:0,whiff:0,edge:0,wallPt:null});}
 function announce(t,pri){if(!G)return;G.ticker.push({t,life:4.5});if(G.ticker.length>3)G.ticker.shift();annSay(t,pri||2);}
 
 function big(t,dur=1.5,col='#ffffff',sub=''){if(G)G.big={t,life:dur,max:dur,col,sub};}
@@ -1075,7 +1155,7 @@ function newG(){return {field:typeof fieldSeedNew==='function'?fieldSeedNew():0,
      teams:[0,1].map(t=>ROSTER.map((r,i)=>makePlayer(t,i))),debris:[],splats:[],parts:[],ticker:[],big:null,
      ctrl:null,play:null,ball:null,timer:0,after:null,hut:false,res:null,stats:{yards:[0,0],limbs:[0,0],bigHits:0,kos:0},abducts:[],shake:0};}
 function snapshot(){const cm=G.cm?Object.assign({},G.cm,{used:[...G.cm.used]}):null;
-  return {v:VERSION,sv:SAVE_V,names:[TEAMS[0].name,TEAMS[1].name],season:G.season&&!G.season.booked?{season:G.season.season,week:G.season.week,opp:G.season.opp,home:G.season.home,used:(G.season.used||[0,0]).slice(),bx:G.season.benchList?G.season.benchList[0].map(e=>({zid:e.zid,limbs:e.limbs||null,ko:e.ko||0,played:e.played||0})):null,cas:G.season.cas?JSON.parse(JSON.stringify(G.season.cas)):null}:null,field:G.field,periods:G.periods,at:Date.now(),diff:settings.diff,score:G.score.slice(),quarter:G.quarter,clock:G.clock,ot:!!G.ot,poss:G.poss,los:G.los,stage:G.stage,crossed:G.crossed,
+  return {v:VERSION,sv:SAVE_V,names:[TEAMS[0].name,TEAMS[1].name],quick:G.quick?{opp:G.quick.opp,players:TEAMS[1].players.map(p=>p.slice())}:null,season:G.season&&!G.season.booked?{season:G.season.season,week:G.season.week,opp:G.season.opp,home:G.season.home,used:(G.season.used||[0,0]).slice(),bx:G.season.benchList?G.season.benchList[0].map(e=>({zid:e.zid,limbs:e.limbs||null,ko:e.ko||0,played:e.played||0})):null,cas:G.season.cas?JSON.parse(JSON.stringify(G.season.cas)):null}:null,field:G.field,periods:G.periods,at:Date.now(),diff:settings.diff,score:G.score.slice(),quarter:G.quarter,clock:G.clock,ot:!!G.ot,poss:G.poss,los:G.los,stage:G.stage,crossed:G.crossed,
     userTeam:G.userTeam,playsDone:G.playsDone,stats:JSON.parse(JSON.stringify(G.stats)),cm:cm&&JSON.parse(JSON.stringify(cm)),
     players:G.teams.map(tm=>tm.map(p=>({limbs:Object.assign({},p.limbs),out:p.out,ko:!!p.ko,spd:p.spd,sub:p.sub==null?-1:p.sub}))),
     debris:G.debris.filter(d=>!d.sink).slice(-60).map(d=>Object.assign({},d,{vx:0,vy:0,vz:0,z:0})),splats:G.splats.slice(-160)};}
@@ -1085,8 +1165,9 @@ function clearSave(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}
 function saveLabel(){const S=store.get(SAVE_KEY,null);if(!S)return 'no saved game yet';const m=Math.floor(S.clock/60),sec=String(Math.floor(S.clock%60)).padStart(2,'0');
   return `${(S.periods||4)===2?'H':'Q'}${S.quarter} ${m}:${sec} · ${(S.names||[])[0]||'Graveyard Shift'} ${S.score[0]} – ${S.score[1]} ${(S.names||[])[1]||'Moldy Mummies'}${S.season?' · Season':''}`;}
 function continueGame(){const S=store.get(SAVE_KEY,null);if(!S)return;screenLeave();dj.gap=false;
-  if(S.season&&typeof leagueApply==='function')leagueApply(S.season.opp);else if(typeof leagueReset==='function')leagueReset();
-  G=newG();if(S.season){G.season=Object.assign({},S.season);if(typeof seasonStats==='function')seasonStats();}Object.assign(G,{score:S.score,quarter:S.quarter,clock:S.clock,userTeam:S.userTeam,playsDone:S.playsDone||0,stats:S.stats||G.stats,
+  if(S.season&&typeof leagueApply==='function')leagueApply(S.season.opp);else if(S.quick&&typeof quickApply==='function')quickApply(S.quick.opp,S.quick.players);else if(typeof leagueReset==='function')leagueReset();
+  G=newG();if(S.season){G.season=Object.assign({},S.season);if(typeof seasonStats==='function')seasonStats();}
+  if(S.quick&&typeof quickStats==='function'){G.quick={opp:S.quick.opp};quickStats();}Object.assign(G,{score:S.score,quarter:S.quarter,clock:S.clock,userTeam:S.userTeam,playsDone:S.playsDone||0,stats:S.stats||G.stats,
     debris:S.debris||[],splats:S.splats||[]});if(S.field!=null)G.field=S.field;
   if(S.cm){G.cm=Object.assign(S.cm,{used:new Set(S.cm.used||[])});}
   S.players.forEach((tm,t)=>tm.forEach((q,i)=>{const p=G.teams[t][i];p.limbs=q.limbs;p.out=q.out;p.ko=q.ko;p.spd=q.spd;}));
@@ -1148,9 +1229,25 @@ function setupFormation(){
   G.ball={state:'held',carrier:P.qb,x:P.qb.x,y:P.qb.y,h:0.6};
   P.carrier=P.qb;P.canPass=armsOf(P.qb)>0;
 }
-function cpuOffCall(){const w={dive:3,slant:3,screen:2,bomb:1.5},T=(G.tricks&&G.tricks[G.play.off])||[];if(T.includes('rigor'))w.rigor=0.9;if(G.stage>=2){const toGo=dir(G.play.off)>0?110-G.los:G.los-10;if(toGo>55&&Math.random()<0.7)return T.includes('fakepunt')&&Math.random()<0.3?'fakepunt':'headpunt';w.slant+=2;w.screen+=1;w.bomb=1;}
-  if(armsOf(G.play.qb)===0)return 'dive';return weighted(w);}
-function cpuDefCall(){return weighted({blitz:2.5,zone:3,man:3});}
+function cpuOffCall(){const w={dive:2.4,slant:2.4,screen:1.7,bomb:1.2,draw:1.4,sweep:1.5,rollout:1.5,curl:1.8},T=(G.tricks&&G.tricks[G.play.off])||[];if(T.includes('rigor'))w.rigor=0.9;if(G.stage>=2){const toGo=dir(G.play.off)>0?110-G.los:G.los-10;if(toGo>55&&Math.random()<0.7)return T.includes('fakepunt')&&Math.random()<0.3?'fakepunt':'headpunt';w.slant+=2;w.screen+=1;w.bomb=1;w.curl+=1;}
+  {const P=G.play,sc=G.score||[0,0],lead=sc[P.off]-sc[P.def],late=(G.quarter>=G.periods)&&G.clock<50;if(late&&lead<0){w.bomb+=2;w.rollout+=1;w.dive*=0.5;}}   // behind late: chuck it
+  if(armsOf(G.play.qb)===0)return weighted({dive:3,draw:1,sweep:1.5});idnTilt(w,'off',G.play.off);return weighted(callRead(w,G.callHist&&G.callHist.def,COUNTER_OFF));}
+// a rival's style (season.js LEAGUE idn): the plays it calls more or less often
+function idnTilt(w,side,team){const I=G.idn&&G.idn[team];if(I&&I[side])for(const k in I[side])if(k in w)w[k]*=I[side][k];return w;}
+// What beats what (from the playbook sim in tools/tests/playbook_test.js). The CPU leans on these against what you've been calling lately,
+// harder on Hard. Easy barely reads you at all.
+const COUNTER_DEF={dive:['spy','press'],draw:['man'],sweep:['press','zone'],slant:['man','fence'],screen:['fence','man'],bomb:['blitz','wall'],rollout:['press','spy'],curl:['press','wall'],rigor:['zone','prevent']};
+const COUNTER_OFF={blitz:['screen','sweep'],zone:['curl','slant'],man:['curl','sweep'],spy:['sweep','screen'],press:['screen','draw'],prevent:['dive','slant'],fence:['sweep','screen'],wall:['rollout','sweep']};
+const READ_K={Easy:0.15,Normal:0.6,Hard:1.1};
+function callRead(w,hist,map){const k=READ_K[settings.diff]||0.6;(hist||[]).slice(-6).forEach((c,i,a)=>{const wt=k*(0.5+0.5*(i+1)/a.length);for(const x of (map[c]||[]))if(x in w)w[x]+=wt*1.6;});return w;}
+function noteCall(side,id){if(!G)return;const h=G.callHist||(G.callHist={off:[],def:[]});h[side].push(id);if(h[side].length>8)h[side].shift();}
+function cpuDefCall(){const w={blitz:2.2,zone:1.8,man:2.6,spy:1.5,press:1.6,prevent:0.8,fence:1.4,wall:1.4};
+  const P=G.play,f=dir(P.off),toGo=biteYds();
+  if(G.stage>=2){w.blitz+=1;w.wall+=0.6;}                                    // two bites down: they need yards now, so sell out
+  const lead=G.score[P.def]-G.score[P.off],late=(G.quarter>=G.periods)&&G.clock<50;
+  if(late&&lead>0&&lead<=7){w.prevent+=3;w.blitz*=0.5;}                     // protect a one-score lead: nothing deep
+  if(f*(G.los-(f>0?110:10))>-12){w.wall+=1.2;w.press+=1;w.prevent*=0.3;}     // backed up to our own goal line: no room to drop deep
+  idnTilt(w,'def',P.def);return weighted(callRead(w,G.callHist&&G.callHist.off,COUNTER_DEF));}
 function toPlayCall(){
   G.sfx=[];G.hintMsg=null;for(const tm of G.teams)for(const p of tm){p.perfectThrow=false;p.reachT=p.slipT=p.noTackle=p.sandT=p.dead=p.bail=p.rigor=0;}
   if(G.brawl){G.brawl.a.brawling=G.brawl.b.brawling=false;G.brawl=null;}
@@ -1162,21 +1259,41 @@ function toPlayCall(){
   if(!userOff&&P.offCall==='headpunt'){headPunt();return;}
   if(coachOn()&&G.coach.def>=1&&G.coach.off>=2){G.coach.done=true;settings.tips=false;store.set('rotball_settings',settings);tick('Tips off. You can turn them back on in Settings.');}
   const tricks=((G.tricks&&G.tricks[P.off])||[]).filter(k=>k!=='fakepunt'||G.stage>=2).map(k=>TRICK_PLAYS[k]).filter(Boolean);   // a fake punt only fools anyone when a real one is on the table
-  pcCards=userOff?OFF_PLAYS.concat(G.stage>=2?[HEAD_PUNT]:[],tricks):DEF_PLAYS;pcSel=0;pcTimer=10;
+  // pages of 4: the classic plays, the new ones, then Specials (Head Punt and any trick plays you own)
+  const base=userOff?OFF_PLAYS:DEF_PLAYS,spec=userOff?(G.stage>=2?[HEAD_PUNT]:[]).concat(tricks):[];
+  pcPages=[];for(let i=0;i<base.length;i+=PC_PER)pcPages.push(base.slice(i,i+PC_PER));if(spec.length)pcPages.push(spec);
+  pcCards=pcPages.flat();pcKeys={};base.forEach((c,i)=>pcKeys[c.id]=String(i+1));tricks.forEach((c,i)=>pcKeys[c.id]=['9','0'][i]||'');pcKeys.headpunt='H';
+  const side=userOff?'off':'def';pcPage=Math.min(((G.pcPage||{})[side])||0,pcPages.length-1);pcSel=pcCards.indexOf(pcPages[pcPage][0]);
+  pcMax=pcPages.length>1?13:10;pcTimer=pcMax;   // three more seconds to look through the extra pages
   $('pcSide').textContent=userOff?'OFFENSE':'DEFENSE';
-  $('pcSit').innerHTML=`${TEAMS[P.off].name} ball on <b>${ballOn(P.off,G.los)}</b> &nbsp;·&nbsp; Bites: <b style="color:${STAGE_COL[G.stage]}">${G.stage} of 3</b> &nbsp;·&nbsp; gain <b>${biteYds()} yards</b> or the defense takes a bite`+(G.stage>=2&&userOff?' &nbsp;·&nbsp; <b style="color:#ffd84a">Head Punt available (5)</b>':'')+
+  $('pcSit').innerHTML=`${TEAMS[P.off].name} ball on <b>${ballOn(P.off,G.los)}</b> &nbsp;·&nbsp; Bites: <b style="color:${STAGE_COL[G.stage]}">${G.stage} of 3</b> &nbsp;·&nbsp; gain <b>${biteYds()} yards</b> or the defense takes a bite`+(G.stage>=2&&userOff?' &nbsp;·&nbsp; <b style="color:#ffd84a">Head Punt available'+(touchOn?'':' (H)')+'</b>':'')+
     (userOff&&armsOf(P.qb)===0?' &nbsp;·&nbsp; <b style="color:#ff7a5a">Your QB has no arms. Run the ball!</b>':'');
-  const cards=$('cards');cards.innerHTML='';
-  pcCards.forEach((c,i)=>{const d=document.createElement('div');d.className='card'+(c.trick?' trick':'')+(i===pcSel?' on':'');
-    d.innerHTML=`<div class="k">${i+1}</div><div class="n">${c.name}</div><svg width="120" height="60" viewBox="0 0 120 60">${SVG_DEFS}<rect x="0" y="0" width="120" height="60" rx="6" fill="#1a2d14"/><line x1="0" y1="50" x2="120" y2="50" stroke="#4fb3ff" stroke-width="1.5" stroke-dasharray="4 3"/>${c.svg}</svg><div class="d">${c.d}</div>`;
-    d.onmouseenter=()=>{pcSel=i;markCards();};d.onclick=()=>{audioInit();choosePlay(c.id);};cards.appendChild(d);});
+  pcRender();
   mode='playcall';showOverlay('playcall');
 }
-function markCards(){[...$('cards').children].forEach((c,i)=>c.classList.toggle('on',i===pcSel));}
+const pcPageName=i=>pcPages[i]&&pcPages[i].some(c=>c.id==='headpunt'||c.trick)?'Specials':i===0?'Classics':'More plays';
+function pcRender(){   // draws the current page of 4 cards and the page bar under them
+  const cards=$('cards');cards.innerHTML='';const pg=pcPages[pcPage]||[];
+  pg.forEach(c=>{const i=pcCards.indexOf(c),d=document.createElement('div');d.className='card'+(c.trick?' trick':'')+(c.id==='headpunt'?' punt':'')+(i===pcSel?' on':'');d.dataset.id=c.id;
+    d.innerHTML=`${touchOn?'':`<div class="k">${pcKeys[c.id]||''}</div>`}<div class="n">${c.name}</div><svg width="120" height="60" viewBox="0 0 120 60">${SVG_DEFS}<rect x="0" y="0" width="120" height="60" rx="6" fill="#1a2d14"/><line x1="0" y1="50" x2="120" y2="50" stroke="#4fb3ff" stroke-width="1.5" stroke-dasharray="4 3"/>${c.svg}</svg><div class="d">${c.d}</div>`;
+    d.onmouseenter=()=>{pcSel=i;markCards();};d.onclick=()=>{if(time-pcSwipeAt<0.35)return;audioInit();choosePlay(c.id);};cards.appendChild(d);});
+  const n=pcPages.length,nav=$('pcNav');nav.style.display=n>1?'flex':'none';
+  if(n>1){let dots='';for(let i=0;i<n;i++)dots+=`<span class="${i===pcPage?'on':''}${pcPageName(i)==='Specials'?' sp':''}" data-p="${i}"></span>`;
+    $('pcDots').innerHTML=dots;$('pcLab').textContent=pcPageName(pcPage)+' · '+(pcPage+1)+' of '+n;
+    for(const e of $('pcDots').children)e.onclick=ev=>{ev.stopPropagation();pcGo(+e.dataset.p);};
+    const hp=$('pcPunt');const hpOn=pcCards.some(c=>c.id==='headpunt')&&pcPageName(pcPage)!=='Specials';hp.style.display=hpOn?'flex':'none';}
+  $('pcHint').textContent=touchOn?(n>1?'Tap a play to call it · swipe the cards or tap ‹ › for more plays':'Tap a play to call it')
+    :(n>1?'Press a play\'s number or click it · ← → or Q E for more plays · Esc to pause':'Press the number or click a play · ← → and Enter also work · Esc to pause');}
+function pcGo(pg,selIdx){   // turn to another page of plays
+  const n=pcPages.length;if(n<2)return;pg=(pg+n)%n;if(pg===pcPage&&selIdx==null)return;pcPage=pg;
+  pcSel=selIdx!=null?selIdx:pcCards.indexOf(pcPages[pg][0]);sfx.blip();pcRender();}
+function pcFind(id){const i=pcCards.findIndex(c=>c.id===id);if(i<0)return;const pg=pcPages.findIndex(p=>p.some(c=>c.id===id));if(pg!==pcPage)pcGo(pg,i);else{pcSel=i;markCards();}}
+function markCards(){const id=pcCards[pcSel]&&pcCards[pcSel].id;[...$('cards').children].forEach(c=>c.classList.toggle('on',c.dataset.id===id));}
 function choosePlay(id){
   const P=G.play;if(mode!=='playcall')return;sfx.select();
   if(id==='headpunt'){showOverlay(null);headPunt();return;}
   if(P.off===G.userTeam)P.offCall=id;else P.defCall=id;
+  {const side=P.off===G.userTeam?'off':'def';noteCall(side,id);(G.pcPage||(G.pcPage={}))[side]=pcPages.findIndex(p=>p.some(c=>c.id===id));}   // next time, open on the page you used
   if(coachOn()){if(P.off===G.userTeam)G.coach.off++;else G.coach.def++;}
   showOverlay(null);assignPlay();mode='presnap';call('setup',{team:TEAMS[P.off].name,spot:spotSay(P.off,G.los).replace('his own','their own')},1);if(G.stage===1||G.stage===2)call('stage.'+G.stage,{},1);G.timer=1.2;G.hut=false;big('SET...',0.7);
 }
@@ -1184,23 +1301,39 @@ function assignPlay(){
   const P=G.play,off=P.off,def=P.def,f=dir(off),L=G.los,O=G.teams[off],Df=G.teams[def],qb=P.qb;
   const rb=O[1],w1=O[2],w2=O[3];const ok=p=>p&&!p.out&&p!==qb;
   for(const p of O)p.ai='block';
-  qb.ai='qb';P.drop={dive:2,slant:5,screen:4,bomb:7,rigor:7,fakepunt:3}[P.offCall]||4;
+  qb.ai='qb';P.drop={dive:2,slant:5,screen:4,bomb:7,rigor:7,fakepunt:3,draw:4,sweep:2,rollout:3,curl:5}[P.offCall]||4;
+  const sd=P.side=Math.random()<0.5?-1:1;P.qbY=null;P.lane=null;   // sweeps and rollouts go to a random side
   const R=(p,pts,after)=>{if(!ok(p))return;p.ai='route';p.route=pts.map(([a,b])=>({x:p.x+f*a,y:clamp(p.y+b,1.5,FW-1.5)}));p.ri=0;p.after=after||'go';};
   switch(P.offCall){
     case 'dive':if(ok(rb)){rb.ai='route';rb.route=[{x:L-f*1.2,y:MID},{x:L+f*40,y:MID}];rb.ri=0;rb.after='go';}R(w1,[[5,0]],'block');R(w2,[[5,0]],'block');break;
     case 'slant':R(w1,[[4,0],[14,9],[40,13]]);R(w2,[[4,0],[14,-9],[40,-13]]);R(rb,[[3,-8],[18,-11]]);break;
-    case 'screen':R(rb,[[0.5,9],[1,11]],'wait');R(w1,[[5,0]],'block');R(w2,[[5,0]],'block');break;
+    case 'screen':R(rb,[[0.5,9],[1,11]],'wait');R(w1,[[10,0],[40,-4]]);R(w2,[[5,0]],'block');break;   // one receiver blocks for the back, the other runs off to clear space
     case 'bomb':R(w1,[[10,0],[48,6]]);R(w2,[[10,0],[48,-6]]);break;
     case 'rigor':R(w1,[[1,0],[26,0],[52,-4]]);if(ok(w1)){w1.ai='dead';w1.dead=1.35;w1.rigor=1;}R(w2,[[4,0],[14,-9],[40,-13]]);R(rb,[[3,-8],[18,-11]]);break;   // he lies still, then takes off deep
     case 'fakepunt':R(w1,[[3,0],[8,7]]);R(w2,[[3,0],[8,-7]]);R(rb,[[1,-5],[7,-10]]);break;   // quick outs while the defense runs back for a punt
+    case 'draw':R(w1,[[12,0],[40,3]]);R(w2,[[12,0],[40,-3]]);R(rb,[[0.6,1.3]],'wait');break;   // receivers clear out deep, the back waits beside the QB for the late hand-off
+    case 'sweep':{const near=sd<0?w1:w2,far=sd<0?w2:w1;R(near,[[3,-sd*2]],'block');R(far,[[4,0]],'block');R(rb,[[0.6,sd*5],[2.5,sd*10]]);P.lane=clamp(MID+sd*10.5,3,FW-3);break;}
+    case 'rollout':{const near=sd<0?w1:w2,far=sd<0?w2:w1;P.qbY=clamp(MID+sd*9,4,FW-4);R(near,[[7,0],[13,sd*3]]);R(rb,[[1,sd*5],[4,sd*12]]);R(far,[[5,0],[13,sd*16],[30,sd*22]]);break;}
+    case 'curl':R(w1,[[9,0],[7.4,1.6]],'wait');R(w2,[[9,0],[7.4,-1.6]],'wait');R(rb,[[2,-2.5],[5.5,0]],'wait');break;   // turn back to the QB and sit in the hole
   }
   P.recv={KeyQ:ok(w1)?w1:null,KeyE:ok(w2)?w2:null,KeyV:ok(rb)?rb:null};
-  for(const p of Df){p.ai='rush';p.mark=null;p.zone=null;p.delay=rand(0.08,0.3)*D().lag;}
+  for(const p of Df){p.ai='rush';p.mark=null;p.zone=null;p.zlock=null;p.delay=rand(0.08,0.3)*D().lag;}
   const s=Df[0],lb=Df[1],c1=Df[2],c2=Df[3];
   switch(P.defCall){
     case 'blitz':lb.ai='rush';s.ai='rush';s.delay=0.5;c1.ai='man';c1.mark=w1;c2.ai='man';c2.mark=w2;break;
-    case 'zone':lb.ai='zone';lb.zone={x:L+f*6,y:MID};c1.ai='zone';c1.zone={x:L+f*11,y:MID-12};c2.ai='zone';c2.zone={x:L+f*11,y:MID+12};s.ai='zone';s.zone={x:L+f*22,y:MID};break;
+    case 'zone':lb.ai='zone';lb.zone={x:L+f*5,y:MID};c1.ai='zone';c1.zone={x:L+f*9,y:MID-12};c2.ai='zone';c2.zone={x:L+f*9,y:MID+12};s.ai='zone';s.zone={x:L+f*19,y:MID,deep:3};c1.zone.deep=c2.zone.deep=2.4;break;
     case 'man':lb.ai='man';lb.mark=rb;c1.ai='man';c1.mark=w1;c2.ai='man';c2.mark=w2;s.ai='deep';break;
+    case 'spy':lb.ai='spy';c1.ai='man';c1.mark=w1;c2.ai='man';c2.mark=w2;s.ai='deep';break;   // the linebacker mirrors the QB; nobody has the running back
+    case 'press':lb.ai='rush';lb.delay=0.35;c1.ai='man';c1.mark=w1;c2.ai='man';c2.mark=w2;s.ai='deep';
+      for(const [c,w] of [[c1,w1],[c2,w2]]){if(!ok(w)||w.ai!=='route'||c.out)continue;c.x=w.x+f*1.2;c.y=w.y;   // up in his face at the snap
+        const slip=P.offCall==='bomb'?0.42:P.offCall==='rollout'?0.3:0.2;
+        if(Math.random()<slip){c.delay=0.8;c.whiff=1;}else{w.delay=0.95+Math.random()*0.35;w.jammed=1;}}break;   // he grabs a fistful of jersey, or grabs air and is beaten
+    case 'prevent':lb.ai='zone';lb.zone={x:L+f*8,y:MID};c1.ai='cush';c1.mark=w1;c2.ai='cush';c2.mark=w2;s.ai='zone';s.zone={x:L+f*24,y:MID,deep:3};
+      for(const c of [c1,c2])if(!c.out)c.x=L+f*9;s.x=L+f*20;break;   // everyone backs way off at the snap
+    case 'fence':{lb.ai='zone';lb.zone={x:L+f*5,y:MID};c1.ai='man';c1.mark=w1;c2.ai='man';c2.mark=w2;s.ai='deep';
+      const e1=Df[4],e3=Df[6];if(e1&&!e1.out){e1.ai='edge';e1.edge=-1;}if(e3&&!e3.out){e3.ai='edge';e3.edge=1;}break;}   // the outside linemen rush wide and keep everything inside
+    case 'wall':lb.ai='wall';lb.wallPt={x:L+f*1.6,y:MID-2.2};s.ai='wall';s.wallPt={x:L+f*2,y:MID+2.2};s.delay=0;c1.ai='man';c1.mark=w1;c2.ai='man';c2.mark=w2;
+      for(const d of [lb,s])if(!d.out){d.x=d.wallPt.x+f*0.6;d.y=d.wallPt.y;}break;   // linebacker and safety walk up into the line before the snap   // linebacker and safety walk up into the line
   }
   if(P.offCall==='rigor'&&w1&&w1.dead>0)for(const p of Df)if(p.mark===w1){p.ai='zone';p.zone={x:L+f*7,y:MID};p.mark=null;}   // nobody covers a corpse
   if(P.offCall==='fakepunt')for(const p of Df)p.bail=rand(0.9,1.25);   // everyone turns and runs back for the punt
@@ -1352,6 +1485,8 @@ function carrierAI(c){
   for(const d of G.teams[1-c.team]){if(d.out||d.stun>0)continue;const dx=c.x-d.x,dy=c.y-d.y,dd=Math.hypot(dx,dy);
     if(dd>8||dd<0.01)continue;if(f*(d.x-c.x)<-3)continue;const w=2.2/(dd*dd*0.5+0.6);gx+=dx/dd*w*0.6;gy+=dy/dd*w*1.4;
     if(dd<1.9&&c.stiffCd<=0&&armsOf(c)>0&&Math.random()<0.08*D().stiff){startStiff(c);c.stiffCd=1.6;}}
+  {const P=G.play;if(P&&P.lane!=null&&c===P.carrier&&P.handed){if(Math.abs(P.lane-c.y)>1.6&&P.time<1.8&&f*(c.x-G.los)<2.5){gy+=(P.lane-c.y)*0.45;gx*=0.45;}
+    else if(!P.turned){P.turned=1;c.burst=Math.max(c.burst,0.9);}}}   // a sweep gets to the edge, then turns the corner with a burst
   if(c.y<4)gy+=(4-c.y)*0.25;if(c.y>FW-4)gy-=(c.y-(FW-4))*0.25;
   gx=f>0?Math.max(gx,0.35):Math.min(gx,-0.35);
   if(!c.burstUsed&&Math.random()<0.012){c.burst=1.1;c.burstUsed=true;}
@@ -1369,13 +1504,13 @@ function blockAI(b){
 }
 function offAI(p){
   const P=G.play,B=G.ball,f=dir(P.off);
-  if(B.state==='held'&&B.carrier===p){if(p===P.qb&&!P.run)return {x:G.los-f*P.drop,y:MID,arrive:true};return carrierAI(p);}
+  if(B.state==='held'&&B.carrier===p){if(p===P.qb&&!P.run)return {x:G.los-f*P.drop,y:P.qbY!=null?P.qbY:MID,arrive:true};return carrierAI(p);}
   if(B.state==='air'&&p===B.target){const rem=Math.max(0.01,B.dur-B.t),d=Math.hypot(B.tx-p.x,B.ty-p.y);
     p.hustle=d/rem>speedOf(p)*0.9;   // he can see he'll be late: extra effort
     if(rem<0.3&&d>1.6&&d<3.2&&p.dive<=0&&p.stun<=0&&armsOf(p)>0&&d/rem>speedOf(p)*1.05){   // dive sized to land right on the spot
       const ang=Math.atan2(B.ty-p.y,B.tx-p.x),sp=Math.min(12,(d-0.4)/rem);p.dive=rem+0.05;p.vx=Math.cos(ang)*sp;p.vy=Math.sin(ang)*sp;p.face=ang;p.catchDive=1;if(Math.random()<0.5)sfx.grunt();}
     return {x:B.tx,y:B.ty,arrive:!p.hustle};}
-  if(p.ai==='qb')return {x:G.los-f*P.drop,y:MID,arrive:true};
+  if(p.ai==='qb')return {x:G.los-f*P.drop,y:P.qbY!=null?P.qbY:MID,arrive:true};
   if(p.ai==='idle')return {x:p.x-f,y:p.y,arrive:true};
   if(p.ai==='route'){
     if(P.run&&B.state==='held'){p.ai='block';return blockAI(p);}
@@ -1391,10 +1526,19 @@ function defAI(d){
   const P=G.play,B=G.ball,f=dir(P.off);const car=B.state==='held'?B.carrier:null;
   if(d.blockedBy){const t=car||P.qb;return {x:t.x,y:t.y};}
   if(B.state==='air'){return {x:B.tx,y:B.ty,slow:dist(d,{x:B.tx,y:B.ty})<14||d.mark===B.target?1:0.7};}
-  if(car&&(P.run||d.ai==='rush'))return pursue(d,car);
+  if(car&&d.ai==='edge'&&P.run&&car!==P.qb&&f*(car.x-G.los)<1&&dist(d,car)>2.5){const o=Math.sign(car.y-MID)||d.edge;return {x:G.los+f*0.8,y:car.y+o*2.4};}   // Graveyard Fence: beat him to the outside first
+  if(car&&(P.run||d.ai==='rush'||(d.ai==='edge'&&P.time>2.2)))return pursue(d,car);
+  if(d.ai==='man'&&d.mark&&d.mark.jammed&&d.mark.delay>0){const m=d.mark;return {x:m.x+f*0.7,y:m.y};}   // hands on him
   if(d.ai==='man'&&d.mark){const m=d.mark;return {x:m.x+m.vx*0.2-f*0.9,y:m.y+m.vy*0.2};}
+  if(d.ai==='cush'&&d.mark){const m=d.mark,want=m.x+m.vx*0.5+f*3;return {x:f*(want-d.x)<0?d.x:want,y:m.y+m.vy*0.2};}   // Deep Grave: stay well over the top of him, never step up
+  if(d.ai==='spy'){const q=car||P.qb;if(!q)return null;if(car&&car!==P.qb)return pursue(d,car);   // Brain Spy: mirror the QB and creep in
+    const gap=Math.max(1.4,4.6-P.time*1.1);return {x:q.x+f*gap,y:q.y+q.vy*0.25};}
+  if(d.ai==='edge'){if(!car)return null;if(P.run)return pursue(d,car);const sp=Math.max(0,5.5-P.time*2.2);return {x:car.x+f*0.6,y:car.y+d.edge*sp};}   // contain: come from outside him
+  if(d.ai==='wall'){if(P.time<0.9&&d.wallPt)return {x:d.wallPt.x,y:d.wallPt.y,arrive:true};d.ai='zone';d.zone={x:G.los+f*6,y:d.y};}   // read run first, then drop into a short zone
   if(d.ai==='zone'){const z=d.zone;let best=null,bd=9;
     for(const r of G.teams[P.off]){if(r.out||r===car||r.ai!=='route')continue;const dz=Math.hypot(r.x-z.x,r.y-z.y);if(dz<bd){bd=dz;best=r;}}
+    if(z.deep){const L=d.zlock;if(L&&!L.out&&L.ai==='route'&&f*(L.x-z.x)>0)best=L;else if(best&&f*(best.x-z.x)>-3)d.zlock=best;}   // a deep zone carries a receiver who runs past it
+    if(best&&z.deep&&f*(best.x-z.x)>-3)return {x:best.x+best.vx*0.4+f*z.deep,y:best.y*0.8+z.y*0.2};   // a deep zone stays on top of anyone running past it
     if(best)return {x:(best.x+best.vx*0.3)*0.7+z.x*0.3+f*0.8,y:(best.y+best.vy*0.3)*0.7+z.y*0.3};
     return {x:z.x,y:z.y,arrive:true};}
   if(d.ai==='deep'){let deep=null,dx=-1e9;for(const r of G.teams[P.off]){if(r.out||r.ai!=='route')continue;const v=f*r.x;if(v>dx){dx=v;deep=r;}}
@@ -1422,7 +1566,7 @@ function aiStep(p,dt){
 }
 
 // ===== user =====
-function nearestTo(team,pt,excl){let b=null,bd=1e9;for(const p of G.teams[team]){if(p.out||p===excl)continue;const d=dist(p,pt);if(d<bd){bd=d;b=p;}}return b;}
+function nearestTo(team,pt,excl){let b=null,bd=1e9;for(const p of G.teams[team]||[]){if(p.out||p===excl)continue;const d=dist(p,pt);if(d<bd){bd=d;b=p;}}return b;}
 function ballPt(){const B=G.ball;return B.state==='air'?{x:B.tx,y:B.ty}:{x:B.x,y:B.y};}
 function handleUser(dt){
   const P=G.play,B=G.ball;let c=G.ctrl;
@@ -1442,6 +1586,8 @@ function handleUser(dt){
   if(c.dive>0&&c.steerDive)steerDiveTick(c,ix,iy,m,dt);
   if(c.stun<=0&&c.dive<=0){
     if(m===0&&B.state==='air'&&B.target===c){const dx=B.tx-c.x,dy=B.ty-c.y,d=Math.hypot(dx,dy);const sp=speedOf(c);if(d>0.2)steer(c,dx/d*sp*Math.min(1,d/1.2),dy/d*sp*Math.min(1,d/1.2),dt);else steer(c,0,0,dt);}
+    else if(m===0&&c===P.qb&&P.qbY!=null&&!P.run&&B.state==='held'&&B.carrier===c&&P.time<1.1){   // Coffin Rollout: your QB rolls out by himself until you steer
+      const f=dir(P.off),dx=G.los-f*P.drop-c.x,dy=P.qbY-c.y,d=Math.hypot(dx,dy),sp=speedOf(c);if(d>0.3)steer(c,dx/d*sp*Math.min(1,d/1.5),dy/d*sp*Math.min(1,d/1.5),dt);else steer(c,0,0,dt);}
     else{const sp=speedOf(c)*amag;steer(c,m?ix/m*sp:0,m?iy/m*sp:0,dt);}
   }
   if(wasPressed('ShiftLeft','ShiftRight')&&!c.burstUsed&&c.stun<=0){c.burst=1.1;c.burstUsed=true;sfx.groan();if(G.ball.carrier===c)call('jets',{n:c.name},1);}
@@ -1475,6 +1621,13 @@ function tapThrow(gx,gy){   // tap or click a receiver to throw to him
   if(!canUserThrow()||gy<HUD)return false;const P=G.play,tx=viewCX-(gy-HUD-FH/2)/SS,ty=viewCY+(gx-W/2)/SS;let best=null,bd=4.2;
   for(const k in P.recv){const r=P.recv[k];if(!r||r.out)continue;const d=Math.hypot(r.x+1.2-tx,r.y-ty);if(d<bd){bd=d;best=r;}}
   if(!best)return false;userThrow(G.ctrl,best);return true;}
+function tapControl(gx,gy){   // touch: tap one of your own zombies to take him over
+  if(!G||!G.play||!(mode==='live'||mode==='presnap')||gy<HUD)return false;const P=G.play,B=G.ball,u=G.userTeam,c=G.ctrl;
+  const tx=viewCX-(gy-HUD-FH/2)/SS,ty=viewCY+(gx-W/2)/SS;let best=null,bd=3.4;
+  for(const q of G.teams[u]||[]){if(q.out)continue;const d=Math.hypot(q.x+1.2-tx,q.y-ty);if(d<bd){bd=d;best=q;}}
+  if(!best||best===c)return false;
+  if(P.off===u&&c&&!c.out&&B.state==='held'&&B.carrier===c&&mode==='live'){skillFx&&skillFx('label',c,{dur:0.9,follow:true,name:'YOU HAVE THE BRAIN',does:''});return true;}   // never walk away from the brain
+  G.ctrl=best;G.pendingCtrl=null;G.ctrlHold=time+0.6;G.autoSwAt=time+1.2;G.ctrlPop=time;sfx.blip();return true;}
 function throwTo(qb,r){
   const P=G.play,B=G.ball,SPD=21;let tx=r.x,ty=r.y,fl=0;
   for(let i=0;i<3;i++){fl=Math.hypot(tx-qb.x,ty-qb.y)/SPD;tx=r.x+r.vx*fl;ty=r.y+r.vy*fl;}
@@ -1489,7 +1642,9 @@ function throwTo(qb,r){
 function rigorUp(p){p.dead=0;if(p.ai==='dead')p.ai='route';if(!p.rigor)return;p.rigor=0;p.burst=Math.max(p.burst,1.1);p.bubble={t:1.4,text:"I'M ALIVE!"};sfx.snarl&&sfx.snarl();tick(`${p.name} was only playing dead!`);}
 function cpuQB(dt){
   const P=G.play,qb=P.qb,f=dir(P.off),press=pressureOn(qb);
-  const readT=D().read*({slant:0.8,screen:0.6,bomb:1.5,rigor:2,fakepunt:0.5}[P.offCall]||1);
+  const readT=D().read*({slant:0.8,screen:0.6,bomb:1.5,rigor:2,fakepunt:0.5,rollout:0.9,curl:0.85}[P.offCall]||1);
+  if(P.offCall==='rollout'&&P.time>0.7){let near=1e9;for(const d of G.teams[P.def])if(!d.out&&!d.blockedBy&&f*(d.x-qb.x)>-1)near=Math.min(near,dist(d,qb));
+    if(near>5.5){P.run=true;P.canPass=false;return;}}   // nobody followed him out there: keep it and run
   if(P.time<readT&&press>2.4)return;
   let best=null,bs=-1e9,bo=0;
   for(const k in P.recv){const r=P.recv[k];if(!r||r.out||r.dead>0||armsOf(r)===0)continue;let open=1e9;for(const d of G.teams[P.def])if(!d.out)open=Math.min(open,dist(d,r));
@@ -1505,6 +1660,7 @@ function resolveCatch(){
   const recOK=rec&&rd<1.9&&armsOf(rec)>0,defOK=dfn&&dd<1.4&&armsOf(dfn)>0;
   let catchP=recOK?Math.min(1,SK(rec,'hands')*(rec.catchDive?0.65:1)*rec.ty.catch)*[0,0.6,1][armsOf(rec)]*(rd<1.2?1:0.8)*(defOK&&dd<1?0.85:1):0;
   let intP=defOK?SK(dfn,'hands')*(dfn.team===G.userTeam?0.3:D().intc)*[0,0.6,1][armsOf(dfn)]*(dd<0.8?1:0.7):0;
+  {const deep=dir(P.off)*(L.x-G.los);if(P.defCall==='prevent'&&deep>12){catchP*=0.55;intP*=1.3;}else if(P.defCall==='zone'&&deep>13)catchP*=0.7;}   // Deep Grave: the whole defense is waiting under a deep throw
   if(B.perfect&&recOK){catchP=1;intP=0;}   // Brain Wave
   let res='inc';
   if(defOK&&(!recOK||dd<rd-0.15)){if(Math.random()<intP)res='int';else if(Math.random()<catchP*0.8)res='catch';}
@@ -1645,8 +1801,9 @@ function updateLive(dt){
     if(p!==G.ctrl&&p.stumble<=0&&Math.hypot(p.vx,p.vy)>2&&Math.random()<dt*(0.035+(2-legsOf(p))*0.05))p.stumble=rand(0.25,0.55);
     if(p.dive>0){p.dive-=dt;if(p.dive<=0){p.dive=0;if(p===G.ctrl&&p.steerDive&&p.steerDive.lock&&mode==='live')skillFx('label',p,{dur:1.1,follow:true,name:'OUT OF REACH!',does:''});   // a Sure Tackle that ran out of leap says so
       p.stun=Math.max(p.stun,p.steerDive?DIVE.whiff:0.5);p.steerDive=null;p.sureDive=false;}}}
-  if(P.offCall==='dive'&&!P.handed&&P.time>=0.32&&B.state==='held'&&B.carrier===P.qb){
+  if(HANDOFF[P.offCall]!=null&&!P.handed&&P.time>=HANDOFF[P.offCall]&&B.state==='held'&&B.carrier===P.qb&&!P.thrown&&!P.run){
     for(const d of G.teams[P.def])if(!d.out)d.rt=rand(0.2,0.45)*D().lag;
+    if(P.offCall==='draw'){const f=dir(off);for(const d of G.teams[P.def])if(!d.out&&d!==G.ctrl&&(d.ai==='rush'||d.ai==='edge')&&f*(d.x-G.los)<0.5){d.tgt={x:P.qb.x-f*2.5,y:P.qb.y};d.rt=0.6;}}   // Ghost Draw: the rush keeps going after the QB
     const rb=G.teams[off][1];call('hand',{n:rb.name},2);P.handed=true;P.run=true;P.canPass=false;
     if(!rb.out&&rb!==P.qb&&rb.stun<=0){B.carrier=rb;P.carrier=rb;P.qb.ai='idle';if(off===G.userTeam)G.ctrl=rb;else if(SIMPLE()){const n=nearestTo(G.userTeam,rb);if(n)autoCtrl(n);}}}
   batTick(dt);
@@ -1654,7 +1811,7 @@ function updateLive(dt){
   if(car&&!P.run&&f*(car.x-G.los)>0.5){P.run=true;P.canPass=false;}
   if(car&&!P.run&&P.time>4.2&&off!==G.userTeam)P.run=true;
   handleUser(dt);
-  if(off!==G.userTeam&&car&&car===P.qb&&!P.run&&P.canPass&&P.offCall!=='dive'&&B.state==='held')cpuQB(dt);
+  if(off!==G.userTeam&&car&&car===P.qb&&!P.run&&P.canPass&&(HANDOFF[P.offCall]==null||P.handed)&&B.state==='held')cpuQB(dt);
   for(const p of all){if(p===G.ctrl||p.stun>0||p.out)continue;aiStep(p,dt);}
   for(const p of all)if(!p.out)integrate(p,dt);
   separate(all.filter(p=>!p.out));
@@ -2027,7 +2184,7 @@ function update(dt){
   if(['pause','bench','howto','settings','half','over'].includes(mode))return;
   if(mode==='claw'){clawUpdate(dt);for(const t of G.ticker)t.life-=dt;G.ticker=G.ticker.filter(t=>t.life>0);return;}
   if(mode==='playcall'&&(G.quarter===G.periods/2||G.quarter===G.periods)&&G.clock<=45&&G.clock>0){G.clock=Math.max(0,G.clock-dt);}
-  if(mode==='playcall'){if(!coachOn())pcTimer-=dt*(window.A11Y?A11Y.clockRate():1);$('pcBar').style.width=Math.max(0,pcTimer/10*100)+'%';if(pcTimer<=0)choosePlay(pcCards[pcSel].id);}
+  if(mode==='playcall'){if(!coachOn())pcTimer-=dt*(window.A11Y?A11Y.clockRate():1);$('pcBar').style.width=Math.max(0,pcTimer/pcMax*100)+'%';if(pcTimer<=0)choosePlay(pcCards[pcSel].id);}
   else if(mode==='presnap'){G.timer-=dt;if(!G.hut&&G.timer<0.5){G.hut=true;big('HUT!',0.6,'#9dff57');sfx.grunt();}if(G.timer<=0){mode='live';G.play.time=0;clawReset();if(G.playsDone>=1)annLoadBin();}}
   else if(mode==='live'){clawRecord(dt);updateLive(dt);const B=G.ball;if(B.state==='held'&&B.carrier)G.play.lastCarrier=B.carrier;}
   else if(mode==='finale'){finUpdate(dt);}
@@ -2089,7 +2246,7 @@ function camDirector(){
   const act=[...G.teams[0],...G.teams[1]].filter(p=>!p.out);
   if(!B||mode==='playcall'||mode==='presnap'){for(const p of act)pts.push(p);}
   else if(B.state==='air'){pts.push({x:B.fx,y:B.fy},{x:B.tx,y:B.ty},{x:B.x,y:B.y});padX=14;padY=8;lead=f*4;}
-  else if(mode==='live'&&B.state==='held'&&B.carrier===P.qb&&!P.run&&P.offCall!=='dive'){
+  else if(mode==='live'&&B.state==='held'&&B.carrier===P.qb&&!P.run&&HANDOFF[P.offCall]==null){
     pts.push(P.qb);for(const k in P.recv){const r=P.recv[k];if(r&&!r.out)pts.push(r);}lead=f*6;}
   else{const c={x:B.x,y:B.y};pts.push(c);const rad=mode==='dead'?5:8;
     for(const p of act)if(Math.hypot(p.x-c.x,p.y-c.y)<rad)pts.push(p);if(mode==='live')lead=f*5;}
@@ -2470,7 +2627,7 @@ function coachOn(){return !!(G&&G.coach&&!G.coach.done);}
 function coachTip(){   // the guided first drive: one short tip for whatever the player is doing right now
   if(!coachOn())return null;const P=G.play;if(!P)return null;const B=G.ball,c=G.ctrl,off=P.off===G.userTeam,T=window.A11Y&&A11Y.touchDev?A11Y.touchDev():touchOn;   // wording follows what the player last used: touch, or keyboard and mouse
   if(mode==='playcall'){if(!off)return 'Your turn on defense. Pick a coverage to stop them.';
-    return G.coach.off===0?(T?'Pick a play: tap a card. There is no play clock while you learn.':'Pick a play: click a card or press 1 to 4. There is no play clock while you learn.')
+    return G.coach.off===0?(T?'Pick a play: tap a card. Swipe the cards for more plays. There is no play clock while you learn.':'Pick a play: click a card or press 1 to 8. The arrow keys turn the page. There is no play clock while you learn.')
       :`Reach the green line (${biteYds()} yds) or they take a bite.`;}
   if(mode!=='presnap'&&mode!=='live')return null;
   if(!off)return T?'Chase the ball carrier and tap DIVE to tackle. You switch to whoever is closest to the ball.':'Chase the ball carrier and press Space to dive and tackle. You switch to whoever is closest to the ball.';
@@ -2983,7 +3140,7 @@ function draw(){
 let touchOn=false,tuiState='';
 const JOYR=85;   // joystick throw in game px (was 55: too twitchy to hold an angle)
 const mouse={down:false,x:0,y:0};
-cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0){if(touchOn){const p=toGame(e.clientX,e.clientY);tapThrow(p.x,p.y);}return;}if(touchOn)return;if(!(mode==='live'||mode==='presnap'))return;const p=toGame(e.clientX,e.clientY);if(tapThrow(p.x,p.y))return;Object.assign(mouse,{down:true,x:p.x,y:p.y});cap(cv,e);});
+cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0){if(touchOn){const p=toGame(e.clientX,e.clientY);if(!tapThrow(p.x,p.y))tapControl(p.x,p.y);}return;}if(touchOn)return;if(!(mode==='live'||mode==='presnap'))return;const p=toGame(e.clientX,e.clientY);if(tapThrow(p.x,p.y))return;Object.assign(mouse,{down:true,x:p.x,y:p.y});cap(cv,e);});
 cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const p=toGame(e.clientX,e.clientY);mouse.x=p.x;mouse.y=p.y;});
 for(const ev of ['pointerup','pointercancel'])cv.addEventListener(ev,e=>{if(e.pointerType==='mouse')mouse.down=false;});
 addEventListener('blur',()=>{mouse.down=false;});
@@ -2991,7 +3148,7 @@ const joy={active:false,id:null,ox:160,oy:1090,x:0,y:0};
 const touchEl=$('touch'),joyZone=$('joyZone'),joyBase=$('joyBase'),joyKnob=$('joyKnob');
 function enableTouch(){if(touchOn)return;touchOn=true;
   $('titleHint').textContent='Tap a menu item to choose. Best played with the phone held upright.';
-  document.querySelector('.pchint').textContent='Tap a play to call it';}
+  document.querySelector('.pchint').textContent='Tap a play to call it';if(mode==='playcall')pcRender();}
 function showJoy(){joyBase.style.left=joy.ox+'px';joyBase.style.top=joy.oy+'px';joyBase.classList.toggle('act',joy.active);
   joyKnob.style.transform=`translate(${joy.x*JOYR}px,${joy.y*JOYR}px)`;}
 function cap(el,e){try{el.setPointerCapture(e.pointerId);}catch(_){}}
@@ -3082,15 +3239,16 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.12"></script>
-<script src="halftime.js?v=0.14.12"></script>
-<script src="ceremony.js?v=0.14.12"></script>
-<script src="season.js?v=0.14.12"></script>
-<script src="yard.js?v=0.14.12"></script>
-<script src="altar.js?v=0.14.12"></script>
-<script src="book.js?v=0.14.12"></script>
-<script src="playbook.js?v=0.14.12"></script>
-<script src="a11y.js?v=0.14.12"></script>
-<script src="wide.js?v=0.14.12"></script>
+<script src="field.js?v=0.14.13"></script>
+<script src="halftime.js?v=0.14.13"></script>
+<script src="ceremony.js?v=0.14.13"></script>
+<script src="season.js?v=0.14.13"></script>
+<script src="yard.js?v=0.14.13"></script>
+<script src="altar.js?v=0.14.13"></script>
+<script src="book.js?v=0.14.13"></script>
+<script src="playbook.js?v=0.14.13"></script>
+<script src="a11y.js?v=0.14.13"></script>
+<script src="wide.js?v=0.14.13"></script>
+<script src="poki.js?v=0.14.13"></script>
 </body>
 </html>

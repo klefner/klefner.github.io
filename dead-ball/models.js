@@ -7,9 +7,39 @@
 //      tilt the hanging arms correct for, o.arms 'limp'|'flail'|'clutch'|'cheer'|'out'), num:int, t:seconds, seed:int}
 const ZSTYLE={
   zombie:{jersey:'#6a2c9c',jerseyDk:'#4a1a72',trim:'#f3c34b',pants:'#e8dcc0',pantsDk:'#bfae8c',sock:'#6a2c9c',
-    helmet:'#5a2388',helmetHi:'#9a5fd0',stripe:'#f3c34b',mask:'#c9ccd2',skin:'#9fbf86',skinDk:'#6f8f5c',skinHi:'#c4dcab',species:'zombie'},
+    helmet:'#5a2388',helmetHi:'#9a5fd0',stripe:'#f3c34b',mask:'#c9ccd2',skin:'#9fbf86',skinDk:'#6f8f5c',skinHi:'#c4dcab',species:'zombie',
+    pat:'plain',hmark:'stripe',sleeve:'band',socks:'band'},
   mummy:{jersey:'#c25a26',jerseyDk:'#8e3a12',trim:'#efe6cf',pants:'#3a2a20',pantsDk:'#24180f',sock:'#c25a26',
-    helmet:'#c9561f',helmetHi:'#f39a5e',stripe:'#efe6cf',mask:'#e9d9a6',skin:'#d8ccaa',skinDk:'#a89870',skinHi:'#f2ead2',species:'mummy'}};
+    helmet:'#c9561f',helmetHi:'#f39a5e',stripe:'#efe6cf',mask:'#e9d9a6',skin:'#d8ccaa',skinDk:'#a89870',skinHi:'#f2ead2',species:'mummy',
+    pat:'plain',hmark:'stripe',sleeve:'band',socks:'band'}};
+// Uniform designs (0.14.14): every league team has its own jersey pattern (S.pat), helmet mark (S.hmark), sleeves (S.sleeve) and socks (S.socks),
+// so teams differ by shape as well as color. zKitPat paints the jersey pattern inside the torso, which the caller has already clipped to.
+function zKitPat(c,S,x0,x1,y0,y1){const W=x1-x0,H=y1-y0,mx=(x0+x1)/2,T=S.trim,D=S.jerseyDk,band=(a,b,col)=>{c.fillStyle=col;c.fillRect(x0-2,y0+H*a,W+4,H*(b-a));};
+  switch(S.pat){
+    case 'hoops':band(0.70,0.84,T);band(0.68,0.70,D);band(0.84,0.86,D);break;                    // one wide band across the belly
+    case 'hoops2':band(0.64,0.71,T);band(0.79,0.86,T);break;                                     // two thin bands
+    case 'stripes':c.fillStyle=T;for(const k of [0.17,0.83])c.fillRect(x0+W*k-W*0.05,y0-2,W*0.1,H+4);break;   // a stripe down each side
+    case 'pin':c.strokeStyle=D;c.lineWidth=2.2;for(const k of [0.12,0.3,0.7,0.88]){c.beginPath();c.moveTo(x0+W*k,y0-2);c.quadraticCurveTo(x0+W*(k+(k<0.5?-0.04:0.04)),y0+H*0.5,x0+W*k,y1+4);c.stroke();}break;   // ribs, like a pumpkin
+    case 'panels':c.fillStyle=T;c.fillRect(x0-2,y0-2,W*0.2+2,H+6);c.fillRect(x1-W*0.2,y0-2,W*0.2+2,H+6);c.fillStyle=D;c.fillRect(x0+W*0.2,y0-2,1.6,H+6);c.fillRect(x1-W*0.2-1.6,y0-2,1.6,H+6);break;
+    case 'sash':c.fillStyle=T;c.beginPath();c.moveTo(x0-2,y0+H*0.05);c.lineTo(x0+W*0.22,y0-2);c.lineTo(x1+2,y0+H*0.78);c.lineTo(x1+2,y1+6);c.closePath();c.fill();
+      c.fillStyle=D;c.beginPath();c.moveTo(x0-2,y0+H*0.05);c.lineTo(x0-2,y0+H*0.12);c.lineTo(x1+2,y1+10);c.lineTo(x1+2,y1+6);c.closePath();c.fill();break;
+    case 'yoke':c.fillStyle=T;c.beginPath();c.moveTo(x0-2,y0-2);c.lineTo(x1+2,y0-2);c.lineTo(x1+2,y0+H*0.22);c.lineTo(mx,y0+H*0.34);c.lineTo(x0-2,y0+H*0.22);c.closePath();c.fill();
+      c.strokeStyle=D;c.lineWidth=1.8;c.beginPath();c.moveTo(x0-2,y0+H*0.22);c.lineTo(mx,y0+H*0.34);c.lineTo(x1+2,y0+H*0.22);c.stroke();break;
+    case 'split':c.fillStyle=D;c.fillRect(mx,y0-2,W/2+2,H+8);c.fillStyle=T;c.fillRect(mx-0.9,y0-2,1.8,H+8);break;   // two-tone, light and dark halves
+  }}
+// the helmet mark, drawn inside the clipped helmet shell
+function zHelmMark(c,S,hx,hy,r,view){const st=S.stripe,m=S.hmark||'stripe';
+  if(m==='none')return;
+  if(view==='side'){const arc=(dy,w)=>{c.beginPath();c.ellipse(hx-r*0.1,hy-r*0.35+dy,r*1.4,r*0.85,-0.15,Math.PI*1.05,Math.PI*1.75);c.lineWidth=w;c.strokeStyle=st;c.stroke();};
+    if(m==='stripe')arc(0,r*0.22);else if(m==='twin'){arc(-r*0.1,r*0.1);arc(r*0.14,r*0.1);}else if(m==='wide')arc(0,r*0.42);
+    else if(m==='bolt'){c.fillStyle=st;c.strokeStyle=ZOUT;c.lineWidth=1.4;c.beginPath();const P=[[-0.75,-0.55],[-0.1,-0.72],[-0.22,-0.42],[0.45,-0.55],[-0.35,0.05],[-0.2,-0.3],[-0.8,-0.2]];
+      c.moveTo(hx+P[0][0]*r,hy+P[0][1]*r);for(const [a,b] of P.slice(1))c.lineTo(hx+a*r,hy+b*r);c.closePath();c.fill();c.stroke();}
+    else if(m==='dot'){zEll(c,hx-r*0.3,hy-r*0.42,r*0.34,r*0.3,st,1.4);c.fillStyle=ZOUT;for(const s of [-1,1]){c.beginPath();c.arc(hx-r*0.3+s*r*0.12,hy-r*0.46,r*0.07,0,7);c.fill();}}}
+  else{c.fillStyle=st;
+    if(m==='stripe')c.fillRect(hx-r*0.14,hy-r*1.4,r*0.28,r*2.4);else if(m==='twin'){c.fillRect(hx-r*0.32,hy-r*1.4,r*0.14,r*2.4);c.fillRect(hx+r*0.18,hy-r*1.4,r*0.14,r*2.4);}
+    else if(m==='wide')c.fillRect(hx-r*0.3,hy-r*1.4,r*0.6,r*2.4);
+    else if(m==='bolt'){c.beginPath();c.moveTo(hx-r*0.05,hy-r*1.2);c.lineTo(hx+r*0.22,hy-r*0.72);c.lineTo(hx+r*0.02,hy-r*0.66);c.lineTo(hx+r*0.16,hy-r*0.22);c.lineTo(hx-r*0.2,hy-r*0.8);c.lineTo(hx,hy-r*0.84);c.closePath();c.fill();}
+    else if(m==='dot'){zEll(c,hx,hy-r*0.72,r*0.24,r*0.2,st,1.2);}}}
 const ZBODY={
   line:{w:1.42,leg:24,legW:12,arm:24,armW:11,torso:32,head:0.96,belly:1},
   rb:  {w:1.14,leg:28,legW:10.5,arm:25,armW:9.5,torso:30,head:0.98,belly:0},
@@ -34,7 +64,9 @@ function zLeg(c,S,B,side,hip,foot,knee,mum){  // pants to the knee, team sock, c
   zLimb(c,[hip,knee],B.legW+2,S.pants,'#fff');
   zLimb(c,[knee,foot],B.legW*0.85,mum?S.skin:S.sock,mum?S.skinHi:null);
   if(mum){c.strokeStyle=S.skinDk;c.lineWidth=1.2;for(let k=0.25;k<0.95;k+=0.25){const x=knee[0]+(foot[0]-knee[0])*k,y=knee[1]+(foot[1]-knee[1])*k;c.beginPath();c.moveTo(x-B.legW*0.45,y-1.5);c.lineTo(x+B.legW*0.45,y+1.5);c.stroke();}}
-  else{const x=knee[0]+(foot[0]-knee[0])*0.35,y=knee[1]+(foot[1]-knee[1])*0.35;c.strokeStyle=S.trim;c.lineWidth=2.4;c.beginPath();c.moveTo(x-B.legW*0.42,y);c.lineTo(x+B.legW*0.42,y);c.stroke();}
+  else{const band=(k,col)=>{const x=knee[0]+(foot[0]-knee[0])*k,y=knee[1]+(foot[1]-knee[1])*k;c.strokeStyle=col;c.lineWidth=2.4;c.beginPath();c.moveTo(x-B.legW*0.42,y);c.lineTo(x+B.legW*0.42,y);c.stroke();};
+    if(S.socks==='hoops')for(const k of [0.25,0.45,0.65])band(k,S.trim);else if(S.socks==='tall'){zLimb(c,[knee,[knee[0]+(foot[0]-knee[0])*0.8,knee[1]+(foot[1]-knee[1])*0.8]],B.legW*0.85,S.trim);band(0.3,S.jersey);}
+    else band(0.35,S.trim);}
   zEll(c,foot[0]+side*1.5,foot[1]+1.5,B.legW*0.72,B.legW*0.42,'#22211d',2.4);
   c.fillStyle='#fff';c.globalAlpha=0.35;c.beginPath();c.ellipse(foot[0]+side*1.5-1,foot[1],B.legW*0.35,1.4,0,0,7);c.fill();c.globalAlpha=1;}
 function zHand(c,S,x,y,r,claw){zEll(c,x,y,r,r*0.9,S.skin,2.4);
@@ -44,8 +76,9 @@ function zArm(c,S,B,sh,el,hand,claw,mum,bare){
   if(mum){c.strokeStyle=S.skinDk;c.lineWidth=1.1;for(const [a,b] of [[sh,el],[el,hand]])for(let k=0.3;k<1;k+=0.35){const x=a[0]+(b[0]-a[0])*k,y=a[1]+(b[1]-a[1])*k;c.beginPath();c.moveTo(x-B.armW*0.5,y-1);c.lineTo(x+B.armW*0.5,y+1.5);c.stroke();}}
   else{zEll(c,el[0],el[1],B.armW*0.32,B.armW*0.26,S.skinDk,0);}
   const sx=sh[0]+(el[0]-sh[0])*0.5,sy=sh[1]+(el[1]-sh[1])*0.5;
-  if(!bare){zLimb(c,[sh,[sx,sy]],B.armW+3.5,S.jersey);                         // short sleeve (cheerleaders' tops are sleeveless)
-  c.strokeStyle=S.trim;c.lineWidth=2;c.beginPath();c.moveTo(sx-(B.armW*0.5),sy);c.lineTo(sx+(B.armW*0.5),sy);c.stroke();}
+  if(!bare){const solid=S.sleeve==='solid';zLimb(c,[sh,[sx,sy]],B.armW+3.5,solid?S.trim:S.jersey);   // short sleeve (cheerleaders' tops are sleeveless)
+  const cuff=(k,col)=>{const x=sh[0]+(sx-sh[0])*k,y=sh[1]+(sy-sh[1])*k;c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.moveTo(x-(B.armW*0.5),y);c.lineTo(x+(B.armW*0.5),y);c.stroke();};
+  cuff(1,solid?S.jersey:S.trim);if(S.sleeve==='double')cuff(0.72,S.trim);}
   zHand(c,S,hand[0],hand[1],B.armW*0.62,claw);}
 function zNumber(c,S,n,x,y,sz){c.save();c.translate(x,y);if(c.getTransform().a<0)c.scale(-1,1);x=0;y=0;c.font=`900 ${sz}px Arial Black, Arial, sans-serif`;c.textAlign='center';c.textBaseline='middle';
   c.lineWidth=3;c.strokeStyle=S.jerseyDk;c.strokeText(n,x,y);c.fillStyle=S.trim;c.fillText(n,x,y);c.restore();}
@@ -55,6 +88,7 @@ function zTorso(c,S,B,o,sy,hy,back){           // jersey with shoulder pads, bel
   c.quadraticCurveTo(top+2,hy-6,top,sy+4);c.quadraticCurveTo(0,sy-2,-top,sy+4);c.closePath();
   const g=c.createLinearGradient(-top,0,top,0);g.addColorStop(0,S.jersey);g.addColorStop(0.65,S.jersey);g.addColorStop(1,S.jerseyDk);
   zFill(c,g,3);
+  if(S.pat&&S.pat!=='plain'){c.save();c.clip();if(back)c.scale(-1,1);zKitPat(c,S,-top-2,top+2,sy-2,hy+(B.belly?7:3));c.restore();c.strokeStyle=ZOUT;c.lineWidth=3;c.stroke();}
   if(!back){                                  // a rip in the jersey showing rotten skin, or loose bandage
     if(S.species==='zombie'){c.beginPath();const rx=bot*0.35,ry=hy-9;c.moveTo(rx-5,ry-4);c.lineTo(rx-1,ry-7);c.lineTo(rx+2,ry-3);c.lineTo(rx+6,ry-6);c.lineTo(rx+5,ry+2);c.lineTo(rx-4,ry+3);c.closePath();zFill(c,S.skinDk,1.6);
       c.strokeStyle='#4d3a3a';c.lineWidth=1;c.beginPath();c.moveTo(rx-2,ry-3);c.lineTo(rx+3,ry-2);c.moveTo(rx-2,ry);c.lineTo(rx+3,ry+0.5);c.stroke();}
@@ -67,6 +101,7 @@ function zTorsoSide(c,S,B,o,sy,hy,lean){     // profile torso: one shoulder pad,
   c.beginPath();c.moveTo(-10*w+f*0.3,sy+3);c.quadraticCurveTo(-13*w,hy-8,-9*w,hy);c.lineTo(9*w+(B.belly?7:0),hy);
   c.quadraticCurveTo(13*w+(B.belly?10:0)+f*0.4,hy-12,10*w+f,sy+4);c.quadraticCurveTo(0+f*0.6,sy-3,-10*w+f*0.3,sy+3);c.closePath();
   const g=c.createLinearGradient(0,sy,0,hy);g.addColorStop(0,S.jersey);g.addColorStop(1,S.jerseyDk);zFill(c,g,3);
+  if(S.pat&&S.pat!=='plain'){c.save();c.clip();zKitPat(c,S,-13*w,13*w+(B.belly?10:0)+f,sy-3,hy);c.restore();c.strokeStyle=ZOUT;c.lineWidth=3;c.stroke();}
   if(S.species==='zombie'){c.beginPath();const rx=3*w+f*0.5,ry=hy-8;c.moveTo(rx-4,ry-3);c.lineTo(rx,ry-6);c.lineTo(rx+4,ry-2);c.lineTo(rx+2,ry+3);c.lineTo(rx-3,ry+2);c.closePath();zFill(c,S.skinDk,1.5);}
   c.beginPath();c.ellipse(1*w+f*0.6,sy+4,10*w+2,7.5,-0.15,0,7);zFill(c,S.jersey,2.6);
   c.strokeStyle=S.trim;c.lineWidth=2;c.beginPath();c.ellipse(1*w+f*0.6,sy+4,7*w+1,4,-0.15,Math.PI*0.15,Math.PI*0.85);c.stroke();
@@ -112,10 +147,7 @@ function zHelmet(c,S,hx,hy,r,view,o){           // helmet sits high like a cap; 
   else if(view==='back'){c.moveTo(hx-r*1.08,hy+r*0.55);c.bezierCurveTo(hx-r*1.2,hy-r*1.35,hx+r*1.2,hy-r*1.35,hx+r*1.08,hy+r*0.55);c.quadraticCurveTo(hx,hy+r*0.8,hx-r*1.08,hy+r*0.55);c.closePath();}
   else{c.moveTo(hx-r*1.05,hy+r*0.5);c.bezierCurveTo(hx-r*1.25,hy-r*1.3,hx+r*1.1,hy-r*1.45,hx+r*0.95,hy-r*0.12);c.quadraticCurveTo(hx+r*0.3,hy-r*0.22,hx+r*0.05,hy+r*0.1);c.quadraticCurveTo(hx-r*0.05,hy+r*0.55,hx-r*1.05,hy+r*0.5);c.closePath();}
   zFill(c,g,3);
-  c.save();c.clip();c.fillStyle=S.stripe;
-  if(view==='side'){c.beginPath();c.ellipse(hx-r*0.1,hy-r*0.35,r*1.4,r*0.85,-0.15,Math.PI*1.05,Math.PI*1.75);c.lineWidth=r*0.22;c.strokeStyle=S.stripe;c.stroke();}
-  else c.fillRect(hx-r*0.14,hy-r*1.4,r*0.28,r*2.4);
-  c.restore();
+  c.save();c.clip();zHelmMark(c,S,hx,hy,r,view);c.restore();
   c.fillStyle='rgba(255,255,255,0.6)';c.beginPath();c.ellipse(hx-r*0.45,hy-r*0.72,r*0.25,r*0.12,-0.6,0,7);c.fill();
   if(view==='front'){                            // single facemask bar; on zombies it has snapped on one side and dangles
     const broken=S.species==='zombie',sw=Math.sin((o.t||0)*4+(o.seed||0))*0.12;
