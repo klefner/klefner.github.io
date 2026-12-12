@@ -28,13 +28,13 @@ const css=document.createElement('style');css.id='a11yCSS';css.textContent=`
 #a11yGlowL{left:0;background:linear-gradient(to right,rgba(255,225,74,.75),rgba(255,225,74,0))}
 #a11yGlowR{right:0;background:linear-gradient(to left,rgba(255,225,74,.75),rgba(255,225,74,0))}
 #a11yRing{position:absolute;border:4px solid #ffe14a;border-radius:12px;box-shadow:0 0 0 2400px rgba(0,0,0,.38),0 0 18px #ffe14a;display:none;transition:left .15s,top .15s,width .15s,height .15s}
-#a11yTip{position:absolute;display:none;pointer-events:auto;box-sizing:border-box;max-width:560px;min-width:260px;background:#fffbe6;color:#1b2213;border:3px solid #ffe14a;border-radius:14px;padding:12px 16px 8px;box-shadow:0 8px 28px rgba(0,0,0,.7);transition:opacity .5s;font-size:25px;line-height:1.3}
+#a11yTip{position:absolute;display:none;pointer-events:auto;box-sizing:border-box;max-width:400px;min-width:190px;background:#fffbe6;color:#1b2213;border:2px solid #ffe14a;border-radius:11px;padding:8px 12px 6px;box-shadow:0 6px 20px rgba(0,0,0,.7);transition:opacity .5s,left .2s,top .2s;font-size:19px;line-height:1.25}
 #a11yTip .tt{font-weight:700}
-#a11yTip .tn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:20px;color:#5a6a48}
-#a11yTip .tb{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:40px;border-radius:9px;background:#2f5a1c;color:#fff;font-size:26px;font-weight:700;cursor:pointer;user-select:none}
-#a11yTip .tb.x{background:#5a2a2a;min-width:40px}#a11yTip .tb.off{opacity:.3;pointer-events:none}
-#a11yTip .tar{position:absolute;width:18px;height:18px;background:#fffbe6;border:3px solid #ffe14a;transform:rotate(45deg)}
-#a11yTip .tar.up{top:-12px;border-right:none;border-bottom:none}#a11yTip .tar.dn{bottom:-12px;border-left:none;border-top:none}
+#a11yTip .tn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;font-size:15px;color:#5a6a48}
+#a11yTip .tb{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;border-radius:7px;background:#2f5a1c;color:#fff;font-size:20px;font-weight:700;cursor:pointer;user-select:none}
+#a11yTip .tb.x{background:#5a2a2a;min-width:32px}#a11yTip .tb.off{opacity:.3;pointer-events:none}
+#a11yTip .tar{position:absolute;width:13px;height:13px;background:#fffbe6;border:2px solid #ffe14a;transform:rotate(45deg)}#a11yTip .tar.no{display:none}
+#a11yTip .tar.up{top:-9px;border-right:none;border-bottom:none}#a11yTip .tar.dn{bottom:-9px;border-left:none;border-top:none}#a11yTip .tar.lf{left:-9px;border-right:none;border-top:none}#a11yTip .tar.rt{right:-9px;border-left:none;border-bottom:none}
 #a11yBtns{position:absolute;right:6px;top:8px;display:flex;flex-direction:column;gap:8px}
 #a11yBtns .ab{pointer-events:auto;width:54px;height:54px;border-radius:50%;background:rgba(20,30,15,.88);border:2px solid #9dff57;color:#fff;font:bold 30px 'Roboto Condensed',Arial;display:none;align-items:center;justify-content:center;cursor:pointer;user-select:none;touch-action:manipulation}
 #a11yBtns .ab.on{display:flex}#a11yBtns .ab.lit{background:#9dff57;color:#111}
@@ -51,8 +51,8 @@ body.ts1 .card .d{font-size:24px}body.ts2 .card .d{font-size:27px}body.ts1 .card
 body.ts1 .pchint,body.ts1 .pcsit,body.ts1 .hint,body.ts1 #keysNote,body.ts1 #benchNote,body.ts1 #a11yNote,body.ts1 .sn-line,body.ts1 .sn-verdict,body.ts1 .sn-bio,body.ts1 .sn-scores,body.ts1 .stats,body.ts1 .sub2{font-size:26px}
 body.ts2 .pchint,body.ts2 .pcsit,body.ts2 .hint,body.ts2 #keysNote,body.ts2 #benchNote,body.ts2 #a11yNote,body.ts2 .sn-line,body.ts2 .sn-verdict,body.ts2 .sn-bio,body.ts2 .sn-scores,body.ts2 .stats,body.ts2 .sub2{font-size:30px}
 body.ts1 #a11yMenu .mi{font-size:28px}body.ts2 #a11yMenu .mi{font-size:31px}body.ts1 #keysMenu .mi{font-size:28px}body.ts2 #keysMenu .mi{font-size:30px}
-body.ts1 #a11yUi .cap{font-size:28px}body.ts2 #a11yUi .cap{font-size:33px}body.ts1 #a11yTip{font-size:29px}body.ts2 #a11yTip{font-size:33px}
-body.easy #wrap,body.easy #wrap *,body.easy #a11yUi *{font-family:'Roboto Condensed',Arial,sans-serif!important;letter-spacing:0!important}
+body.ts1 #a11yUi .cap{font-size:28px}body.ts2 #a11yUi .cap{font-size:33px}body.ts1 #a11yTip{font-size:23px;max-width:470px}body.ts2 #a11yTip{font-size:27px;max-width:540px}
+body.easy #wrap,body.easy #wrap *:not(.logo),body.easy #a11yUi *{font-family:'Roboto Condensed',Arial,sans-serif!important;letter-spacing:0!important}
 body.easy #wrap .mi,body.easy #wrap .big,body.easy #wrap .logo,body.easy #wrap .pchead,body.easy #wrap h1,body.easy #wrap h2{font-weight:700!important}
 body.nogore #slime{display:none}
 body.calm *{animation:none!important}
@@ -156,6 +156,8 @@ function snd(group,fx,delay){if(settings.caps!=='all'&&!settings.lights)return;
 function say(text,voice){cap('say',text,null,voice==='color'?'color':'pbp');}
 
 // ---------- tool tips
+// a tool-tip timeout on the play screen: the play stops, the crowd keeps going, and the zombies shuffle about moaning for brains
+const TO={on:false,ret:0,m:new Map(),moan:1,bub:[]};
 const TT={open:false,list:[],i:0,key:null,pend:0,life:0,hover:false,all:false,avail:0,availT:0,fading:false};
 const strip=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36);};
@@ -246,6 +248,16 @@ function canvasTips(key){const L=[];
     L.push({r:{x:120,y:66,w:480,h:28},t:'Time left, and where the ball is on the field.'});
     L.push({r:{x:90,y:88,w:540,h:30},t:'The brain. Gain the yards shown or the defense takes a bite. Three bites and they eat it.'});
     try{const bx=G.los+dir(G.poss)*biteYds(),y=SY(bx);if(bx>10&&bx<110&&y>HUD+20&&y<H-40)L.push({r:{x:SW,y:y-14,w:W-2*SW,h:28},t:'The green bite line. Reach it this play to keep the brain safe.'});}catch(e){}}
+  if(key==='field'&&G){const bw=(W-24)/2,me=G.ctrl,B=G.ball,car=B&&B.state==='held'?B.carrier:null;
+    L.push({r:{x:8,y:8,w:bw,h:56},t:'Your team and score. The yellow box shows who has the brain.'});
+    L.push({r:{x:16+bw,y:8,w:bw,h:56},t:'The other team and their score.'});
+    L.push({r:{x:120,y:66,w:480,h:28},t:'Time left, and where the ball is on the field.'});
+    L.push({r:{x:90,y:88,w:540,h:30},t:'The brain. Gain the yards shown or the defense takes a bite. Three bites and they eat it.'});
+    if(me&&!me.out)L.push({r:()=>pRect(me),t:typeof touchOn!=='undefined'&&touchOn?'The yellow ring is you. Drag the stick to move.':'The yellow ring is you. Move with '+(typeof moveKeysLabel==='function'?moveKeysLabel():'WASD')+' or the arrow keys, or hold the mouse where you want to go.'});
+    if(car&&car!==me&&!car.out)L.push({r:()=>pRect(car),t:car.team===0?'Your zombie with the brain. Get it past the other team.':'They have the brain. Tackle this zombie!'});
+    try{const bx=G.los+dir(G.poss)*biteYds(),y=SY(bx);if(bx>10&&bx<110&&y>HUD+20&&y<H-40)L.push({r:{x:SW,y:y-14,w:W-2*SW,h:28},t:'The green bite line. Reach it this play to keep the brain safe.'});}catch(e){}
+    if(me){let op=null,d=1e9;for(const q of G.teams[1-(me.team||0)]||[])if(!q.out&&q!==car){const dd=Math.hypot(q.x-me.x,q.y-me.y);if(dd<d){d=dd;op=q;}}
+      if(op)L.push({r:()=>pRect(op),t:G.poss===(me.team||0)?'The other team. They try to tackle whoever has the brain.':'The other team. Stop the one carrying the brain.'});}}
   if(key==='show'){try{const r=holdRect();L.push({r,t:settings.tapSkip?'Tap here (or press Space) to skip this show.':'Hold here (or hold Space) to skip this show.'});}catch(e){}}
   if(key==='yard0'&&typeof Y_BACK!=='undefined'){L.push({r:Y_BACK,t:'Back to the Season menu.'});
     try{const g=YD.graves.find(g=>g.state==='buried');if(g){const s=g.s;L.push({r:{x:g.x-80*s,y:g.y-215*s,w:160*s,h:215*s},t:'A fresh grave. Point at the headstone to see the zombie and its price.'});
@@ -256,10 +268,12 @@ function canvasTips(key){const L=[];
     try{L.push({r:{x:20,y:A_LINE_Y-150,w:W-40,h:170},t:'Your zombies wait in line. Pick one first.'});
       const S=A_ST[0],w=S.w*S.k,h=S.h*S.k;L.push({r:{x:S.x-w/2,y:S.y-h,w,h:h+30*S.k},t:'A station. Pick a zombie, then a station, and Madame Morgue pays you Bones for it.'});}catch(e){}}
   return L;}
+function pRect(p){const sz=SS*2.75,o=TO.m.get(p),x=SX(p.y)+(o?o.dx:0),y=SY(p.x)+(o?o.dy:0);return {x:x-sz*0.45,y:y-sz*1.1,w:sz*0.9,h:sz*1.2};}
 function scrKey(){try{
   switch(mode){case 'title':case 'pause':case 'over':case 'keys':case 'howto':case 'bench':return mode;
     case 'settings':return A.sub?'a11y':'settings';
     case 'playcall':return 'playcall';
+    case 'presnap':case 'live':case 'dead':return 'field';
     case 'season':return 'season';
     case 'yard':return 'yard'+(YD.view||0)+(YD.pan===YD.view?'':'~');
     case 'half':case 'ceremony':case 'finale':case 'entrance':case 'claw':return 'show';}}catch(e){}return null;}
@@ -272,34 +286,87 @@ function gather(key){const out=[],seenT=new Set(),add=(t,tgt,y)=>{if(!t||seenT.h
     for(const [s,t] of SEL_TIPS){const e=ov.querySelector(s);if(visible(e)){const tt=typeof t==='function'?t():t;const g=elCenterGame(e);add(tt,{sel:s,ov},g?g.y:0);}}
     for(const m of ov.querySelectorAll('.menu'))for(const b of m.querySelectorAll('.mi')){if(b.classList.contains('dis')&&b.classList.contains('hdr'))continue;
       const txt=strip(b.innerHTML);const hit=MENU_TIPS.find(([re])=>re.test(txt));if(hit&&visible(b)){const g=elCenterGame(b);add(hit[1],{menu:m.id,idx:b.dataset.idx,ov},g?g.y:0);}}}
-  if(key==='playcall'&&visible($('menuBtn')))add('Pause the game.',{sel:'#menuBtn',ov:wrap},70);
-  out.sort((a,b)=>a.y-b.y);return out;}
+  if((key==='playcall'||key==='field')&&visible($('menuBtn')))add('Pause the game.',{sel:'#menuBtn',ov:wrap},70);
+  if(key==='field')add('Press ? (or tap ?) during a play to call a timeout and see these tips again.',{sel:'#a11yHelp',ov:document,ui:true},9999);
+  out.sort((a,b)=>a.y-b.y);if(key==='field'){const i=out.findIndex(x=>x.tgt.ui);if(i>=0)out.push(out.splice(i,1)[0]);}return out;}
 function tgtEl(g){if(!g)return null;if(g.menu){const m=document.getElementById(g.menu);return m&&m.querySelector(`[data-idx="${g.idx}"]`);}if(g.sel)return (g.ov||document).querySelector(g.sel);return null;}
-function tipRect(){const it=TT.list[TT.i];if(!it)return null;const g=it.tgt;if(g.r)return g.r;const e=tgtEl(g);if(!visible(e))return null;
+function tipRect(){const it=TT.list[TT.i];if(!it)return null;const g=it.tgt;if(g.r)return typeof g.r==='function'?g.r():g.r;const e=tgtEl(g);if(!e||!(g.ui?e.offsetWidth>0:visible(e)))return null;
   const r=e.getBoundingClientRect(),a=toGame(r.left,r.top),b=toGame(r.right,r.bottom);return {x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y};}
+// where things sit in the tip layer (the frame's own 720 x 1280 units, after any zoom)
+function uiRect(e){const L=el('a11yUi').getBoundingClientRect(),k=L.width/W||1,r=e.getBoundingClientRect();return {x:(r.left-L.left)/k,y:(r.top-L.top)/k,w:r.width/k,h:r.height/k};}
+const inter=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+const OBST='.overlay.show .mi,.overlay.show button,.overlay.show .card,.overlay.show .pk,.overlay.show .big,.overlay.show .logo,.overlay.show h1,.overlay.show h2,.overlay.show input,.overlay.show select,#menuBtn,#a11yBtns .ab.on,#touch .tbtn,#joyBase,#pcBar';
+// everything a tip must not sit on: the other parts of this screen that have a tip, plus every button and menu choice
+function obstacles(){const out=[];
+  try{for(const c of canvasTips(TT.key||'')){const r=typeof c.r==='function'?c.r():c.r;if(!r)continue;const a=gameToLocal(r.x,r.y),b=gameToLocal(r.x+r.w,r.y+r.h);out.push({x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y});}}catch(e){}
+  try{for(const e of document.querySelectorAll(OBST)){if(!e.getBoundingClientRect||e.closest('#a11yTip'))continue;const r=uiRect(e);if(r.w>2&&r.h>2&&r.w*r.h<W*H*0.35&&r.x<W&&r.y<H&&r.x+r.w>0&&r.y+r.h>0)out.push(r);}}catch(e){}
+  return out;}
+// the clear spot nearest the thing it explains: next to it if that's free, otherwise anywhere on screen with the least overlap
+function spot(R,bw,bh,obs){const g=12,cx=R.x+R.w/2,cy=R.y+R.h/2,C=[];
+  const add=(x,y)=>C.push({x:clampN(x,6,W-bw-6),y:clampN(y,6,H-bh-6)});
+  for(const f of [0,-0.4,0.4,-0.8,0.8]){add(cx-bw/2+f*bw,R.y+R.h+g);add(cx-bw/2+f*bw,R.y-g-bh);}
+  for(const f of [0,-0.4,0.4]){add(R.x+R.w+g,cy-bh/2+f*bh);add(R.x-g-bw,cy-bh/2+f*bh);}
+  const sx=Math.max(30,(W-bw-12)/6);for(let y=6;y<=H-bh-6;y+=32)for(let x=6;x<=W-bw-6+1;x+=sx)add(x,y);
+  const own=obs.filter(o=>inter(o,R)<0.5*o.w*o.h);   // the target itself is not an obstacle (it is checked on its own below)
+  let best=null;for(const c of C){const b={x:c.x,y:c.y,w:bw,h:bh};let ov=inter(b,R)*4;for(const o of own)ov+=inter(b,o);
+    const s=ov*60+Math.hypot(c.x+bw/2-cx,c.y+bh/2-cy);if(!best||s<best.s)best={x:c.x,y:c.y,s};}
+  return best;}
 function tipOpen(list,i,all){if(!list.length)return;TT.list=list;TT.i=i||0;TT.all=!!all;TT.open=true;TT.fading=false;tipShow();}
+function toStart(list){if(!G||!list.length)return;TO.on=true;TO.ret=0;TO.moan=rand(0.8,1.4);
+  try{sfx.whistle&&sfx.whistle('timeout');}catch(e){}tipOpen(list,0,true);}
+function toEnd(){if(!TO.on)return;TO.on=false;TO.ret=0.7;}   // they shuffle back to their spots, then the play goes on
+// can this zombie wander about during the timeout?
+function mills(p){if(!G||p.out||p.brawling||p.feed||p.dance>0||p.stun>0||p.tumble>0||p.dead>0||p===G.ctrl)return false;const B=G.ball;return !(B&&B.state==='held'&&B.carrier===p);}
+function toFrame(dt){if(!TO.on&&TO.ret<=0)return;
+  if(!G||!['presnap','live','dead'].includes(mode)){TO.on=false;TO.ret=0;toClear();return;}
+  const sp=SS*0.55,R=SS*1.8;
+  for(const p of [...G.teams[0],...G.teams[1]]){let o=TO.m.get(p);
+    if(!o){if(!TO.on||!mills(p))continue;o={dx:0,dy:0,tx:0,ty:0,ph:Math.random()*9,flip:Math.random()<0.5,wait:rand(0,0.8),sp:rand(0.6,1.1)};TO.m.set(p,o);}
+    let gx=o.tx,gy=o.ty;if(!TO.on){gx=0;gy=0;}
+    if(TO.on&&o.wait>0){o.wait-=dt;continue;}
+    const ddx=gx-o.dx,ddy=gy-o.dy,d=Math.hypot(ddx,ddy),v=TO.on?sp*o.sp:Math.max(sp*2,d/Math.max(0.05,TO.ret));
+    if(d<2){if(TO.on){const a=Math.random()*6.283,r=R*Math.sqrt(Math.random());o.tx=Math.cos(a)*r;o.ty=Math.sin(a)*r*0.7;o.wait=rand(0.3,1.6);}else{o.dx=0;o.dy=0;}continue;}
+    const k=Math.min(1,v*dt/d);o.dx+=ddx*k;o.dy+=ddy*k;o.ph+=dt*4.2*o.sp;if(Math.abs(ddx)>1)o.flip=ddx<0;}
+  if(TO.on){TO.moan-=dt;if(TO.moan<=0){TO.moan=rand(1.1,2.4);const c=[...TO.m.keys()].filter(p=>mills(p)&&!p.bubble);
+      if(c.length){const z=c[Math.floor(Math.random()*c.length)],b={t:1.7,text:['brains...','braaains...','mmrrrgh...','brrains?','*moan*','hnnnggh...'][Math.floor(Math.random()*6)]};z.bubble=b;TO.bub.push({p:z,b});
+        try{playS('groan',0.14,rand(0.62,0.85));}catch(e){}}}}
+  for(const q of TO.bub)q.b.t-=dt;TO.bub=TO.bub.filter(q=>{if(q.b.t>0)return true;if(q.p.bubble===q.b)q.p.bubble=null;return false;});
+  if(!TO.on){TO.ret-=dt;if(TO.ret<=0){TO.ret=0;toClear();}}}
+function toClear(){for(const q of TO.bub)if(q.p.bubble===q.b)q.p.bubble=null;TO.bub=[];TO.m.clear();}
+// drawn offset and walk for one zombie (index.html's drawPlayer asks)
+function mill(p){if(!TO.on&&TO.ret<=0)return null;const o=TO.m.get(p);return o?{dx:o.dx,dy:o.dy,ph:o.ph,flip:o.flip}:null;}
 function tipShow(){const it=TT.list[TT.i];if(!it)return tipClose();const t=typeof it.t==='function'?it.t():it.t;
   const seen=settings.ttSeen,h=hash(t);if(!seen.includes(h)){seen.push(h);if(seen.length>400)seen.splice(0,seen.length-400);save();}
-  const B=el('a11yTip');B.querySelector('.tt').textContent=t;B.querySelector('.tc').textContent=TT.list.length>1?`${TT.i+1} of ${TT.list.length}`:'';
+  const B=el('a11yTip');B.querySelector('.tt').textContent=t;B.querySelector('.tc').textContent=(TO.on?'Timeout'+(TT.list.length>1?' · ':''):'')+(TT.list.length>1?`${TT.i+1} of ${TT.list.length}`:'');
   el('a11yPrev').classList.toggle('off',TT.i===0);el('a11yNext').classList.toggle('off',TT.i>=TT.list.length-1);
   el('a11yPrev').style.display=el('a11yNext').style.display=TT.list.length>1?'':'none';
-  B.style.display='block';B.style.opacity='1';TT.life=clampN(3.5+t.split(/\s+/).length*0.3,6,11);if(TT.all)TT.life+=2;tipPlace();}
-function tipClose(){TT.open=false;TT.list=[];el('a11yTip').style.display='none';el('a11yRing').style.display='none';}
+  B.style.display='block';B.style.opacity='1';TT.life=clampN(4+t.split(/\s+/).length*0.35,8,14);if(TT.all)TT.life+=2;if(TO.on)TT.life+=3;TT.at=null;tipPlace(true);}
+function tipClose(){TT.open=false;TT.list=[];toEnd();el('a11yTip').style.display='none';el('a11yRing').style.display='none';}
 function tipStep(d){if(!TT.open)return;const j=TT.i+d;if(j<0||j>=TT.list.length){if(d>0)tipClose();return;}TT.i=j;sfx.blip&&sfx.blip();tipShow();}
-function tipPlace(){if(!TT.open)return;const r=tipRect();if(!r){tipClose();return;}
-  const a=gameToLocal(r.x,r.y),b=gameToLocal(r.x+r.w,r.y+r.h),pad=6,R={x:a.x-pad,y:a.y-pad,w:b.x-a.x+pad*2,h:b.y-a.y+pad*2};
+function tipPlace(force){if(!TT.open)return;const r=tipRect();if(!r){tipClose();return;}
+  const a=gameToLocal(r.x,r.y),b=gameToLocal(r.x+r.w,r.y+r.h),pad=5,R={x:a.x-pad,y:a.y-pad,w:b.x-a.x+pad*2,h:b.y-a.y+pad*2};
   const ring=el('a11yRing');Object.assign(ring.style,{display:'block',left:R.x+'px',top:R.y+'px',width:Math.max(10,R.w)+'px',height:Math.max(10,R.h)+'px'});
-  const B=el('a11yTip'),bw=Math.min(560,Math.max(B.offsetWidth||400,260)),bh=B.offsetHeight||120;
-  let below=R.y+R.h+16+bh<H-10||R.y-16-bh<10;let y=below?R.y+R.h+16:R.y-16-bh;y=clampN(y,8,H-bh-8);
-  const cx=R.x+R.w/2;const x=clampN(cx-bw/2,8,W-bw-8);B.style.left=x+'px';B.style.top=y+'px';
-  const ar=B.querySelector('.tar');ar.className='tar '+(below?'up':'dn');ar.style.left=clampN(cx-x-11,14,bw-36)+'px';}
+  const B=el('a11yTip'),bw=B.offsetWidth||320,bh=B.offsetHeight||90,t=now();
+  // look for a clear spot when the tip changes, and a few times a second after (things on screen move); stay put unless the new spot is clearly better
+  if(force||!TT.at||t-TT.placedT>0.35){TT.placedT=t;const obs=obstacles(),best=spot(R,bw,bh,obs);
+    if(TT.at&&!force){const b0={x:TT.at.x,y:TT.at.y,w:bw,h:bh};let ov=inter(b0,R)*4;for(const o of obs)if(inter(o,R)<0.5*o.w*o.h)ov+=inter(b0,o);
+      const s0=ov*60+Math.hypot(b0.x+bw/2-R.x-R.w/2,b0.y+bh/2-R.y-R.h/2);if(s0>best.s+40)TT.at=best;}
+    else TT.at=best;}
+  const x=TT.at.x,y=TT.at.y;B.style.left=x+'px';B.style.top=y+'px';
+  // the little pointer: on whichever side faces the thing it explains
+  const ar=B.querySelector('.tar'),cx=R.x+R.w/2,cy=R.y+R.h/2;ar.style.left=ar.style.top='';
+  if(y>=R.y+R.h-2&&cx>x+16&&cx<x+bw-16){ar.className='tar up';ar.style.left=(cx-x-8)+'px';}
+  else if(y+bh<=R.y+2&&cx>x+16&&cx<x+bw-16){ar.className='tar dn';ar.style.left=(cx-x-8)+'px';}
+  else if(x>=R.x+R.w-2&&cy>y+12&&cy<y+bh-12){ar.className='tar lf';ar.style.top=(cy-y-8)+'px';}
+  else if(x+bw<=R.x+2&&cy>y+12&&cy<y+bh-12){ar.className='tar rt';ar.style.top=(cy-y-8)+'px';}
+  else ar.className='tar no';}
 function tipsHere(){const k=scrKey();return k&&!/~$/.test(k)?gather(k):[];}
-function helpPress(){if(TT.open){tipClose();return;}const L=tipsHere();if(L.length){tipOpen(L,0,true);sfx.select&&sfx.select();}}
+function helpPress(){if(TT.open){tipClose();return;}const L=tipsHere();if(!L.length)return;if(TT.key==='field'||scrKey()==='field'){if(!TO.ret)toStart(L);return;}tipOpen(L,0,true);sfx.select&&sfx.select();}
 function tipFrame(dt){const k=scrKey();
   if(k!==TT.key){TT.key=k;tipClose();TT.pend=0.55;}
   if(!settings.tooltips){if(TT.open&&!TT.all)tipClose();}
-  if(TT.pend>0){TT.pend-=dt;if(TT.pend<=0&&settings.tooltips&&k&&!/~$/.test(k)&&!TT.open){const all=gather(k),un=all.filter(x=>!settings.ttSeen.includes(hash(typeof x.t==='function'?x.t():x.t)));if(un.length)tipOpen(un,0,false);}}
-  if(TT.open){if(mode==='live'||mode==='presnap'){tipClose();return;}
+  if(TT.pend>0){TT.pend-=dt;if(TT.pend<=0&&settings.tooltips&&k&&!/~$/.test(k)&&!TT.open){const all=gather(k),un=all.filter(x=>!settings.ttSeen.includes(hash(typeof x.t==='function'?x.t():x.t)));if(un.length){if(k!=='field')tipOpen(un,0,false);else if(mode==='presnap'&&!TO.ret)toStart(un);}}}   // on the field, tips only come as a timeout before the snap
+  if(TT.open){if(k==='field'&&!TO.on){tipClose();return;}
     if(!TT.hover)TT.life-=dt;const B=el('a11yTip');
     if(TT.life<=0){if(!TT.fading){TT.fading=true;B.style.opacity='0';}if(TT.life<-0.55)tipClose();}
     else{if(TT.fading){TT.fading=false;B.style.opacity='1';}tipPlace();}}
@@ -310,19 +377,23 @@ const tap=(id,f)=>el(id).addEventListener('pointerdown',e=>{e.preventDefault();e
 tap('a11yPrev',()=>tipStep(-1));tap('a11yNext',()=>tipStep(1));tap('a11yX',()=>tipClose());tap('a11yHelp',()=>helpPress());tap('a11yMag',()=>magToggle());
 for(const id of ['a11yTip','a11yBtns'])for(const ev of ['click','pointerup','mousedown','touchstart'])el(id).addEventListener(ev,e=>e.stopPropagation(),{passive:true});
 // a click or tap anywhere else closes the tip (and still does what it was meant to do)
-addEventListener('pointerdown',e=>{if(TT.open&&!(e.target&&e.target.closest&&(e.target.closest('#a11yTip')||e.target.closest('#a11yBtns'))))tipClose();},true);
+addEventListener('pointerdown',e=>{const inUi=e.target&&e.target.closest&&(e.target.closest('#a11yTip')||e.target.closest('#a11yBtns'));
+  if((TO.on||TO.ret>0)&&!inUi)e.stopPropagation();   // a tap during a timeout only ends the timeout
+  if(TT.open&&!inUi)tipClose();},true);
 // keys: ← → step through the tips, Esc closes them; Z magnifier, + − its strength, ? the tips for this screen
 const free=c=>!(typeof keyCap!=='undefined'&&keyCap)&&gameCode(c)===c&&!e_inField();
 function e_inField(){const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);}
 addEventListener('keydown',e=>{const c=e.code;if(typeof keyCap!=='undefined'&&keyCap)return;
-  if(TT.open){if(c==='ArrowLeft'||c==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();tipStep(c==='ArrowRight'?1:-1);return;}
+  if(TO.on||TO.ret>0){if(/^(Shift|Control|Alt|Meta)/.test(c)||e.ctrlKey||e.metaKey)return;e.stopImmediatePropagation();if(/^Arrow|^Space$/.test(c))e.preventDefault();if(e.repeat||!TT.open)return;
+    if(c==='ArrowLeft'||c==='ArrowRight'){tipStep(c==='ArrowRight'?1:-1);return;}tipClose();return;}
+  if(TT.open&&!e.repeat){if(c==='ArrowLeft'||c==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();tipStep(c==='ArrowRight'?1:-1);return;}
     if(c==='Escape'){e.preventDefault();e.stopImmediatePropagation();tipClose();return;}
     if(!/^(Shift|Control|Alt|Meta)/.test(c)&&c!=='KeyZ'&&c!=='Slash')tipClose();}
   if(e.repeat)return;
   if(c==='KeyZ'&&free(c)){magToggle();return;}
   if((c==='Equal'||c==='NumpadAdd')&&free(c)){magStep(1);return;}
   if((c==='Minus'||c==='NumpadSubtract')&&free(c)){magStep(-1);return;}
-  if(c==='Slash'&&free(c)&&settings.tooltips&&!FIELD.includes(mode)){e.preventDefault();helpPress();}},true);
+  if(c==='Slash'&&free(c)&&settings.tooltips&&mode!=='punt'){e.preventDefault();e.stopImmediatePropagation();helpPress();}},true);
 
 // ---------- the Accessibility screen (a sub-screen of Settings; mode stays 'settings')
 const A={sub:false,keysFrom:false};
@@ -358,8 +429,7 @@ const a11yItems=[
   {label:'Reset accessibility',cls:'plain',act:()=>{for(const k of ['tsize','easy','cblind','mag','caps','lights','mono','volM','volV','volF','speed','clock','tapSkip','calm'])settings[k]=DEF[k];save();applyAll();el('a11yNote').textContent='Back to how it started.';}},
   {label:'Back',cls:'plain',act:()=>a11yClose()}];
 const a11yMenu=new Menu(el('a11yMenu'),a11yItems);
-{const r0=a11yMenu.render.bind(a11yMenu);a11yMenu.render=function(){r0();for(const c of this.el.children){const it=this.items[+c.dataset.idx];if(it&&it.cls)c.classList.add(it.cls);}
-  const on=this.el.querySelector('.mi.on');if(on&&on.scrollIntoView)try{on.scrollIntoView({block:'nearest'});}catch(e){}};a11yMenu.render();}
+{const r0=a11yMenu.render.bind(a11yMenu);a11yMenu.render=function(){r0();for(const c of this.el.children){const it=this.items[+c.dataset.idx];if(it&&it.cls)c.classList.add(it.cls);}};a11yMenu.render();}
 function a11yOpen(){A.sub=true;activeMenu=a11yMenu;a11yMenu.i=1;a11yMenu.render();el('a11yNote').textContent='Make Rotball easier to see, hear and play.';showOverlay('a11yScr');}
 function a11yClose(){A.sub=false;sfx.select&&sfx.select();activeMenu=settingsMenu;settingsMenu.render();showOverlay('settings');}
 // Esc on the Accessibility screen goes back to Settings; the Keys screen opened from here comes back here
@@ -379,8 +449,9 @@ function ttToggle(){settings.tooltips=!settings.tooltips;if(settings.tooltips){s
 
 function applyAll(){applyLook();audio();}
 function fit(){fitUi();mag.applied='';applyZoom();}
-function frame(dt){try{magFrame(dt);capFrame();tipFrame(dt);
-  el('a11yHelp').classList.toggle('on',!!settings.tooltips&&TT.avail>0&&!FIELD.includes(mode));el('a11yHelp').classList.toggle('lit',TT.open);
+function frame(dt){try{const se=document.scrollingElement;if(se&&(se.scrollTop||se.scrollLeft)){se.scrollTop=0;se.scrollLeft=0;}   // the page itself never scrolls (a zoomed button pulled into view would shift the whole game)
+  magFrame(dt);capFrame();tipFrame(dt);toFrame(dt);
+  el('a11yHelp').classList.toggle('on',!!settings.tooltips&&TT.avail>0&&mode!=='punt');el('a11yHelp').classList.toggle('lit',TT.open);
   el('a11yMag').classList.toggle('on',!!settings.mag&&!(G&&FIELD.includes(mode)&&!TOUCH));el('a11yMag').classList.toggle('lit',!!settings.mag&&mag.on);
   el('a11yBtns').style.top=(G&&['playcall','dead','presnap','live','punt','half','entrance','finale','over','pause','bench'].includes(mode)?128:8)+'px';
   if(AC&&!A.audioDone){A.audioDone=true;audio();}}catch(e){console.error(e);}}
@@ -389,6 +460,7 @@ return {fit,frame,audio,snd,say,cap:(k,t)=>cap(k,t),mag,
   speed(){return FIELD.includes(mode)?clampN(settings.speed,50,100)/100:1;},
   clockRate(){return TT.open||!settings.clock?0:10/settings.clock;},
   camZoom,_step:d=>tipStep(d),_close:()=>tipClose(),calm(){return !!settings.calm;},tapSkip(){return !!settings.tapSkip;},
+  frozen(){return TO.on||TO.ret>0;},mill,get timeout(){return TO.on;},
   get tipOpen(){return TT.open;},tipsHere,helpPress,open:a11yOpen,_TT:TT,_hash:hash,_gather:gather,_dalton:dalton};
 })();
 window.A11Y=A11Y;

@@ -222,7 +222,7 @@ canvas{display:block;width:720px;height:1280px;background:#000}
    <tr><td><span class="kbd">Esc</span></td><td colspan="2">Pause</td></tr>
   </table>
   <h2>Tool tips and accessibility</h2>
-  <p><b>Tool tips</b> pop up the first time you see a screen and explain each part in a few words. Press <b>←</b> / <b>→</b> (or the arrows in the box) for the next one, click anywhere or press <b>Esc</b> to close it, or just let it fade. The <b>?</b> button (or the <b>?</b> key) shows them again. Turn them off in <b>Settings</b>.</p>
+  <p><b>Tool tips</b> pop up the first time you see a screen and explain each part in a few words. Press <b>←</b> / <b>→</b> (or the arrows in the box) for the next one, click anywhere or press <b>Esc</b> to close it, or just let it fade. The <b>?</b> button (or the <b>?</b> key) shows them again. On the field, <b>?</b> calls a tool-tip timeout: the play stops, the crowd keeps going and the zombies shuffle about moaning for brains until you close the tips. Turn tool tips off in <b>Settings</b>.</p>
   <p><b>Splatter</b> in <b>Settings</b> picks red blood, green slime or no splatter at all.</p>
   <p><b>Settings › Accessibility</b> has: bigger text, an easy-read font, color help for red-, green- and blue-blind players plus high contrast, a magnifier (the <b>Z</b> key or the magnifier button; <b>+</b> and <b>-</b> change how far it zooms), captions for the announcer, sounds and music (arrows show which side a sound comes from), sound lights at the edges of the screen, mono sound, separate music, voice and effects volumes, a slower game speed, a longer or no play clock, tap-to-skip for shows, and a calm screen with no shaking or flashing.</p>
   <h2>Sound credits</h2>
@@ -291,9 +291,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.7"></script>
+<script src="models.js?v=0.14.8"></script>
 <script>
-const VERSION='0.14.7';
+const VERSION='0.14.8';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -2312,7 +2312,8 @@ function viewOf(p){                       // pick front/back/side from where he'
   return [p.view,p.flip];}
 function drawPlayer(p){
   if(p.brawling&&G&&G.brawl&&G.brawl.phase==='fight')return;
-  const x=SX(p.y),y=SY(p.x);if(x<-80||x>W+80||y<HUD-80||y>H+120)return;
+  const ML=window.A11Y&&A11Y.mill?A11Y.mill(p):null;   // a tool-tip timeout: he shuffles about looking for brains
+  const x=SX(p.y)+(ML?ML.dx:0),y=SY(p.x)+(ML?ML.dy:0);if(x<-80||x>W+80||y<HUD-80||y>H+120)return;
   const size=SS*2.75,sp=Math.hypot(p.vx,p.vy),live=G&&mode!=='title';
   // selection ring at his feet
   if(G&&G.ctrl===p&&live){const hot=mode==='live'&&G.play&&p===G.play.qb&&G.ball.carrier===p&&G.play.canPass&&pressureOn(p)<3.2;
@@ -2343,7 +2344,8 @@ function drawPlayer(p){
   if(diveRot){ctx.translate(x,y-size*0.25);ctx.rotate(diveRot);ctx.translate(-x,-(y-size*0.25));}   // a dive straight down the screen is drawn head-down, not sideways
   if(pose==='feed'&&p.feed.role==='shove'){const k=Math.sin(p.feed.ph*0.45);ctx.translate(x+k*SS*0.3,y);ctx.rotate(k*0.12);ctx.translate(-x,-y);}   // elbowing in for a bigger piece
   if(p.batT>0&&!p.out){pose='zombie';ctx.translate(x,y);ctx.rotate(Math.sin(time*24)*0.22);ctx.translate(-x,-y);}   // flailing at the bat
-  drawZombie(ctx,x,y,size,{look:p.look,team:STYLE_OF(p.team),body:BODY_OF[p.idx]||'qb',view,flip,phase:p.phase*0.55,speed:Math.min(1,sp/6.5),
+  if(ML){pose='zombie';view='side';flip=ML.flip;}
+  drawZombie(ctx,x,y,size,{look:p.look,team:STYLE_OF(p.team),body:BODY_OF[p.idx]||'qb',view,flip,phase:ML?ML.ph:p.phase*0.55,speed:ML?0.3:Math.min(1,sp/6.5),
     limbs:p.limbs,pose,num:p.num,t:time,seed:p.idx*7+p.team*3,ball:false,feedRot,feedLift,stiffK,arms:armsK,knee:kneeK,slump:slumpK,dj:djK});
   ctx.restore();
   if(G&&mode!=='title'){
@@ -3073,20 +3075,21 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(G&&['playcall','presnap','live','dead'].includes(mode))pauseGame();if(G&&G.snap)saveNow();try{if(music.el)music.el.pause();}catch(e){}try{if(AC&&AC.state==='running')AC.suspend();}catch(e){}}
   else{try{if(AC&&AC.state==='suspended'&&settings.sound)AC.resume();}catch(e){}}});
 function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
-  try{update(dt*(window.A11Y?A11Y.speed():1));draw();if(mode==='yard'&&typeof yardFrame==='function')yardFrame(dt);if(typeof yAmbUpdate==='function')yAmbUpdate();drawHold();updateTouchUI();ambUpdate();musicUpdate();djUpdate();menuBtnUpdate();updatePCBar();cheerUpdate();fieldCheerUpdate();if(window.A11Y)A11Y.frame(dt);errN=0;}catch(e){console.error(e);if(++errN>=30)showCrash(e);}
+  try{if(window.A11Y&&A11Y.frozen())time+=dt;else update(dt*(window.A11Y?A11Y.speed():1));draw();if(mode==='yard'&&typeof yardFrame==='function')yardFrame(dt);if(typeof yAmbUpdate==='function')yAmbUpdate();drawHold();updateTouchUI();ambUpdate();musicUpdate();djUpdate();menuBtnUpdate();updatePCBar();cheerUpdate();fieldCheerUpdate();if(window.A11Y)A11Y.frame(dt);errN=0;}catch(e){console.error(e);if(++errN>=30)showCrash(e);}
   for(const k in pressed)delete pressed[k];requestAnimationFrame(frame);}
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.7"></script>
-<script src="halftime.js?v=0.14.7"></script>
-<script src="ceremony.js?v=0.14.7"></script>
-<script src="season.js?v=0.14.7"></script>
-<script src="yard.js?v=0.14.7"></script>
-<script src="altar.js?v=0.14.7"></script>
-<script src="book.js?v=0.14.7"></script>
-<script src="playbook.js?v=0.14.7"></script>
-<script src="a11y.js?v=0.14.7"></script>
-<script src="wide.js?v=0.14.7"></script>
+<script src="field.js?v=0.14.8"></script>
+<script src="halftime.js?v=0.14.8"></script>
+<script src="ceremony.js?v=0.14.8"></script>
+<script src="season.js?v=0.14.8"></script>
+<script src="yard.js?v=0.14.8"></script>
+<script src="altar.js?v=0.14.8"></script>
+<script src="book.js?v=0.14.8"></script>
+<script src="playbook.js?v=0.14.8"></script>
+<script src="a11y.js?v=0.14.8"></script>
+<script src="wide.js?v=0.14.8"></script>
+<script src="poki.js?v=0.14.8"></script>
 </body>
 </html>
