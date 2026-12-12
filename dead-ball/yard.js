@@ -17,7 +17,7 @@ function yRng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Ma
 const yLerp=(a,b,k)=>a+(b-a)*k,yClamp=(v,a,b)=>Math.max(a,Math.min(b,v)),yEase=k=>k<0?0:k>1?1:k*k*(3-2*k);
 function yMix(a,b,k){const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(yLerp(v,B[i],k)).toString(16).padStart(2,'0')).join('');}
 function yUniform(){return typeof STYLE_OF==='function'?STYLE_OF(0):ZSTYLE.zombie;}
-function yGnarlOverride(){if(typeof window!=='undefined'&&window.__YARD_G!=null)return window.__YARD_G;try{const q=new URLSearchParams(location.search).get('yard');return q==null?null:yClamp(+q,0,1);}catch(e){return null;}}
+function yGnarlOverride(){if(typeof window!=='undefined'&&window.__YARD_G!=null)return window.__YARD_G;try{const q=window.ROTBALL_POKI?null:new URLSearchParams(location.search).get('yard');return q==null?null:yClamp(+q,0,1);}catch(e){return null;}}
 
 // ----- the scene: one per week, the same every time you visit that week
 function yardScene(){const c=CAREER,seed=c.season*1009+c.week*31+7,r=yRng(seed),ov=yGnarlOverride();
@@ -90,7 +90,7 @@ function yardKey(c){if(YD.ask){if(c==='Escape'||c==='Backspace'){YD.ask=null;ret
   const list=YD.graves.filter(g=>g.z).map(g=>g.i);if(!list.length){if(c==='ArrowRight'||c==='KeyD')yardSide(1);return;}
   if(c==='ArrowLeft'||c==='KeyA'||c==='ArrowUp'||c==='KeyW'||c==='ArrowRight'||c==='KeyD'||c==='ArrowDown'||c==='KeyS'){
     const ord=list.slice().sort((a,b)=>YD.graves[b].row-YD.graves[a].row||YD.graves[a].x-YD.graves[b].x),k=ord.indexOf(YD.sel),d=c==='ArrowLeft'||c==='KeyA'||c==='ArrowUp'||c==='KeyW'?-1:1;
-    if(d>0&&(c==='ArrowRight'||c==='KeyD')&&k===ord.length-1){yardSide(1);return;}   // past the last grave: walk over to the Altar
+    if(d>0&&(c==='ArrowRight'||c==='KeyD')&&k===ord.length-1){yardSide(1);return;}   // past the last grave: walk over to the Parlor
     YD.sel=ord[(k<0?0:k+d+ord.length)%ord.length];YD.hover=YD.sel;sfx.blip&&sfx.blip();return;}
   if((c==='Enter'||c==='Space'||c==='NumpadEnter')&&YD.sel>=0)yardDig(YD.sel);}
 function yMsg(t,d){YD.msg={t,life:d||3.5,max:d||3.5};}
@@ -130,7 +130,7 @@ function yardFrame(dt){if(!YD.on||mode!=='yard')return;YD.t+=dt;const cv=documen
     if(YD.pan<1){c.setTransform(1,0,0,1,-e*YW,0);yDraw(c);}
     if(YD.pan>0&&typeof altarDraw==='function'){c.setTransform(1,0,0,1,(1-e)*YW,0);altarDraw(c);}
     c.setTransform(1,0,0,1,0,0);if(YD.ask&&YD.pan===YD.view)yAsk(c);}catch(err){console.error(err);}}}
-// move to the other side of the graveyard: 0 = the graves, 1 = the Altar
+// move to the other side of the graveyard: 0 = the graves, 1 = the Parlor
 function yardSide(v){if(YD.view===v)return;YD.view=v;YD.ask=null;YD.hover=-1;sfx.select&&sfx.select();if(sfx.noise)sfx.noise(0.6,'lowpass',500,0.25,1);if(v===1&&typeof altarEnter==='function')altarEnter();}
 function yTick(dt){const T=YD.t,S=YD.sc;
   if(YD.msg&&(YD.msg.life-=dt)<=0)YD.msg=null;
@@ -206,7 +206,7 @@ function yDraw(c){const S=YD.sc,T=YD.t;c.save();
   for(const p of YD.parts){c.globalAlpha=yClamp(p.life/p.max*1.5,0,1);c.fillStyle=p.k==='spark'?['#b4ff5a','#ffe14a','#ffffff'][Math.floor(p.r)%3]:p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill();}c.globalAlpha=1;
   for(const g of YD.graves)if(g.bats&&!g.bats.done)for(const b of g.bats.list)yBat(c,b.x,b.y,b.ph,(20+b.h*10)*Math.max(0.6,g.s));
   for(const e of YD.ev)if(e.n==='lightning'||e.n==='fog')yEv(c,e,T);
-  ySign(c,Y_SIDE,'THE ALTAR',1,T);yVignette(c);yHUD(c,T);
+  ySign(c,Y_SIDE,'THE PARLOR',1,T);yVignette(c);yHUD(c,T);
   const hv=YD.hover>=0?YD.hover:YD.sel;if(hv>=0&&!YD.ask&&YD.pan===0){const g=YD.graves[hv];if(g&&g.z)yCard(c,g);}
   c.restore();}
 // a wooden signpost to the other side of the graveyard (dir 1 points right, -1 left)

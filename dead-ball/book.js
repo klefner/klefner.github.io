@@ -148,4 +148,4 @@ function bookDemo(){const shots=[];for(let i=0;i<3;i++){try{const o=document.cre
     return {w,po:-1,opp:1+(w%11),us,them:us===them?them+7:them,yd:[Math.round(lgRand(80,260)),Math.round(lgRand(70,220))],bites:[Math.floor(lgRand(0,6)),Math.floor(lgRand(0,6))],limbs:[Math.floor(lgRand(0,6)),Math.floor(lgRand(0,5))],died:Math.floor(lgRand(0,3))};});
   const bk={season:1,games,scorers:{'Crusty McRot':6,'Mabel Moldoon':4},rec:[7,5],fate:1,bowl:5,draft:'Gravella Bones'};
   bookShow(bk,ph,false,0,()=>toTitle());}
-if(typeof location!=='undefined'&&/[?&]book\b/.test(location.search||''))setTimeout(()=>{try{bookDemo();}catch(e){}},1800);
+if(typeof location!=='undefined'&&!window.ROTBALL_POKI&&/[?&]book\b/.test(location.search||''))setTimeout(()=>{try{bookDemo();}catch(e){}},1800);

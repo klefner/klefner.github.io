@@ -66,4 +66,4 @@ The referee whistle and the synthesized sounds in `index.html` are original.
 
 ## Fonts
 
-Creepster, Bangers and Roboto Condensed, loaded from Google Fonts, all under the SIL Open Font License 1.1.
+Creepster, Bangers, Gochi Hand and Roboto Condensed, all under the SIL Open Font License 1.1, from Google Fonts. Since 0.14.0 they ship inside the game (`fonts/`, Latin set only) instead of loading from Google, so the game makes no outside requests.

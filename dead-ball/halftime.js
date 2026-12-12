@@ -54,7 +54,7 @@ function hsStart(){
 //  fight - two band members drop their instruments and brawl in a dust cloud; the rest keep playing
 //  throw - the crowd pelts the band with junk; the band ducks and holds their instruments up as shields
 function hsPickGags(T){let kinds=['arm','fight','throw'].sort(()=>Math.random()-0.5),n=Math.random()<0.55?2:1;
-  try{const q=new URLSearchParams(location.search).get('gags');if(q){kinds=q.split(',').filter(k=>['arm','fight','throw'].includes(k));n=kinds.length;}}catch(e){}
+  try{const q=!window.ROTBALL_POKI&&new URLSearchParams(location.search).get('gags');if(q){kinds=q.split(',').filter(k=>['arm','fight','throw'].includes(k));n=kinds.length;}}catch(e){}
   const win=[[T.a0+2*T.bt,T.brk-5.8],[T.b0+2*T.bt,Math.min(T.pyr,T.final)-5.8]].filter(w=>w[1]>w[0]+0.5);
   if(Math.random()<0.5)win.reverse();const out=[];
   for(let i=0;i<Math.min(n,win.length);i++){const w=win[i],k=kinds[i],at=w[0]+Math.random()*(w[1]-w[0]),c=[0,1,3,4][Math.floor(Math.random()*4)];
@@ -352,7 +352,7 @@ function hsArmGag(m,size,k,S){const g=hsGag('arm');if(!g)return;const end=g.len-
     if(k>end-1.2){const u=(k-(end-1.2))/1.2;ax=bx+u*20;ay=by-u*size*0.45;rot=1.9*(1-u);}       // picks it up and shoves it back on
     ctx.save();ctx.translate(ax,ay);ctx.rotate(rot);ctx.lineCap='round';ctx.strokeStyle='#1b1a17';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,28);ctx.stroke();
     ctx.strokeStyle=S.jersey;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,12);ctx.stroke();ctx.strokeStyle=S.skin;ctx.beginPath();ctx.moveTo(0,12);ctx.lineTo(0,28);ctx.stroke();
-    ctx.fillStyle=S.skin;ctx.beginPath();ctx.arc(0,31,5.5,0,7);ctx.fill();ctx.fillStyle='#7a1414';ctx.beginPath();ctx.arc(0,0,4,0,7);ctx.fill();ctx.restore();
+    ctx.fillStyle=S.skin;ctx.beginPath();ctx.arc(0,31,5.5,0,7);ctx.fill();ctx.fillStyle=window.ROTBALL_POKI?'#4f7a24':'#7a1414';ctx.beginPath();ctx.arc(0,0,4,0,7);ctx.fill();ctx.restore();
     if(k<1.2)for(let i=0;i<2;i++)if(Math.random()<0.5)HS.fx.push({x:m.hx-18,y:m.hy-size*0.62,vx:-40-Math.random()*60,vy:-60-Math.random()*80,l:0.5,L:0.5,c:'#5c8f2a',g:400,drag:0.95});
     if(k>0.6&&k<end-1.3){ctx.save();ctx.font='34px Bangers, Arial';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000';const q=k<1.6?'?!':'...';
       ctx.strokeText(q,6,-size*1.45-6);ctx.fillStyle='#ffe14a';ctx.fillText(q,6,-size*1.45-6);ctx.restore();}}}

@@ -4,7 +4,7 @@
 // Round 2 added your roster's stats (Speed, Hands, Bite, Grit, and Arm for the quarterback), training them with Bones, and Team Power from them.
 // Round 3: stats are skulls (0 to 5) with hidden Crypt Rank caps, Player Power, the Graveyard market (corpses fit to positions, with looks,
 // idle animations and quips), women zombies across the league, the bench that fills in when a starter goes down, and letting zombies go.
-// Round 4: deaths that leave a lasting mark, injuries the Stitch Shop sews back on, the Witch Doctor, lifespan, and Keep, the Mausoleum or the Sacrifice.
+// Round 4: deaths that leave a lasting mark, injuries the Stitch Shop sews back on, the Witch Doctor, lifespan, and Keep, the Mausoleum or the Send-Off.
 // Later rounds add twists and the Scrapbook.
 
 const CAREER_KEY='rotball_career',CAREER_V=1;
@@ -360,7 +360,7 @@ const wdOpen=()=>cryptRank(CAREER.spent||0)>=3;   // the Witch Doctor sets up on
 const wdCost=z=>WD_BASE*Math.pow(2,z.wd||0);
 function witch(z){if(!wdOpen()||!(z.dmg&&z.dmg.length))return false;const c=wdCost(z);if(CAREER.bones<c)return false;
   spend(c);z.dmg.pop();z.wd=(z.wd||0)+1;userTeam().power=teamPower(userTeam());careerSave();return true;}
-// When a lifespan runs out the coach decides: keep him (much weaker, no more training), retire him to the Mausoleum, or the Sacrifice.
+// When a lifespan runs out the coach decides: keep him (much weaker, no more training), retire him to the Mausoleum, or the Send-Off.
 function keepZ(z){z.kept=1;z.end=0;userTeam().power=teamPower(userTeam());careerSave();}
 function plaqueOf(z,how){return {name:z.name,num:z.num,kind:z.kind,look:z.look,best:Math.max(z.best||0,zPower(z)),st:Object.assign({},z.st),games:z.games||0,deaths:z.deaths||0,season:CAREER.season,week:CAREER.week+1,how};}
 // Take a zombie off the team. A starter's spot goes to a bench zombie of the same kind, or to a free Z-team walk-on.
@@ -369,7 +369,7 @@ function removeZ(id){const u=userTeam(),f=zFind(id);if(!f)return null;let walkOn
   else{const j=benchFor(f.i);if(j>=0)u.squad[f.i]=u.bench.splice(j,1)[0];else{u.squad[f.i]=null;walkOn=zNew(SLOT_KIND[f.i],{frail:1});walkOn.free=1;walkOn.num=freeNum({squad:u.squad.filter(Boolean),bench:u.bench},walkOn.kind);u.squad[f.i]=walkOn;}}
   u.power=teamPower(u);return {z:f.z,walkOn,slot:f.where==='squad'?f.i:-1};}
 function retireZ(id){const f=zFind(id);if(!f)return null;(CAREER.maus||(CAREER.maus=[])).push(plaqueOf(f.z,'retired'));const r=removeZ(id);careerSave();return r;}
-// The Sacrifice pays Bones back: 20% to 60% of what the zombie is worth, more for a spry, healthy one, less for a worn-out has-been.
+// The Send-Off pays Bones back: 20% to 60% of what the zombie is worth, more for a spry, healthy one, less for a worn-out has-been.
 // A free Z-team walk-on pays nothing (or you could farm them). The team plays fired up next game either way.
 function sacBones(z){if(!z||z.free)return 0;const lf=z.kept?0:Math.max(0,Math.min(1,zLife(z)/lifeMax(z))),pen=Math.min(1,zPenalty(z)/30);
   return Math.max(5,Math.round(zValue(z)*(0.2+0.28*lf+0.12*(1-pen))));}
@@ -446,7 +446,7 @@ function seasonOpen(){careerLoad();seasonDOM();leagueReset();annStop&&annStop();
   activeMenu=SN.menu;showOverlay('season');}
 // The places you spend Bones, the same on the week screen and in the playoffs.
 function snShops(){const due=pendingEnd()[0],parts=yourZombies().reduce((n,z)=>n+hurtKeys(z).length,0),wdz=yourZombies().filter(z=>z.dmg&&z.dmg.length).length;
-  return [{label:`Time's up for ${due?due.name:''}`,hidden:!due,sub:'keep, retire to the Mausoleum, or the Sacrifice',act:()=>seasonEndOf(due.id)},{label:'Roster & Training',get sub(){return `Team Power ${Math.round(userTeam().power)} · ${CAREER.bones.toLocaleString()} Bones to spend`;},act:()=>seasonRoster()},
+  return [{label:`Time's up for ${due?due.name:''}`,hidden:!due,sub:'keep, retire to the Mausoleum, or the Send-Off',act:()=>seasonEndOf(due.id)},{label:'Roster & Training',get sub(){return `Team Power ${Math.round(userTeam().power)} · ${CAREER.bones.toLocaleString()} Bones to spend`;},act:()=>seasonRoster()},
       {label:'The Graveyard',get sub(){const n=yardFresh().list.length;return `${n} fresh corpse${n===1?'':'s'} ${seasonOver()?'this round':'this week'}`;},act:()=>yardOpen()},
       {label:'The Stitch Shop',sub:parts?`${parts} part${parts===1?'':'s'} to sew back on · ${stitchTotal()} Bones`:'everyone is in one piece',act:()=>seasonStitch()},
       {label:'The Witch Doctor',hidden:!wdOpen(),sub:wdz?`${wdz} zombie${wdz===1?'':'s'} carry deaths she can erase`:'no deaths to erase right now',act:()=>seasonWitch()}];}
@@ -485,8 +485,8 @@ function seasonPlayer(id,keep,armed){const f=zFind(id);if(!f){seasonRoster(true)
       act:()=>{if(train(z,S.k))sfx.cheer&&sfx.cheer();else sfx.groan&&sfx.groan();seasonPlayer(id,true);}};});
   if(onBench)u.squad.forEach((s0,i)=>{if(SLOT_KIND[i]===z.kind)items.push({label:`Start at ${POS[i]}`,sub:`swap with ${s0.name} (Power ${zPower(s0)})`,act:()=>{swapIn(z.id,i);sfx.select&&sfx.select();seasonPlayer(id,true);}});});
   else u.bench.forEach(b=>{if(b.kind===z.kind)items.push({label:`Swap with ${b.name}`,sub:`from the bench (Power ${zPower(b)})`,act:()=>{swapIn(b.id,f.i);seasonPlayer(id,true);}});});
-  if(z.end&&!z.kept)items.unshift({label:`<b>Time's up</b>: decide`,sub:'keep, retire to the Mausoleum, or the Sacrifice',act:()=>seasonEndOf(z.id)});
-  else if(z.kept)items.push({label:'Retire or Sacrifice',sub:'send this old-timer off',act:()=>seasonEndOf(z.id)});
+  if(z.end&&!z.kept)items.unshift({label:`<b>Time's up</b>: decide`,sub:'keep, retire to the Mausoleum, or the Send-Off',act:()=>seasonEndOf(z.id)});
+  else if(z.kept)items.push({label:'Retire or Send-Off',sub:'send this old-timer off',act:()=>seasonEndOf(z.id)});
   if(hurtKeys(z).length)items.push({label:`Stitch back on (${stitchCost(z)} Bones)`,disabled:CAREER.bones<stitchCost(z),sub:`${hurtKeys(z).map(k=>PART_NAME[k]).join(', ')} · costs ${stitchWear(z)} lifespan`,act:()=>{if(stitch(z))sfx.chomp&&sfx.chomp(0.5);seasonPlayer(id,true);}});
   const r=refundOf(z),canGo=onBench||benchFor(f.i)>=0;
   items.push({label:armed?`<b>Let ${z.name} go?</b> Press again`:`Let Go (+${r} Bones)`,disabled:!canGo,
@@ -514,7 +514,7 @@ function seasonEndOf(id,armed){const f=zFind(id);if(!f){seasonOpen();return;}con
   if(!z.kept)items.push({label:'Keep',sub:`plays on at −${KEEP_POW} Power and can't train any more`,act:()=>{keepZ(z);sfx.groan&&sfx.groan();seasonPlayer(id,true);}});
   items.push({label:armed==='r'?'<b>Into the Mausoleum?</b> Press again':'Retire to the Mausoleum',sub:armed==='r'?fill||'a plaque in your hall of fame':`a plaque in your hall of fame${fill?' · '+fill:''}`,
     act:()=>{if(armed!=='r'){seasonEndOf(id,'r');return;}const r=retireZ(id);if(r)seasonRetired(r);}});
-  if(!z.free)items.push({label:'The Sacrifice',sub:`Madame Morgue pays ${sacBones(z)} Bones at the Altar, and the team plays fired up next game`,
+  if(!z.free)items.push({label:'The Send-Off',sub:`Madame Morgue pays ${sacBones(z)} Bones at the Parlor, and the team plays fired up next game`,
     act:()=>{if(typeof altarGo==='function'){sfx.select&&sfx.select();yardOpen();altarGo(id);return;}const r=sacrificeZ(id);if(r)seasonSacrificed(r);}});
   items.push({label:'Back',act:()=>seasonOpen()});
   seasonSub(z.kept?`${z.name.toUpperCase()}, KEPT`:`TIME'S UP FOR ${z.name.toUpperCase()}`,`<div class="sn-head">${slot<0?'On the bench':POS[slot]} &nbsp;·&nbsp; ${bonesHead()}</div>${bioHTML(z,healthHTML(z))}
@@ -526,18 +526,18 @@ function seasonRetired(r){const z=r.z;sfx.cheer&&sfx.cheer();
     [{label:'Season Home',act:()=>seasonOpen()},{label:'The Mausoleum',act:()=>seasonMaus()}],()=>seasonOpen());
   snPortrait(z,KINDS[z.kind].body);}
 function seasonSacrificed(r){const z=r.z;sfx.groan&&sfx.groan();
-  seasonSub('THE SACRIFICE',`${bioHTML(z)}<div class="sn-line">Hands burst from the grave and pull ${z.name} under, proud to the last. The Graveyard Shift will play fired up next game.${walkOnLine(r)}</div>`,
+  seasonSub('THE SEND-OFF',`${bioHTML(z)}<div class="sn-line">Hands burst from the grave and pull ${z.name} under, proud to the last. The Graveyard Shift will play fired up next game.${walkOnLine(r)}</div>`,
     [{label:'Season Home',act:()=>seasonOpen()}],()=>seasonOpen());
   snPortrait(z,KINDS[z.kind].body,{bury:1});}
 function seasonMaus(){const M=CAREER.maus||[],F=CAREER.fallen||[];
   seasonSub('THE MAUSOLEUM',`<div class="sn-line" style="margin-bottom:10px">Your hall of fame: zombies retired with honor, and the ones who gave everything for the team.</div>`,
     [...M.map((p,i)=>({label:`<span class="sn-kind">RETIRED</span>${p.name} #${p.num}`,sub:`${KINDS[p.kind].name} · best Power ${p.best} · ${p.games} games · Season ${p.season}`,act:()=>seasonPlaque(p)})),
-     ...F.map(p=>({label:`<span class="sn-kind">FELL</span>${p.name} #${p.num}`,sub:`${KINDS[p.kind].name} · best Power ${p.best} · the Sacrifice, Season ${p.season}`,act:()=>seasonPlaque(p)})),
+     ...F.map(p=>({label:`<span class="sn-kind">FELL</span>${p.name} #${p.num}`,sub:`${KINDS[p.kind].name} · best Power ${p.best} · the Send-Off, Season ${p.season}`,act:()=>seasonPlaque(p)})),
      {label:'Back',act:()=>seasonOpen()}],()=>seasonOpen());}
 function seasonPlaque(p){const z={id:'p'+p.num,name:p.name,num:p.num,kind:p.kind,look:p.look,st:p.st};
   const sk=zKeys(z).map(S=>`<div>${S.name} ${skulls(z.st[S.k])}</div>`).join('');
   seasonSub(`${p.name.toUpperCase()} #${p.num}`,`<div class="sn-who"><canvas id="snPort" width="400" height="460"></canvas><div class="sn-bio"><div class="pw">Best Power ${p.best}</div>
-    <div>${KINDS[p.kind].name} · ${p.games} games · ${p.deaths} deaths</div><div>${p.how==='retired'?'Retired':'The Sacrifice'}, Season ${p.season} Week ${p.week}</div><div style="margin-top:4px">${sk}</div><div class="q">"${p.look&&p.look.quip||'Brains.'}"</div></div></div>`,
+    <div>${KINDS[p.kind].name} · ${p.games} games · ${p.deaths} deaths</div><div>${p.how==='retired'?'Retired':'The Send-Off'}, Season ${p.season} Week ${p.week}</div><div style="margin-top:4px">${sk}</div><div class="q">"${p.look&&p.look.quip||'Brains.'}"</div></div></div>`,
     [{label:'Back to the Mausoleum',act:()=>seasonMaus()}],()=>seasonMaus());
   snPortrait(z,KINDS[p.kind].body,{still:1});}
 // ----- the portrait: the zombie standing on his grave, doing his idle (shuffling, twitching, chewing a bone, scratching, grooving, drooling) -----

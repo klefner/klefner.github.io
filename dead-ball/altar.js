@@ -1,4 +1,4 @@
-// altar.js: THE ALTAR, the other side of the Graveyard (Season mode). Loaded after yard.js and shares its canvas, its state
+// altar.js: THE PARLOR, the other side of the Graveyard (Season mode). Loaded after yard.js and shares its canvas, its state
 // (YD) and its helpers. Walk right from the graves to a torch-lit crypt run by Madame Morgue, a stern undertaker in her
 // mourning gown behind her ledger. Your zombies wait in a line along the floor. Pick one, pick a station, and Madame pays
 // Bones for it: more for a spry, healthy zombie, less for a worn-out has-been (sacBones in season.js). Each station sends
@@ -11,13 +11,13 @@ const A_ST=[
   {id:'door',name:'The Trapdoor',x:588,y:930,k:1,say:'Going down!',w:200,h:150}];
 const A_DUR=4.2,A_WALK=1.4;
 const YA={zi:-1,hover:-1,st:-1,stHover:-1,act:null,say:null,parts:[],imps:[],bg:null,plus:null,seen:false,millA:0,spider:{y:0},tagged:null};
-const A_HELLO=['Welcome to the Altar, dearie. Bring me heroes or has-beens. The better they are, the more I pay.',
+const A_HELLO=['Welcome to the Parlor, dearie. Bring me heroes or has-beens. The better they are, the more I pay.',
   'Back again? Pick someone from the line, then a station.','The ledger is open. Who is it today?'];
 const A_AFTER=['Every bone accounted for.','Lovely. Next!','Gertrude says thank you.','That one had spirit. Had.'];
 
 function altarEnter(){YA.zi=-1;YA.st=-1;YA.hover=-1;YA.stHover=-1;if(!YA.imps.length)aImps();
   if(!YA.act)aSay(A_HELLO[YA.seen?1+Math.floor(Math.random()*2):0],6);YA.seen=true;}
-// open the Altar with one zombie already picked (from a Time's up screen)
+// open the Parlor with one zombie already picked (from a Time's up screen)
 function altarGo(id){YD.view=1;YD.pan=1;altarEnter();const L=altarLine(),i=L.findIndex(z=>z.id===id);if(i>=0){YA.zi=i;aAppraise(L[i]);}}
 function altarLine(){const u=userTeam();return u.squad.concat(u.bench).filter(z=>z&&!(YA.act&&YA.act.hide===z.id));}
 function aLinePos(i,n){const sp=Math.min(68,620/Math.max(1,n-1)),x0=YW/2-(n-1)*sp/2;return {x:x0+i*sp,y:A_LINE_Y-(i%2?10:0)};}
@@ -248,7 +248,7 @@ function aActor(c,T){const A=YA.act,S=A_ST[A.st],q=T-A.t0,k=q-A_WALK,z=A.z;
     if(cocoon>0.9){c.fillStyle='#1b1620';c.beginPath();c.arc(x-5,y-sz*0.86,2.5,0,7);c.arc(x+5,y-sz*0.86,2.5,0,7);c.fill();}c.globalAlpha=1;}
   c.restore();}
 function aHUD(c,T){const u=userTeam();c.save();let gr=c.createLinearGradient(0,0,0,120);gr.addColorStop(0,'rgba(0,0,0,0.85)');gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(0,0,YW,130);
-  c.textAlign='center';c.font='54px Bangers, Arial';c.lineWidth=7;c.strokeStyle='#14081c';c.fillStyle='#c99bff';c.strokeText('THE ALTAR',YW/2+70,66);c.fillText('THE ALTAR',YW/2+70,66);
+  c.textAlign='center';c.font='54px Bangers, Arial';c.lineWidth=7;c.strokeStyle='#14081c';c.fillStyle='#c99bff';c.strokeText('THE PARLOR',YW/2+70,66);c.fillText('THE PARLOR',YW/2+70,66);
   const B=Y_BACK;c.fillStyle='rgba(28,18,34,0.9)';c.fillRect(B.x,B.y,B.w,B.h);c.strokeStyle='#c99bff';c.lineWidth=2;c.strokeRect(B.x,B.y,B.w,B.h);c.fillStyle='#fff';c.font='30px Bangers, Arial';c.fillText('◀ BACK',B.x+B.w/2,B.y+42);
   const shown=CAREER.bones-(YA.act?YA.act.paid:0);c.font='bold 18px Arial';c.fillStyle='#e6eedc';c.textAlign='right';c.fillText(`${shown} Bones · Bench ${u.bench.length} of ${BENCH_MAX}`,YW-18,104);
   if(YA.plus){const a=yClamp(YA.plus.life,0,1);c.globalAlpha=a;c.font='28px Bangers, Arial';c.fillStyle='#b4ff5a';c.fillText(YA.plus.t,YW-18,140-(2.4-YA.plus.life)*12);c.globalAlpha=1;}

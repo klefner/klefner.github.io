@@ -11,7 +11,7 @@ const PITCH={seed:null,P:null,cv:null,R:16,intro:0,shown:null};
 const PX0=-8,PX1=128,PY0=-4,PY1=FW+4;      // the texture covers these field coordinates (x along the field, y across)
 
 function prng(seed){let a=(seed>>>0)||1;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function fieldSeedNew(){try{const q=/[?&]field=(\d+)/.exec(location.search||'');if(q)return(+q[1])%1000000;}catch(e){}return Math.floor(Math.random()*1000000);}
+function fieldSeedNew(){try{const q=!window.ROTBALL_POKI&&/[?&]field=(\d+)/.exec(location.search||'');if(q)return(+q[1])%1000000;}catch(e){}return Math.floor(Math.random()*1000000);}
 const TITLE_FIELD=fieldSeedNew();
 
 const SURF={
@@ -48,9 +48,10 @@ function pitchPlan(seed){
   // props: along the two sidelines (outside the numbers) and behind each end line
   // upright junk (barrels, tires, cones, crates, tombstones) stays out wide, between the numbers and the hashes, or behind
   // the end lines; things lying on the ground (corpses, bones, hands reaching up) can be anywhere, since players run over them
-  const FLAT={corpse:1,bones:1,hand:1},n=16+Math.floor(rnd()*8),nflat=6+Math.floor(rnd()*5);
+  const KID=!!window.ROTBALL_POKI,FLAT={corpse:1,bones:1,hand:1},n=16+Math.floor(rnd()*8),nflat=6+Math.floor(rnd()*5);
   for(let i=0;i<n+nflat;i++){let k=S.props[Math.floor(rnd()*S.props.length)],x,y;
     if(i>=n){k=['corpse','bones','hand'][Math.floor(rnd()*3)];x=12+rnd()*96;y=12+rnd()*(FW-24);}
+    if(k==='corpse'&&KID)k=i>=n?'bones':'tomb';   // Poki version: no bodies on the field
     else if(rnd()<0.62){x=3+rnd()*114;y=rnd()<0.5?3.6+rnd()*6.8:FW-3.6-rnd()*6.8;if(FLAT[k]==null&&Math.abs(((x+2.5)%5)-2.5)<0.6)x+=1.2;}
     else{x=rnd()<0.5?-0.8-rnd()*5:120.8+rnd()*5;y=1+rnd()*(FW-2);}
     const pr={k,x,y,r:rnd()*6.28,v:rnd(),flip:rnd()<0.5};P.props.push(pr);
@@ -91,7 +92,7 @@ function pitchPaint(c,P){
     c.save();c.translate(U(MID),V(x0+5));c.rotate((rnd()-0.5)*0.06);c.fillStyle='rgba(255,255,255,0.2)';c.font=`${Math.round(R*3.4)}px Creepster, Bangers, sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(TEAMS[t].name.toUpperCase(),0,0);c.restore();}
   // decals
   for(const d of P.decals){c.save();c.translate(U(d.y),V(d.x));c.rotate(d.r);const s=d.s*R;
-    if(d.k==='blood'){c.globalAlpha=0.32;c.fillStyle='#4a0d0d';blob(0,0,s*0.9,10,0.6,rnd);c.fill();c.globalAlpha=0.25;c.beginPath();c.arc(s*1.1,s*0.2,s*0.18,0,7);c.arc(-s*0.9,-s*0.5,s*0.12,0,7);c.fill();}
+    if(d.k==='blood'){c.globalAlpha=0.32;c.fillStyle=window.ROTBALL_POKI?['#2c4a14','#3d6e1a','#2f5a3a','#55601a','#4a7a22'][Math.floor(d.r*7)%5]:'#4a0d0d';blob(0,0,s*0.9,10,0.6,rnd);c.fill();c.globalAlpha=0.25;c.beginPath();c.arc(s*1.1,s*0.2,s*0.18,0,7);c.arc(-s*0.9,-s*0.5,s*0.12,0,7);c.fill();}
     else if(d.k==='scorch'){c.globalAlpha=0.3;c.fillStyle='#0b0b0a';blob(0,0,s*1.2,12,0.5,rnd);c.fill();}
     else if(d.k==='bone'){c.globalAlpha=0.4;c.strokeStyle='#cfc6b0';c.lineWidth=s*0.12;c.lineCap='round';c.beginPath();c.moveTo(-s*0.4,0);c.lineTo(s*0.4,0);c.stroke();c.fillStyle='#cfc6b0';for(const e of [-0.45,0.45])for(const o of [-0.07,0.07]){c.beginPath();c.arc(s*e,s*o,s*0.09,0,7);c.fill();}}
     else{c.globalAlpha=0.4;pSkull(c,0,0,s*0.5);}

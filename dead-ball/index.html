@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Rotball</title>
-<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Bangers&family=Gochi+Hand&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<script>window.ROTBALL_POKI=true;(function(){const f=window.fetch,L=window.__POKI_LOAD={fail:0};if(!f)return;window.fetch=function(u){const p=f.apply(this,arguments);if(typeof u==='string'&&/^sounds\//.test(u))p.then(r=>{if(!r||!r.ok)L.fail++;},()=>{L.fail++;});return p;};})();</script>
+<style>
+/* The game's own fonts, bundled so nothing loads from outside (all SIL Open Font License, see CREDITS.md) */
+@font-face{font-family:'Bangers';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Bangers.woff2) format('woff2')}
+@font-face{font-family:'Creepster';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Creepster.woff2) format('woff2')}
+@font-face{font-family:'Gochi Hand';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/GochiHand.woff2) format('woff2')}
+@font-face{font-family:'Roboto Condensed';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/RobotoCondensed.woff2) format('woff2')}
+</style>
 <style>
 html,body{margin:0;height:100%;background:#070a06;overflow:hidden;font-family:'Roboto Condensed',Arial,sans-serif;color:#e6eedc;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 .panel{touch-action:pan-y}
@@ -56,7 +63,7 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 .hint{margin-top:16px;font-size:24px;color:#b7c4a8;text-align:center;max-width:620px}
 .ver{position:absolute;bottom:14px;right:18px;font-size:20px;letter-spacing:1px;color:#9fae90;opacity:.9;pointer-events:none}
 .rec{margin-top:14px;font-size:22px;color:#f3c34b;letter-spacing:1px}
-.panel{background:rgba(14,20,11,.97);border:2px solid #3d5c2c;border-radius:12px;padding:18px 24px;width:640px;max-height:1160px;overflow-y:auto;box-shadow:0 10px 40px #000}
+.panel{overscroll-behavior:contain;background:rgba(14,20,11,.97);border:2px solid #3d5c2c;border-radius:12px;padding:18px 24px;width:640px;max-height:1160px;overflow-y:auto;box-shadow:0 10px 40px #000}
 .panel h1{font-family:'Creepster';color:#9dff57;font-size:44px;margin:0 0 6px;letter-spacing:2px;text-align:center}
 .panel h2{font-family:'Bangers';letter-spacing:1.5px;color:#f3c34b;font-size:32px;margin:14px 0 4px}
 .panel p,.panel li{font-size:25px;line-height:1.4;color:#dbe6cf;margin:4px 0}
@@ -199,8 +206,8 @@ canvas{display:block;width:720px;height:1280px;background:#000}
   <p><b>Roster &amp; Training:</b> each zombie has skulls in Speed, Hands, Bite and Grit (plus Arm for a quarterback). Every skull you buy really changes how that zombie runs, catches, tackles, holds together or throws, and raises that zombie's <b>Player Power</b>. Your seven starters' Power makes your <b>Team Power</b>, with the quarterback counting extra.</p>
   <p><b>The Graveyard:</b> walk the graveyard at night. It starts out a pleasant place and gets nastier as the season goes on. Every headstone carries the name of a fresh corpse. Hover a headstone (or tap it) to see that zombie's Power, skulls, price and where it would play, then double-click (or double-tap) the dirt in front of it to dig it up. It climbs out, the bats dress it in your uniform, and it starts if it beats your weakest zombie at its spot, or joins the bench if not. Brainiacs play QB and Safety, Fresh corpses play running back, receiver, linebacker and corner, and Shamblers play the lines. Up to three zombies sit on the bench, and when a starter is knocked out the next one comes in. With no bench left, your team plays a zombie short until halftime. Letting a zombie go pays back 20% of what it's worth.</p>
   <p><b>Timeouts and the Coffin Corner:</b> in a Season game, press <span class="kbd">Esc</span> between plays to call a timeout. Open <b>the Coffin Corner</b> to sit any zombie on the field down and send in one from the bench. A zombie you pull early keeps only the parts it has already lost, so it costs less to stitch up after the game, and you can send it back in later. A zombie that was knocked out can't come back until halftime. Timeouts are free and unlimited.</p>
-  <p><b>Deaths, the Stitch Shop and lifespan:</b> a zombie knocked out in a game has died. It plays again next week, but each death costs a little Power for good. Parts that fly off stay off after the game and cost Power until <b>the Stitch Shop</b> sews them back on. Once your spending opens it, <b>the Witch Doctor</b> can erase the Power lost in a zombie's latest death. Every zombie also has a <b>lifespan</b>: deaths, stitches and each season wear it down, and better zombies last longer. When it runs out, you choose: <b>Keep</b> it (weaker, and no more training), retire it to <b>the Mausoleum</b>, your hall of fame, or <b>the Sacrifice</b>, which fires your team up for the next game.</p>
-  <p><b>The Altar:</b> walk right from the graves (the signpost, or → past the last grave) to the Altar, where Madame Morgue buys zombies for Bones. Pick a zombie from the line, then a station: the Spider's Loom, the Cauldron, the Bone Mill or the Trapdoor. A spry, healthy zombie pays more than a worn-out has-been, free Z-team walk-ons pay nothing, and your team plays fired up next game. A zombie whose time is up can go straight to the Altar from its Time's up screen.</p>
+  <p><b>Deaths, the Stitch Shop and lifespan:</b> a zombie knocked out in a game has died. It plays again next week, but each death costs a little Power for good. Parts that fly off stay off after the game and cost Power until <b>the Stitch Shop</b> sews them back on. Once your spending opens it, <b>the Witch Doctor</b> can erase the Power lost in a zombie's latest death. Every zombie also has a <b>lifespan</b>: deaths, stitches and each season wear it down, and better zombies last longer. When it runs out, you choose: <b>Keep</b> it (weaker, and no more training), retire it to <b>the Mausoleum</b>, your hall of fame, or <b>the Send-Off</b>, which fires your team up for the next game.</p>
+  <p><b>The Parlor:</b> walk right from the graves (the signpost, or → past the last grave) to the Parlor, where Madame Morgue buys zombies for Bones. Pick a zombie from the line, then a station: the Spider's Loom, the Cauldron, the Bone Mill or the Trapdoor. A spry, healthy zombie pays more than a worn-out has-been, free Z-team walk-ons pay nothing, and your team plays fired up next game. A zombie whose time is up can go straight to the Parlor from its Time's up screen.</p>
   <h2>Controls</h2>
   <table>
    <tr><th>Key</th><th>On offense</th><th>On defense</th></tr>
@@ -279,10 +286,10 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 </div>
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
-window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.13.13"></script>
+window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
+<script src="models.js?v=0.14.3"></script>
 <script>
-const VERSION='0.13.13';
+const VERSION='0.14.3';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -392,6 +399,8 @@ function fit(){const vw=innerWidth,vh=innerHeight;
 
 
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,150));fit();
+// The mouse wheel never scrolls the page around the game (it matters when the game sits inside a web page); it still scrolls a menu panel that has more to show.
+addEventListener('wheel',e=>{for(let el=e.target;el&&el!==document.body;el=el.parentElement){try{const st=getComputedStyle(el);if(/(auto|scroll)/.test(st.overflowY)&&el.scrollHeight>el.clientHeight+1)return;}catch(_){return;}}e.preventDefault();},{passive:false});
 if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 // client (screen) point -> game coordinates, accounting for rotation
 function toGame(cx,cy){const dx=cx-innerWidth/2,dy=cy-innerHeight/2;return {x:dx/FK+W/2,y:dy/FK+H/2};}
@@ -812,6 +821,7 @@ const COMM=[
  {id:'kos',pri:4,tone:'sinister',w:c=>c.kos>=3,l:["That's a lot of trips for the bats tonight. They're charging double."]},
  {id:'idle',pri:1,tone:'deadpan',w:c=>true,l:['You can smell this game from the press box.',"My producer says I can't eat the brain. Again.",'Beautiful night for it. Fog, moon, a light drizzle of blood.','Three hundred years in this booth, and I still love this game.','Reminder. The concession stand is out of fingers.','I wanted to be a kicker. Turns out you need feet that stay on.',"If you're just joining us, everyone is dead. Carry on.","Remember, folks. Don't feed the linemen."]},
 ];
+if(window.ROTBALL_POKI)for(const c of COMM)c.l=c.l.filter(t=>!/blood/i.test(t));
 function commInit(){G.cm={st:[{inc:0,sack:0,short:0,big:0},{inc:0,sack:0,short:0,big:0}],pl:{},to:[0,0],used:new Set(),last:{},plays:0,maxDef:[0,0]};}
 function commPl(p){const k=p.team+':'+p.idx;return G.cm.pl[k]||(G.cm.pl[k]={fum:0,yds:0,td:0});}
 function commRecord(P,type,info,gain){             // called once per play from endPlay: update streaks and player history
@@ -946,7 +956,7 @@ const titleMenu=new Menu($('titleMenu'),[
   {label:'Continue',get hidden(){return !hasSave();},get sub(){return saveLabel();},act:()=>continueGame()},
   {label:'How to Play',act:()=>showHowTo()},
   {label:'Settings',act:()=>showSettings()},
-  {label:'Exit Game',act:()=>exitGame()}]);
+  {label:'Exit Game',hidden:!!window.ROTBALL_POKI,act:()=>exitGame()}]);
 const toggleClaw=()=>{settings.claw=settings.claw===false;store.set('rotball_settings',settings);};
 const toggleSubs=()=>{settings.subs=settings.subs===false;store.set('rotball_settings',settings);};
 const settingsMenu=new Menu($('settingsMenu'),[
@@ -1241,10 +1251,48 @@ function separate(all){for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j
   if(d<min){if(d<0.001){dx=Math.random()-0.5;dy=Math.random()-0.5;d=Math.hypot(dx,dy);}const o=(min-d)/2,wa=a.sandT>0?0:b.sandT>0?2:1,wb=2-wa;a.x-=dx/d*o*wa;a.y-=dy/d*o*wa;b.x+=dx/d*o*wb;b.y+=dy/d*o*wb;}}}
 
 // ===== limbs & particles =====
-const BLOOD=['#7a0c0c','#9b1212','#b31a1a','#5e0909'];
+// The Poki version keeps it kid-friendly: green slime for blood, pink brain bits for red ones.
+const KIDSAFE=!!window.ROTBALL_POKI;
+// kid-friendly version: slime in many greens, from deep moss to toxic lime (each splat picks its own)
+const SLIME=['#3d6e1a','#558f22','#6fa82c','#2b5214','#8cc63f','#a8d84a','#4f9a3a','#2f7d4f','#7a8f2a','#9fbf4a','#b8e05a','#5c7f1e'];
+const BLOOD=KIDSAFE?SLIME:['#7a0c0c','#9b1212','#b31a1a','#5e0909'];
+const GORE_RED=KIDSAFE?'#6fa82c':'#c3122c',BITE_RED=KIDSAFE?'#b4587a':'#c3122c';
 const SPLAT_CAP=420,DEBRIS_CAP=90;
-function addSplat(x,y,r,col,a){const pts=[];for(let i=0;i<8;i++)pts.push(rand(0.55,1.25));G.splats.push({x,y,r,c:col,a:a==null?rand(0.45,0.75):a,pts,rot:Math.random()*6});
+function addSplat(x,y,r,col,a){const pts=[];for(let i=0;i<8;i++)pts.push(rand(0.55,1.25));const sp={x,y,r,c:col,a:a==null?rand(0.45,0.75):a,pts,rot:Math.random()*6};
+  if(KIDSAFE&&SLIME.includes(col))slimeLook(sp);G.splats.push(sp);
   if(G.splats.length>SPLAT_CAP)G.splats.splice(0,G.splats.length-SPLAT_CAP);}
+// Slime that lies on the ground differently every time: its own shape (a round blob, a long smear, a splash with
+// spikes, a smooth pool, a blob with droplets flung round it), sometimes two or three greens swirled together, and
+// bits in it: lumps of all sizes, corn, peas, carrot, noodles and beans.
+const SLIME_FOOD=['lump','lump','lump','corn','pea','carrot','noodle','bean'];
+function slimeLook(sp){const kind=pick(['blob','blob','smear','splash','pool','drops']);sp.k=kind;
+  const n=kind==='splash'?12:kind==='pool'?14:9,lo={splash:0.45,pool:0.82,smear:0.7}[kind]||0.6,hi={splash:1.35,pool:1.1}[kind]||1.25;
+  sp.pts=[];for(let i=0;i<n;i++)sp.pts.push(kind==='splash'&&i%2?rand(lo,lo+0.3):rand(lo,hi));
+  sp.sx=kind==='smear'?rand(1.6,2.5):rand(0.85,1.25);sp.sy=kind==='smear'?rand(0.45,0.7):rand(0.8,1.15);
+  if(kind==='drops'||kind==='splash'){sp.dr=[];const m=2+Math.floor(Math.random()*5);for(let i=0;i<m;i++)sp.dr.push([rand(0,6.28),rand(1.2,1.9),rand(0.08,0.22)]);}
+  if(Math.random()<0.5){sp.c2=pick(SLIME.filter(c=>c!==sp.c));sp.m=[rand(-0.3,0.3),rand(-0.3,0.3),rand(0.4,0.7),rand(0,6.28)];
+    sp.sw=[];for(let i=Math.floor(rand(0,3));i>0;i--)sp.sw.push([rand(0,6.28),rand(0.3,0.65),rand(0.12,0.25),rand(0,6.28)]);   // extra swirls of the second green
+    if(Math.random()<0.4)sp.c3=pick(SLIME.filter(c=>c!==sp.c&&c!==sp.c2));}
+  sp.it=[];const m=sp.r<0.3?(Math.random()<0.4?1:0):Math.floor(rand(1,sp.r>0.8?7:4));
+  for(let i=0;i<m;i++){const a=rand(0,6.28),d=Math.sqrt(Math.random())*0.6;sp.it.push([pick(SLIME_FOOD),Math.cos(a)*d,Math.sin(a)*d,rand(0.08,0.3),rand(0,6.28)]);}}
+function shadeHex(c,f){const n=parseInt(c.slice(1),16),k=v=>Math.max(0,Math.min(255,Math.round(v*f)));return 'rgb('+k(n>>16)+','+k(n>>8&255)+','+k(n&255)+')';}
+function slimePath(pts,r){const P=pts.map((q,i)=>{const a=i/pts.length*Math.PI*2;return [Math.cos(a)*r*q,Math.sin(a)*r*q];}),L=P.length;
+  ctx.beginPath();ctx.moveTo((P[L-1][0]+P[0][0])/2,(P[L-1][1]+P[0][1])/2);
+  for(let i=0;i<L;i++){const q=P[i],n=P[(i+1)%L];ctx.quadraticCurveTo(q[0],q[1],(q[0]+n[0])/2,(q[1]+n[1])/2);}ctx.closePath();}
+function drawSlimeSplat(sp){const r=sp.r*SS;ctx.scale(sp.sx||1,sp.sy||1);ctx.fillStyle=sp.c;slimePath(sp.pts,r);ctx.fill();
+  if(sp.dr)for(const [a,d,s] of sp.dr){ctx.beginPath();ctx.arc(Math.cos(a)*r*d,Math.sin(a)*r*d,Math.max(1,r*s),0,7);ctx.fill();}
+  if(sp.c2){const [mx,my,ms,mr]=sp.m;ctx.save();ctx.translate(mx*r,my*r);ctx.rotate(mr);ctx.fillStyle=sp.c2;slimePath(sp.pts.map((q,i)=>q*(0.7+0.3*Math.sin(i*2.1+mr))),r*ms);ctx.fill();
+    if(sp.sw)for(const [a,d,w,rr] of sp.sw){ctx.beginPath();ctx.ellipse(Math.cos(a)*r*d,Math.sin(a)*r*d,r*w*1.8,r*w*0.7,rr,0,7);ctx.fill();}
+    if(sp.c3){ctx.fillStyle=sp.c3;ctx.beginPath();ctx.ellipse(r*ms*0.35,-r*ms*0.2,r*ms*0.45,r*ms*0.22,0.6,0,7);ctx.fill();}ctx.restore();}
+  if(r>6){ctx.globalAlpha*=0.35;ctx.fillStyle='#eaffc8';ctx.beginPath();ctx.ellipse(-r*0.3,-r*0.3,r*0.18,r*0.08,-0.6,0,7);ctx.fill();ctx.globalAlpha/=0.35;}
+  if(sp.it)for(const [k,ix,iy,is,ir] of sp.it){const x=ix*r,y=iy*r,z=Math.max(1.2,is*r);ctx.save();ctx.translate(x,y);ctx.rotate(ir);
+    if(k==='lump'){ctx.fillStyle=shadeHex(sp.c,0.7);ctx.beginPath();ctx.ellipse(0,0,z,z*0.75,0,0,7);ctx.fill();ctx.fillStyle=shadeHex(sp.c,1.35);ctx.beginPath();ctx.arc(-z*0.3,-z*0.3,z*0.3,0,7);ctx.fill();}
+    else if(k==='corn'){ctx.fillStyle='#f2d24b';ctx.beginPath();ctx.ellipse(0,0,z*0.55,z*0.42,0,0,7);ctx.fill();}
+    else if(k==='pea'){ctx.fillStyle='#7cc242';ctx.beginPath();ctx.arc(0,0,z*0.5,0,7);ctx.fill();ctx.fillStyle='#c8ee8a';ctx.beginPath();ctx.arc(-z*0.15,-z*0.15,z*0.14,0,7);ctx.fill();}
+    else if(k==='carrot'){ctx.fillStyle='#e8892c';ctx.fillRect(-z*0.45,-z*0.45,z*0.9,z*0.9);}
+    else if(k==='noodle'){ctx.strokeStyle='#f1e3a6';ctx.lineWidth=Math.max(1,z*0.3);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-z,0);ctx.quadraticCurveTo(-z*0.5,-z*0.8,0,0);ctx.quadraticCurveTo(z*0.5,z*0.8,z,0);ctx.stroke();}
+    else{ctx.fillStyle='#7a4a2a';ctx.beginPath();ctx.ellipse(0,0,z*0.6,z*0.35,0,0,7);ctx.fill();}
+    ctx.restore();}}
 function spawnGoo(x,y,n,col='#6fbf3a'){for(let i=0;i<n;i++)G.parts.push({k:'goo',x,y,vx:rand(-5,5),vy:rand(-5,5),life:rand(0.4,0.9),r:rand(0.1,0.25),c:col});
   addSplat(x+rand(-0.5,0.5),y+rand(-0.5,0.5),rand(0.4,0.9),col,rand(0.3,0.55));}
 // a burst of blood: droplets fly out (biased toward ang), leave splats where they land
@@ -1740,7 +1788,7 @@ function puntDraw(){const U=G.punt;if(!U)return;const B=puntBrain(),T=puntTimes(
   drawRotBrain(sx,sy,r*0.9);
   ctx.restore();
   if(g>0.5){const n=Math.round(g*8);for(let i=0;i<n;i++){const a=U.t*(4+i*0.7)+i*1.7,rr=r*(1.3+0.25*Math.sin(U.t*9+i));ctx.fillStyle='#111';ctx.beginPath();ctx.arc(sx+Math.cos(a)*rr,sy+Math.sin(a)*rr*0.75,1.6+g*1.4,0,7);ctx.fill();}}   // flies keep up with it
-  if(g>0.45){for(let i=0;i<5;i++){const ph=(U.t*1.3+i*0.21)%1,dx=Math.sin(i*7.3)*r*0.6;ctx.globalAlpha=(1-ph)*0.9;ctx.fillStyle=i%2?'#9fbf4a':'#c3122c';ctx.beginPath();ctx.ellipse(sx+dx,sy+r*0.7+ph*r*1.8,2+g*3,3+g*5,0,0,7);ctx.fill();}ctx.globalAlpha=1;}   // slime and blood dripping off it
+  if(g>0.45){for(let i=0;i<5;i++){const ph=(U.t*1.3+i*0.21)%1,dx=Math.sin(i*7.3)*r*0.6;ctx.globalAlpha=(1-ph)*0.9;ctx.fillStyle=i%2?'#9fbf4a':GORE_RED;ctx.beginPath();ctx.ellipse(sx+dx,sy+r*0.7+ph*r*1.8,2+g*3,3+g*5,0,0,7);ctx.fill();}ctx.globalAlpha=1;}   // slime and blood dripping off it
 }
 // The Head Punt brain: a clearly drawn rotten brain seen from the side, with three small, obvious bite marks (each well under 5% of it)
 const ROT_BITES=[-2.0,-0.8,2.5];
@@ -1775,7 +1823,7 @@ function drawRotBrain(x,y,r){
   ctx.lineWidth=lw(0.07);ctx.beginPath();ctx.moveTo(-r*0.6,r*0.32);ctx.quadraticCurveTo(0,r*0.3,r*0.5,0);ctx.stroke();   // the big side fissure
   ctx.lineWidth=lw(0.05);ctx.beginPath();ctx.moveTo(-r*0.05,-r*0.82);ctx.quadraticCurveTo(r*0.15,-r*0.4,r*0.1,-r*0.05);ctx.stroke();
   ctx.strokeStyle='#5a2230';ctx.lineWidth=lw(0.06);ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.stroke();
-  for(const [c,w] of [['#b3122c',0.16],['#e04a5a',0.06],['#5e0a18',0.03]]){ctx.strokeStyle=c;ctx.lineWidth=lw(w);ctx.beginPath();   // raw red edges where the teeth went in
+  for(const [c,w] of KIDSAFE?[['#9a3a5a',0.16],['#c8708a',0.06],['#5a2638',0.03]]:[['#b3122c',0.16],['#e04a5a',0.06],['#5e0a18',0.03]]){ctx.strokeStyle=c;ctx.lineWidth=lw(w);ctx.beginPath();   // raw red edges where the teeth went in
     for(let k=0;k<pts.length;k++){const a=pts[k],b=pts[(k+1)%pts.length];if(a[2]&&b[2]){ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}}ctx.stroke();}
   ctx.globalAlpha=0.4;ctx.strokeStyle='#fff3f3';ctx.lineWidth=lw(0.05);ctx.beginPath();ctx.arc(-r*0.3,-r*0.3,r*0.5,Math.PI*1.1,Math.PI*1.45);ctx.stroke();ctx.globalAlpha=1;   // wet shine
   ctx.lineCap='butt';ctx.lineJoin='miter';ctx.restore();}
@@ -2070,7 +2118,8 @@ function drawField(splats){
   drawSplats(splats);
 }
 function drawSplats(splats){
-  for(const sp of splats){ctx.save();ctx.translate(SX(sp.y),SY(sp.x));ctx.rotate(sp.rot);ctx.globalAlpha=sp.a;ctx.fillStyle=sp.c;ctx.beginPath();
+  for(const sp of splats){ctx.save();ctx.translate(SX(sp.y),SY(sp.x));ctx.rotate(sp.rot);ctx.globalAlpha=sp.a;
+    if(sp.k){drawSlimeSplat(sp);ctx.restore();continue;}ctx.fillStyle=sp.c;ctx.beginPath();
     for(let i=0;i<sp.pts.length;i++){const a=i/sp.pts.length*Math.PI*2,r=sp.r*sp.pts[i]*SS;ctx[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.fill();ctx.restore();}
 }
 function drawTomb(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle='#7d8478';ctx.strokeStyle='#3d423a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-7,9);ctx.lineTo(-7,-3);ctx.arc(0,-3,7,Math.PI,0);ctx.lineTo(7,9);ctx.closePath();ctx.fill();ctx.stroke();
@@ -2098,7 +2147,7 @@ function drawBrain(x,y,stage,r){             // whole (pink), bitten (a chunk go
   ctx.beginPath();for(let i=0;i<10;i++){const a=-0.95+i*0.19,b=a+0.19;if(inBite(a*r,0,r*0.06)||inBite(b*r,0,r*0.06))continue;ctx.moveTo(a*r,0);ctx.lineTo(b*r,0);}ctx.stroke();
   for(let i=-1;i<=1;i++)for(const sy of [-1,1]){const cx=i*r*0.55,cy=sy*r*0.36;if(inBite(cx,cy,r*0.3))continue;ctx.beginPath();if(sy<0)ctx.arc(cx,cy,r*0.27,Math.PI*0.1,Math.PI*0.9);else ctx.arc(cx,cy,r*0.27,Math.PI*1.1,Math.PI*1.9);ctx.stroke();}
   // raw, red edges where the teeth went in
-  ctx.strokeStyle='#c3122c';ctx.lineWidth=Math.max(1.2,lw(0.2));ctx.lineCap='round';ctx.beginPath();
+  ctx.strokeStyle=BITE_RED;ctx.lineWidth=Math.max(1.2,lw(0.2));ctx.lineCap='round';ctx.beginPath();
   for(let k=0;k<pts.length;k++){const a=pts[k],b=pts[(k+1)%pts.length];if(a[2]&&b[2]){ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}}ctx.stroke();ctx.lineCap='butt';
   if(st>=2&&r>6){const L=r*(0.35+0.55*((time*0.7)%1)),dx=r*0.25;ctx.fillStyle=st===3?'#7a8a3a':'#9fbf4a';ctx.beginPath();ctx.moveTo(dx-r*0.12,r*0.8);ctx.lineTo(dx+r*0.12,r*0.8);ctx.lineTo(dx+r*0.05,r*0.8+L);ctx.lineTo(dx-r*0.05,r*0.8+L);ctx.closePath();ctx.fill();
     ctx.beginPath();ctx.arc(dx,r*0.8+L,r*0.13,0,7);ctx.fill();}   // a slow green drip
@@ -2108,7 +2157,7 @@ function drawBrain(x,y,stage,r){             // whole (pink), bitten (a chunk go
 function shownStage(){if(!G)return 0;if(G.chomp&&!G.chomp.snap)return G.chomp.from;return Math.min(3,G.stage);}   // the bite shows when the teeth close, not before
 // ===== bites you can see: a defender chomps the brain; on the third bite the defense devours it and a ghost brings a fresh one =====
 function brainSpot(){const B=G.ball;if(B&&B.state==='held'&&B.carrier){const c=B.carrier;return {x:c.x,y:c.y};}return {x:B&&B.x!=null?B.x:G.los,y:B&&B.y!=null?B.y:MID};}
-function chunkBurst(x,y,n,z){for(let i=0;i<n;i++){const a=rand(0,6.28),sp=rand(2,5.5);G.parts.push({k:'blood',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,z:z==null?1.6:z,vz:rand(2,6),life:2,r:rand(0.14,0.3),c:pick(['#e88a9c','#f2aab6','#d06a82','#c3122c'])});}}
+function chunkBurst(x,y,n,z){for(let i=0;i<n;i++){const a=rand(0,6.28),sp=rand(2,5.5);G.parts.push({k:'blood',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,z:z==null?1.6:z,vz:rand(2,6),life:2,r:rand(0.14,0.3),c:pick(['#e88a9c','#f2aab6','#d06a82',BITE_RED])});}}
 function startChomp(from,to){const s=brainSpot();let who=null,bd=1e9;
   for(const p of G.teams[G.play.def]){if(p.out)continue;const d=Math.hypot(p.x-s.x,p.y-s.y);if(d<bd){bd=d;who=p;}}
   G.chomp={t:0,x:s.x,y:s.y,who,from,to,snap:false};}
@@ -2355,7 +2404,7 @@ function drawHUD(){
     ctx.font='bold 26px Roboto Condensed, Arial';ctx.fillStyle='#9dff57';ctx.textAlign='center';ctx.fillText('+',ix+20,iy-10-ft*18);ctx.globalAlpha=1;ctx.font='bold 21px Roboto Condensed, Arial';}
   if(fx&&fx.k==='eaten'&&ft<1.2)sc=Math.max(0.55,1-ft*0.35);
   drawBrain(ix,iy,ss,12*sc);
-  if(G.hudBits)for(const b of G.hudBits){ctx.globalAlpha=Math.min(1,b.life*2);ctx.fillStyle='#e88a9c';ctx.beginPath();ctx.arc(ix+b.x,iy+b.y,b.r,0,7);ctx.fill();ctx.fillStyle='#c3122c';ctx.beginPath();ctx.arc(ix+b.x+1,iy+b.y+1,b.r*0.4,0,7);ctx.fill();}
+  if(G.hudBits)for(const b of G.hudBits){ctx.globalAlpha=Math.min(1,b.life*2);ctx.fillStyle='#e88a9c';ctx.beginPath();ctx.arc(ix+b.x,iy+b.y,b.r,0,7);ctx.fill();ctx.fillStyle=BITE_RED;ctx.beginPath();ctx.arc(ix+b.x+1,iy+b.y+1,b.r*0.4,0,7);ctx.fill();}
   ctx.globalAlpha=1;
   sx+=46;ctx.textAlign='left';ctx.fillStyle=STAGE_COL[ss];ctx.fillText(label,sx,104);sx+=ctx.measureText(label).width;
   ctx.fillStyle='#dbe6cf';ctx.font='21px Roboto Condensed, Arial';ctx.fillText(rest,sx,104);
@@ -3019,15 +3068,16 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
   try{update(dt);draw();if(mode==='yard'&&typeof yardFrame==='function')yardFrame(dt);drawHold();updateTouchUI();ambUpdate();musicUpdate();djUpdate();menuBtnUpdate();updatePCBar();cheerUpdate();fieldCheerUpdate();errN=0;}catch(e){console.error(e);if(++errN>=30)showCrash(e);}
   for(const k in pressed)delete pressed[k];requestAnimationFrame(frame);}
 toTitle();requestAnimationFrame(frame);
-window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
+if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.13.13"></script>
-<script src="halftime.js?v=0.13.13"></script>
-<script src="ceremony.js?v=0.13.13"></script>
-<script src="season.js?v=0.13.13"></script>
-<script src="yard.js?v=0.13.13"></script>
-<script src="altar.js?v=0.13.13"></script>
-<script src="book.js?v=0.13.13"></script>
-<script src="playbook.js?v=0.13.13"></script>
+<script src="field.js?v=0.14.3"></script>
+<script src="halftime.js?v=0.14.3"></script>
+<script src="ceremony.js?v=0.14.3"></script>
+<script src="season.js?v=0.14.3"></script>
+<script src="yard.js?v=0.14.3"></script>
+<script src="altar.js?v=0.14.3"></script>
+<script src="book.js?v=0.14.3"></script>
+<script src="playbook.js?v=0.14.3"></script>
+<script src="wide.js?v=0.14.3"></script>
 </body>
 </html>
