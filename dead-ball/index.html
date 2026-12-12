@@ -287,9 +287,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.4"></script>
+<script src="models.js?v=0.14.5"></script>
 <script>
-const VERSION='0.14.4';
+const VERSION='0.14.5';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -3061,19 +3061,19 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(G&&['playcall','presnap','live','dead'].includes(mode))pauseGame();if(G&&G.snap)saveNow();try{if(music.el)music.el.pause();}catch(e){}try{if(AC&&AC.state==='running')AC.suspend();}catch(e){}}
   else{try{if(AC&&AC.state==='suspended'&&settings.sound)AC.resume();}catch(e){}}});
 function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
-  try{update(dt);draw();if(mode==='yard'&&typeof yardFrame==='function')yardFrame(dt);drawHold();updateTouchUI();ambUpdate();musicUpdate();djUpdate();menuBtnUpdate();updatePCBar();cheerUpdate();fieldCheerUpdate();errN=0;}catch(e){console.error(e);if(++errN>=30)showCrash(e);}
+  try{update(dt);draw();if(mode==='yard'&&typeof yardFrame==='function')yardFrame(dt);if(typeof yAmbUpdate==='function')yAmbUpdate();drawHold();updateTouchUI();ambUpdate();musicUpdate();djUpdate();menuBtnUpdate();updatePCBar();cheerUpdate();fieldCheerUpdate();errN=0;}catch(e){console.error(e);if(++errN>=30)showCrash(e);}
   for(const k in pressed)delete pressed[k];requestAnimationFrame(frame);}
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.4"></script>
-<script src="halftime.js?v=0.14.4"></script>
-<script src="ceremony.js?v=0.14.4"></script>
-<script src="season.js?v=0.14.4"></script>
-<script src="yard.js?v=0.14.4"></script>
-<script src="altar.js?v=0.14.4"></script>
-<script src="book.js?v=0.14.4"></script>
-<script src="playbook.js?v=0.14.4"></script>
-<script src="wide.js?v=0.14.4"></script>
+<script src="field.js?v=0.14.5"></script>
+<script src="halftime.js?v=0.14.5"></script>
+<script src="ceremony.js?v=0.14.5"></script>
+<script src="season.js?v=0.14.5"></script>
+<script src="yard.js?v=0.14.5"></script>
+<script src="altar.js?v=0.14.5"></script>
+<script src="book.js?v=0.14.5"></script>
+<script src="playbook.js?v=0.14.5"></script>
+<script src="wide.js?v=0.14.5"></script>
 </body>
 </html>

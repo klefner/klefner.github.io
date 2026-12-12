@@ -62,6 +62,10 @@ Generated with the Kokoro text-to-speech model (Apache 2.0). Re-encoded to 32 kb
 | `anthem` | "Rise of the Rotten", original walk-out fanfare made for Rotball | Melody, arrangement and sound synthesized from scratch by `tools/make_anthem.py` (no samples) |
 | `finale` | "Rotten Glory", original closing anthem for the awards ceremony | Melody, arrangement and sound synthesized from scratch by `tools/make_anthem.py` (no samples) |
 
+## Graveyard sounds (`yard/`)
+
+All original, made for Rotball: synthesized from scratch by `tools/make_yard.py` (no samples), modelled on how the real thing sounds: thunder (a close crack, a distant rolling rumble), owl, crows, a cat, a far wolf, bats, wind and crickets (the night loops), creaking wood, iron, bells and a chapel organ (a short public-domain Bach toccata motif), bones, fire, and every beat of a zombie digging out of its grave (the ground heaving, dirt breaking, claws, a coffin lid, the bat swarm, the uniform tugged on). The zombie voices during a dig reuse the game's own recorded groans, grunts and snarls from `sounds/` (credited above). Recorded-sound libraries (OpenGameArt, Wikimedia Commons, Freesound, BigSoundBank, Kenney) could not be reached from the build machine on Dec 12, 2026, so these are synthesized; CC0 recordings can be swapped in later file for file.
+
 The referee whistle and the synthesized sounds in `index.html` are original.
 
 ## Fonts
