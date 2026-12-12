@@ -226,7 +226,7 @@ canvas{display:block;width:720px;height:1280px;background:#000}
   <p><b>Splatter</b> in <b>Settings</b> picks red blood, green slime or no splatter at all.</p>
   <p><b>Settings › Accessibility</b> has: bigger text, an easy-read font, color help for red-, green- and blue-blind players plus high contrast, a magnifier (the <b>Z</b> key or the magnifier button; <b>+</b> and <b>-</b> change how far it zooms), captions for the announcer, sounds and music (arrows show which side a sound comes from), sound lights at the edges of the screen, mono sound, separate music, voice and effects volumes, a slower game speed, a longer or no play clock, tap-to-skip for shows, and a calm screen with no shaking or flashing.</p>
   <h2>Sound credits</h2>
-  <p style="font-size:21px">Music: "Graveyard Surf" and "Bone Crusher" were made for Rotball. From opengameart.org (CC0): "Zombies' March" by yd; "Halloween Hullabaloo" by Winter Frost; "Spooky Action Loop (Hallow Quest)" by Zane Little Music. Announcer voice: generated with the Kokoro text-to-speech model (Apache 2.0).</p>
+  <p style="font-size:21px">Music: "Graveyard Surf", "Bone Crusher" and "Midnight in the Graveyard" were made for Rotball. From opengameart.org (CC0): "Zombies' March" by yd; "Halloween Hullabaloo" by Winter Frost; "Spooky Action Loop (Hallow Quest)" by Zane Little Music. Announcer voice: generated with the Kokoro text-to-speech model (Apache 2.0).</p>
   <p style="font-size:21px">Chewing and swallowing sounds: made for Rotball.</p>
   <p style="font-size:21px">Halftime songs: zombie lyrics and band arrangements made for Rotball, set to melodies in the public domain (all published before 1930).</p>
   <p style="font-size:21px">Crowd cheering: "Free Crowd Cheering Sounds" by Gregor Quendel (opengameart.org), licensed CC-BY 4.0 (creativecommons.org/licenses/by/4.0), trimmed and compressed. Zombie voice, eating, lunge, laugh and growl sounds: "ZombiePackSFX 2" and "ZombiePackSFX 3" by colodical (opengameart.org), licensed CC-BY 3.0 (creativecommons.org/licenses/by/3.0), trimmed and compressed. All other recorded sounds are public domain (CC0) from OpenGameArt: "Zombies Sound Pack" by artisticdude, "Monster Sound Effects Pack" by Ogrebane, "37 hits/punches" and "8 wet squish, slurp impacts" by Independent.nu, "Squish Sound Effects" by EZduzziteh, "Deep Bone Crack/Break SFX" by Zane Little Music, "7 Eating Crunches" by starninjas, "5 break, crunch impacts" by Independent.nu, and "Applause in a large hall or church" by eXpl0it3r. The referee whistle is synthesized.</p>
@@ -291,9 +291,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.6"></script>
+<script src="models.js?v=0.14.7"></script>
 <script>
-const VERSION='0.14.6';
+const VERSION='0.14.7';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -897,8 +897,8 @@ function musicUpdate(){if(!music.g||!AC)return;const v=musicLevel();if(v===music
 function musicPlay(){if(!AC||!settings.sound||settings.music==='off')return musicStop();
   if(!music.el){music.el=new Audio();music.el.loop=true;music.el.preload='auto';music.el.setAttribute('playsinline','');
     try{const src=AC.createMediaElementSource(music.el);music.g=AC.createGain();music.g.gain.value=0;src.connect(music.g);music.g.connect(musicBus||master);}catch(e){music.g=null;}}
-  const want='music/'+settings.music+'.mp3';music.tok++;
-  if(!music.el.src.endsWith(want)){music.el.src=want;if(window.A11Y)A11Y.cap('mus',musicName());}
+  const id=musicTrack(),want='music/'+id+'.mp3';music.tok++;
+  if(!music.el.src.endsWith(want)){music.el.src=want;if(window.A11Y)A11Y.cap('mus',id==='yard'?'Midnight in the Graveyard':musicName());}
   music.lv=-1;try{if(music.g)music.g.gain.cancelScheduledValues(AC.currentTime);else music.el.volume=0.5;}catch(e){}
   const pr=music.el.play();if(pr&&pr.catch)pr.catch(()=>{});}
 function musicStop(){if(!music.el)return;const t=++music.tok;music.lv=-1;
@@ -906,7 +906,7 @@ function musicStop(){if(!music.el)return;const t=++music.tok;music.lv=-1;
   setTimeout(()=>{if(music.tok===t&&music.el)music.el.pause();},1400);}
 function musicDuck(on){music.duck=on;if(music.g&&AC)try{const v=musicLevel();music.lv=v;music.g.gain.setTargetAtTime(v,AC.currentTime,0.12);}catch(e){}}
 const screenAud={mode:null,quip:false};
-function screenSound(kind){if(music.el&&kind&&!music.el.src.endsWith('music/'+settings.music+'.mp3'))music.el.removeAttribute('src');djClear();                 // called on entering the title or halftime screen, and again on the first tap
+function screenSound(kind){if(music.el&&kind&&!music.el.src.endsWith('music/'+musicTrack()+'.mp3'))music.el.removeAttribute('src');djClear();                 // called on entering the title or halftime screen, and again on the first tap
   if(screenAud.mode!==kind){screenAud.mode=kind;screenAud.quip=false;}
   if(!sfx.ok())return;musicPlay();
   // the vampire's title quips (sounds/quip1-6) were recorded under the game's old name, so they no longer play
@@ -914,6 +914,7 @@ function screenSound(kind){if(music.el&&kind&&!music.el.src.endsWith('music/'+se
 function screenLeave(){screenAud.mode=null;annQuipStop();}   // music keeps playing; musicUpdate silences it during live plays
 function cycleMusic(d){const ids=[...TRACKS.map(t=>t.id),'off'];settings.music=ids[(ids.indexOf(settings.music)+(d||1)+ids.length)%ids.length];
   store.set('rotball_settings',settings);if(settings.music==='off')musicStop();else musicPlay();}
+function musicTrack(){return mode==='yard'?'yard':settings.music;}   // the Graveyard has its own song, whichever track is picked (Music: Off still means off)
 function musicName(){const t=TRACKS.find(t=>t.id===settings.music);return t?t.name:'Off';}
 
 // ===== stadium DJ: a different cue every time the ball is dead, chosen for the moment; silent once the ball is snapped =====
@@ -3077,16 +3078,15 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.6"></script>
-<script src="halftime.js?v=0.14.6"></script>
-<script src="ceremony.js?v=0.14.6"></script>
-<script src="season.js?v=0.14.6"></script>
-<script src="yard.js?v=0.14.6"></script>
-<script src="altar.js?v=0.14.6"></script>
-<script src="book.js?v=0.14.6"></script>
-<script src="playbook.js?v=0.14.6"></script>
-<script src="a11y.js?v=0.14.6"></script>
-<script src="wide.js?v=0.14.6"></script>
-<script src="poki.js?v=0.14.6"></script>
+<script src="field.js?v=0.14.7"></script>
+<script src="halftime.js?v=0.14.7"></script>
+<script src="ceremony.js?v=0.14.7"></script>
+<script src="season.js?v=0.14.7"></script>
+<script src="yard.js?v=0.14.7"></script>
+<script src="altar.js?v=0.14.7"></script>
+<script src="book.js?v=0.14.7"></script>
+<script src="playbook.js?v=0.14.7"></script>
+<script src="a11y.js?v=0.14.7"></script>
+<script src="wide.js?v=0.14.7"></script>
 </body>
 </html>

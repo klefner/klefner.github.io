@@ -3,7 +3,7 @@
 // pristine and fun-spooky to gnarly and frightening, with things happening in the background. Three rows of headstones carry
 // the corpses' names: hover (or tap) a stone to see the zombie, double-click (or double-tap) the dirt mound to dig one up.
 // The zombie claws out (a different way each time), celebrates, a frenzied cloud of bats dresses it in the team uniform,
-// and it cheers and stands there in uniform until you leave.
+// and it cheers, then settles in to loaf at its grave with the rest of the team (they hang out at this week's empty graves).
 const YW=720,YH=1280,Y_HZ=540;
 const Y_ROWS=[{y:700,s:0.5},{y:880,s:0.72},{y:1110,s:1}];
 const Y_SLOTS=[[0,178],[0,362],[0,546],[1,122],[1,362],[1,600],[2,205],[2,518]];
@@ -49,12 +49,13 @@ function yardOpen(){const Y=yardFresh();yardDOM();YD.sc=yardScene();YD.bg=null;y
   YD.graves=Y_SLOTS.map(([row,x],i)=>{const R=Y_ROWS[row];return {i,row,x,y:R.y,s:R.s,st:YD.sc.stones[i],z:null,state:'empty'};});
   for(const z of Y.list){const g=YD.graves[z.ys];if(g){g.z=z;g.state='buried';}}
   for(const g of YD.graves)if(!g.z)g.state='old';
+  yardMates();
   YD.sel=YD.graves.findIndex(g=>g.state==='buried');
   YD.mood=YD.sc.g<0.25?'A lovely night for a dig.':YD.sc.g<0.5?'Quiet out here. Mostly.':YD.sc.g<0.75?'Something is watching from the trees.':'Nobody comes here after dark. Except you.';
   YD.pokes=[];YD.flare={};YD.treeShake=-9;YD.chapelLit=-9;yLoad();
   YD.on=true;mode='yard';if(typeof activeMenu!=='undefined')activeMenu=null;showOverlay('yardScr');
   if(sfx&&sfx.ok&&sfx.ok())yNight();}
-function yardClose(){YD.on=false;YD.ask=null;yAmbUpdate();seasonOpen();}
+function yardClose(){YD.on=false;YD.ask=null;yAmbUpdate();seasonOpen();yMusic();}
 function yardDOM(){if(document.getElementById('yardScr'))return;const root=document.getElementById('title').parentNode,o=document.createElement('div');
   o.id='yardScr';o.className='overlay';o.innerHTML='<canvas id="yardCv" width="720" height="1280" style="position:absolute;left:0;top:0;touch-action:none;cursor:default"></canvas>';root.appendChild(o);
   const cv=document.getElementById('yardCv'),pt=e=>typeof toGame==='function'?toGame(e.clientX,e.clientY):{x:e.offsetX,y:e.offsetY};
@@ -65,19 +66,20 @@ function yardDOM(){if(document.getElementById('yardScr'))return;const root=docum
 const yFoot=g=>g.y+30*g.s;
 function yHitStone(g,x,y){const w=72*g.s*g.st.wscale;return x>g.x-w&&x<g.x+w&&y>g.y-215*g.s&&y<g.y+6*g.s;}
 function yHitMound(g,x,y){const dx=(x-g.x)/(92*g.s),dy=(y-yFoot(g))/(34*g.s);return dx*dx+dy*dy<1;}
-function yHitZombie(g,x,y){const sz=250*g.s;return g.state==='risen'&&Math.abs(x-g.x)<sz*0.28&&y<yFoot(g)&&y>yFoot(g)-sz*1.05;}
-function yGraveAt(x,y){for(let k=YD.graves.length-1;k>=0;k--){const g=YD.graves[k];if(!g.z)continue;
+function yHitZombie(g,x,y){const sz=250*g.s;return g.state==='risen'&&!g.hang&&Math.abs(x-g.x)<sz*0.28&&y<yFoot(g)&&y>yFoot(g)-sz*1.05;}
+function yGraveAt(x,y){for(let k=YD.graves.length-1;k>=0;k--){const g=YD.graves[k];if(!g.z&&!g.mate)continue;if(yHitMate(g,x,y))return {i:k,part:'mate'};
   if(yHitMound(g,x,y))return {i:k,part:'mound'};if(yHitStone(g,x,y)||yHitZombie(g,x,y))return {i:k,part:'stone'};}return null;}
 const Y_BACK={x:14,y:20,w:150,h:62};
 function yardPointer(kind,x,y,ptype){if(!YD.on)return;if(YD.pan!==YD.view)return;
   if(YD.view===1&&!YD.ask){if(typeof altarPointer==='function')altarPointer(kind,x,y,ptype);return;}
   if(kind==='move'){YD.signHover=YD.view===0&&yIn(Y_SIDE,x,y)?1:0;}
   if(kind==='move'){if(ptype&&ptype!=='mouse')return;const h=yGraveAt(x,y);YD.hover=h?h.i:-1;
-    const cv=document.getElementById('yardCv');if(cv&&cv.style)cv.style.cursor=(h&&h.part==='mound'&&YD.graves[h.i].state==='buried')||yIn(Y_BACK,x,y)||YD.signHover||(YD.ask&&YD.ask.btns.some(b=>yIn(b,x,y)))||(!h&&!YD.ask&&yPropAt(x,y))?'pointer':'default';return;}
+    const cv=document.getElementById('yardCv');if(cv&&cv.style)cv.style.cursor=(h&&h.part==='mound'&&YD.graves[h.i].state==='buried')||(h&&h.part==='mate')||yIn(Y_BACK,x,y)||YD.signHover||(YD.ask&&YD.ask.btns.some(b=>yIn(b,x,y)))||(!h&&!YD.ask&&yPropAt(x,y))?'pointer':'default';return;}
   if(YD.ask){for(const b of YD.ask.btns)if(yIn(b,x,y)){const fn=b.fn;YD.ask=null;fn();return;}return;}
   if(yIn(Y_BACK,x,y)){sfx.select&&sfx.select();yardClose();return;}
   if(yIn(Y_SIDE,x,y)){yardSide(1);return;}
   const h=yGraveAt(x,y);if(!h){const p=yPropAt(x,y);if(p){YD.sel=-1;yPoke(p);return;}YD.sel=-1;return;}YD.sel=h.i;if(!ptype||ptype!=='mouse')YD.hover=h.i;
+  if(h.part==='mate'){yMateTap(YD.graves[h.i]);YD.tap={i:-1,t:-9};return;}
   const again=YD.tap.i===h.i&&YD.tap.part===h.part&&YD.t-YD.tap.t<0.45;
   if(h.part==='mound'&&again){YD.tap={i:-1,t:-9};yardDig(h.i);return;}
   if(h.part==='stone'&&again&&YD.graves[h.i].state==='buried')yMsg('Double-click the dirt in front of the stone to dig.',2.4);
@@ -88,12 +90,12 @@ function yardKey(c){if(YD.ask){if(c==='Escape'||c==='Backspace'){YD.ask=null;ret
   if(YD.view===1){if(typeof altarKey==='function')altarKey(c);return;}
   if(c==='Escape'||c==='Backspace'){yardClose();return;}
   if(c==='KeyE'||c==='PageDown'){yardSide(1);return;}
-  const list=YD.graves.filter(g=>g.z).map(g=>g.i);if(!list.length){if(c==='ArrowRight'||c==='KeyD')yardSide(1);return;}
+  const list=YD.graves.filter(g=>g.z||g.mate).map(g=>g.i);if(!list.length){if(c==='ArrowRight'||c==='KeyD')yardSide(1);return;}
   if(c==='ArrowLeft'||c==='KeyA'||c==='ArrowUp'||c==='KeyW'||c==='ArrowRight'||c==='KeyD'||c==='ArrowDown'||c==='KeyS'){
     const ord=list.slice().sort((a,b)=>YD.graves[b].row-YD.graves[a].row||YD.graves[a].x-YD.graves[b].x),k=ord.indexOf(YD.sel),d=c==='ArrowLeft'||c==='KeyA'||c==='ArrowUp'||c==='KeyW'?-1:1;
     if(d>0&&(c==='ArrowRight'||c==='KeyD')&&k===ord.length-1){yardSide(1);return;}   // past the last grave: walk over to the Parlor
     YD.sel=ord[(k<0?0:k+d+ord.length)%ord.length];YD.hover=YD.sel;sfx.blip&&sfx.blip();return;}
-  if((c==='Enter'||c==='Space'||c==='NumpadEnter')&&YD.sel>=0)yardDig(YD.sel);}
+  if((c==='Enter'||c==='Space'||c==='NumpadEnter')&&YD.sel>=0){const g=YD.graves[YD.sel];if(g.state==='buried')yardDig(YD.sel);else if(g.mate||g.hang)yMateTap(g);}}
 function yMsg(t,d){YD.msg={t,life:d||3.5,max:d||3.5};}
 
 // ----- signing: where a new zombie goes. Starts over the weakest starter of its kind when it's better and the bench has room
@@ -141,7 +143,7 @@ const Y_TIMES={claw:2.6,burst:1.7,topple:2.5,rise:3.0,gopher:2.9,coffin:2.9,cork
 // ----- each frame (called from the main loop while the Graveyard is open)
 function yardFrame(dt){if(!YD.on||mode!=='yard')return;YD.t+=dt;const cv=document.getElementById('yardCv');
   if(YD.pan!==YD.view){const d=YD.view-YD.pan,st=dt*2.4;YD.pan=Math.abs(d)<=st?YD.view:YD.pan+Math.sign(d)*st;}
-  yTick(dt);if(typeof altarTick==='function')altarTick(dt);
+  yTick(dt);if(typeof altarTick==='function')altarTick(dt);if((YD.musN=(YD.musN||0)+1)%30===1)yMusic();
   if(cv){const c=cv.getContext('2d'),e=yEase(YD.pan);try{
     if(YD.pan<1){c.setTransform(1,0,0,1,-e*YW,0);yDraw(c);}
     if(YD.pan>0&&typeof altarDraw==='function'){c.setTransform(1,0,0,1,(1-e)*YW,0);altarDraw(c);}
@@ -150,14 +152,17 @@ function yardFrame(dt){if(!YD.on||mode!=='yard')return;YD.t+=dt;const cv=documen
 function yardSide(v){if(YD.view===v)return;YD.view=v;YD.ask=null;YD.hover=-1;sfx.select&&sfx.select();if(sfx.noise)sfx.noise(0.6,'lowpass',500,0.25,1);if(v===1&&typeof altarEnter==='function')altarEnter();}
 function yTick(dt){const T=YD.t,S=YD.sc;
   if(YD.msg&&(YD.msg.life-=dt)<=0)YD.msg=null;
-  for(const g of YD.graves){if(g.shake>0)g.shake-=dt;if(g.state!=='dig'&&g.state!=='risen')continue;const k=T-g.t0,D=Y_TIMES[g.method];
+  for(const g of YD.graves){if(g.shake>0)g.shake-=dt;if(g.fid)yHangTick(g,dt);
+    if(g.mate&&!zFind(g.mate.id)){for(let n=0;n<14;n++)yPart(g.rig?g.rig.x:g.x,yFoot(g)-60*g.s,(Math.random()-0.5)*260,-Math.random()*240,0.6,'spark');g.mate=null;g.fid=null;g.rig=null;}   // let go: it's gone in a puff
+    if(g.state!=='dig'&&g.state!=='risen')continue;const k=T-g.t0,D=Y_TIMES[g.method];
     if(g.state==='dig'){yDigFx(g,k,dt);if(k>=D){g.state='risen';g.rt=T;yRisenVox(g);}}
     if(g.state==='risen'){const q=T-g.rt;
       if(q<1.6&&g.dance)g.dance.danceT=q;
       if(q>=1.6&&!g.bats){g.bats=yBatsMake(g);yS('swarm',0.65,{pan:(g.x/YW-0.5)*1.2,delay:0});}
       if(q>=2.3&&!g.dressed){g.dressed=true;yS('dress',0.6,{pan:(g.x/YW-0.5)*1.2});}
       if(q>=2.5&&!g.uni){g.uni=true;for(let n=0;n<26;n++)yPart(g.x,yFoot(g)-150*g.s,(Math.random()-0.5)*300,-Math.random()*260,0.6,'spark');}
-      if(q>=3.3&&!g.cheered){g.cheered=true;sfx.cheer&&sfx.cheer();yMsg(g.line,4.5);}}
+      if(q>=3.3&&!g.cheered){g.cheered=true;sfx.cheer&&sfx.cheer();yMsg(g.line,4.5);}
+      if(q>=6.5&&!g.hang)yHangRisen(g);}
     if(g.bats)yBatsTick(g,dt);}
   for(const p of YD.parts){if(p.k==='leaf'){p.vx=Math.sin(YD.t*3+p.r*7)*60;p.vy=Math.min(p.vy+90*dt,110);}else p.vy+=(p.k==='spark'?200:900)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}
   if(YD.pokes)YD.pokes=YD.pokes.filter(w=>YD.t-w.t0<1.3);YD.parts=YD.parts.filter(p=>p.life>0&&p.y<YH+40);
@@ -241,11 +246,17 @@ function yLoad(){if(yLoaded||typeof SND==='undefined'||typeof fetch!=='function'
       try{fetch('yard/'+file+'.mp3').then(r=>r&&r.ok?r.arrayBuffer():null).then(b=>{if(b){SND.raw[name]=b;decodeSnd(name);}}).catch(()=>{});}catch(e){}}}}
 function yS(g,vol,o){o=o||{};if(!sfx.ok||!sfx.ok()||typeof playS!=='function')return null;
   return playS('y_'+g,vol,o.rate==null?0.93+Math.random()*0.14:o.rate,o.delay||0,o.pan!=null?{pan:yClamp(o.pan,-1,1)}:null);}
+// the Graveyard's own song: Midnight in the Graveyard plays while you're here (at the music volume, and never with Music: Off),
+// and the track you picked comes back when you leave
+function yMusic(){if(typeof musicPlay!=='function'||typeof music==='undefined'||!AC)return;
+  const here=YD.on&&mode==='yard',on=!!(music.el&&music.el.src&&music.el.src.endsWith('music/yard.mp3'));
+  if(here){if(!sfx.ok||!sfx.ok()||!settings.sound||settings.music==='off')return;if(!on||music.el.paused)musicPlay();}
+  else if(on)musicPlay();}
 // the night itself: a breeze with crickets on a calm night, a moaning wind on a nasty one (a seamless loop, faded in and out)
 function yAmbUpdate(){if(!yAmb&&!(YD.on&&mode==='yard'))return;const want=YD.on&&mode==='yard'&&!!sfx.ok&&sfx.ok(),key=YD.sc&&YD.sc.g>0.55?'y_night_wild':'y_night_calm';
   if(yAmb&&(!want||yAmb.key!==key)){const a=yAmb;yAmb=null;try{a.g.gain.setTargetAtTime(0,AC.currentTime,0.3);a.s.stop(AC.currentTime+1.5);}catch(e){}}
   if(want&&!yAmb&&SND.buf[key]){try{const s=AC.createBufferSource();s.buffer=SND.buf[key];s.loop=true;const g=AC.createGain();g.gain.value=0.0001;
-    g.gain.setTargetAtTime(key==='y_night_wild'?0.3:0.24,AC.currentTime,1.2);s.connect(g);g.connect(master);s.start(0,Math.random()*8);yAmb={s,g,key};}catch(e){yAmb=null;}}}
+    g.gain.setTargetAtTime((key==='y_night_wild'?0.3:0.24)*(settings.music==='off'?1:0.7),AC.currentTime,1.2);s.connect(g);g.connect(master);s.start(0,Math.random()*8);yAmb={s,g,key};}catch(e){yAmb=null;}}}
 
 // ----- props you can tap: each answers with a sound from its own set and a word that pops up. '@' = one of the game's
 // own recorded sound sets (sounds/), the rest are the Graveyard's. [sound, word, playback rate]
@@ -299,6 +310,66 @@ function yPokes(c){if(!YD.pokes||!YD.pokes.length)return;c.save();c.textAlign='c
     c.save();c.translate(w.x,w.y-q*60);c.rotate(w.tilt);c.scale(sc,sc);c.globalAlpha=a;c.font='34px Bangers, Arial';c.lineWidth=7;c.strokeStyle='#10180b';c.strokeText(w.w,0,0);c.fillStyle='#f4ffd8';c.fillText(w.w,0,0);c.restore();}
   c.restore();}
 
+// ----- the team hangs out. Your signed zombies loaf at the graves that have no corpse this week (each stone carries the name of
+// the zombie lounging at it): sitting on the dirt, lounging back with hands behind the head, leaning on the stone or perched on top
+// of it, now and then stretching, waving, scratching or nodding along to the music. Tap one and it answers. A zombie you just dug
+// up settles in at its open hole once it has cheered: soaking waist-deep in it like a hot tub, sprawled on the dirt pile, or leaning
+// on its stone if the stone is still standing.
+const Y_HANG=['sit','lounge','lean','perch','stand'];
+const Y_FIDGET=['stretch','wave','scratch','nod','nod','wave'];
+const Y_MATE_SAY=[['brains','BRAAAINS?'],['groan','5 MORE MINUTES'],['y:burp','*BURP*'],['snarl','RAWR!'],['groan','I WAS NAPPING'],
+  ['cheer','GO TEAM!'],['y:boo','BOO!'],['grunt','WHAT?'],['brains','SNACK TIME?'],['snarl','HUDDLE UP!'],['groan','NICE NIGHT'],['y:burp','PARDON ME']];
+function yardMates(){const u=userTeam(),pool=[...u.bench,...u.squad].filter(Boolean),r=yRng(CAREER.season*313+CAREER.week*71+5);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  const poses=Y_HANG.slice();for(let i=poses.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[poses[i],poses[j]]=[poses[j],poses[i]];}
+  let k=0;for(const g of YD.graves){if(g.z)continue;const z=pool[k];if(!z)break;g.mate=z;
+    let p=poses[k%poses.length];if(p==='perch'&&g.st.type!=='slab'&&g.st.type!=='round')p=g.row===2?'sit':'lounge';
+    g.hang=p;g.face=g.x<YW/2?1:-1;g.fid={next:1.5+r()*5,kind:null,t0:-9};g.react=null;k++;}}
+// a just-signed zombie picks where to loaf, once its celebration is over
+function yHangRisen(g){const can=['tub','pile'];if(g.method!=='topple')can.push('lean','lean');
+  g.hang=can[Math.floor(Math.random()*can.length)];g.face=g.x<YW/2?1:-1;g.fid={next:2+Math.random()*3,kind:null,t0:-9};g.react=null;
+  const pan=(g.x/YW-0.5)*1.2;yS('dirt',0.35,{pan});for(let n=0;n<10;n++)yPart(g.x+(Math.random()-0.5)*80*g.s,yFoot(g)-4*g.s,(Math.random()-0.5)*220*g.s,-Math.random()*200*g.s,0.7);}
+function yHangTick(g,dt){const T=YD.t,F=g.fid;if(!F)return;
+  if(F.kind&&T-F.t0>(F.kind==='nod'?2.6:1.5))F.kind=null;
+  if(!F.kind&&(F.next-=dt)<=0){F.kind=Y_FIDGET[Math.floor(Math.random()*Y_FIDGET.length)];F.t0=T;F.next=3+Math.random()*4.5;}
+  if(g.react&&T-g.react.t0>1.4)g.react=null;}
+// tap a loafing zombie: it hops up and says something (a word and a sound from its own shuffled set)
+function yMateTap(g){const z=g.mate||g.z;if(!z)return;if(typeof audioInit==='function')audioInit();
+  const pick=Y_MATE_SAY[typeof bagPick==='function'?bagPick('yMate',Y_MATE_SAY.length):Math.floor(Math.random()*Y_MATE_SAY.length)],pan=(g.x/YW-0.5)*1.2,snd=pick[0];
+  g.react={t0:YD.t,act:Math.random()<0.5?'jump':'cheer'};if(g.fid)g.fid.kind=null;
+  if(snd==='brains'){if(sfx.brains)sfx.brains();}else if(snd==='cheer'){if(sfx.cheer)sfx.cheer();}else if(snd.startsWith('y:'))yS(snd.slice(2),0.6,{pan});
+  else yVox(snd,0.55,0.8+Math.random()*0.3,0,{pan});
+  const R=g.rig||{x:g.x,y:yFoot(g),h:200*g.s};YD.pokes.push({x:yClamp(R.x,90,YW-90),y:Math.max(150,R.y-R.h-20*g.s),w:pick[1],t0:YD.t,tilt:(Math.random()-0.5)*0.25});}
+// where and how a loafing zombie is drawn: returns the drawZombie options, its foot point and how tall it stands (for taps)
+function yHangRig(g,z,T){const s=g.s,sz=250*s,k=sz/100,B=ZBODY[KINDS[z.kind].body]||ZBODY.qb,L=B.leg,fy=yFoot(g),f=g.face||1,ws=s*g.st.wscale,ph=(z.id?String(z.id).length:3)+g.i*1.7;
+  const o={pose:'dance',view:'side',flip:f<0,dj:{sq:2.5,la:[0.5,0.6],ra:[0.6,0.6]}},R={o,x:g.x,y:fy,h:sz*0.62,clip:null};
+  const ty=g.st.type,hw=(z.frail&&g.mate?10:ty==='slab'?72:ty==='round'?62:ty==='pointed'?58:ty==='obelisk'?32:16)*ws;   // half the stone's width at shoulder height
+  const P=g.hang;
+  if(P==='sit'){R.x=g.x+f*6*s;R.y=fy-12*s;o.dj={sq:2.5,tilt:0.18,lf:[L*0.62,-9],rf:[L*0.7,-9],la:[0.95,0.55],ra:[1.05,0.45]};}
+  else if(P==='lounge'){R.x=g.x-f*14*s;R.y=fy-10*s;const b=Math.sin(T*1.1+ph)*0.03;o.dj={sq:2.5,tilt:-0.5+b,lf:[L*1.0,0],rf:[L*0.92,6],la:[2.75,2.35],ra:[2.85,2.25]};R.h=sz*0.5;}
+  else if(P==='perch'){const top=(g.st.type==='slab'?162:198)*ws,sw=Math.sin(T*2.4+ph);R.x=g.x;R.y=g.y-top;o.dj={sq:2.5,tilt:0.08,lf:[L*0.3+sw*5,-L*0.82],rf:[L*0.42-sw*5,-L*0.78],la:[0.6,0.5],ra:[0.75,0.4]};R.h=sz*0.6;}
+  else if(P==='lean'){const tap=Math.max(0,Math.sin(T*6+ph))*(Math.sin(T*0.7+ph)>0.3?4:0);R.x=g.x+f*(hw+5*k);R.y=fy-4*s;o.dj={sq:0.15,tilt:-0.2,hx:-3,lf:[10,0],rf:[16,tap],la:[1.0,2.1],ra:[1.15,1.95]};R.h=sz*0.95;}
+  else if(P==='stand'){o.view='front';o.flip=false;R.x=g.x+f*12*s;R.y=fy+4*s;const sw=Math.sin(T*1.4+ph)*0.05;o.dj={sq:0.05,tilt:sw,la:[0.75,-1.9],ra:[0.75,-1.9]};R.h=sz*0.95;}
+  else if(P==='tub'){o.view='front';o.flip=false;R.x=g.x;R.y=fy+sz*0.5;const b=Math.sin(T*1.6+ph)*2;o.dj={sq:0,tilt:Math.sin(T*0.9+ph)*0.06,la:[1.7,-0.5],ra:[1.7,-0.5],air:b};R.clip=fy+3*s;R.h=sz*0.95;}
+  else if(P==='pile'){R.x=g.x+f*96*s;R.y=fy-14*s;o.dj={sq:2.5,tilt:-0.55,lf:[L*0.95,-6],rf:[L*0.75,-12],la:[3.5,0.5],ra:[1.2,0.3]};R.h=sz*0.55;}
+  // a fidget now and then, or the answer to a tap
+  const F=g.fid,q=F&&F.kind?T-F.t0:0,e=q>0?Math.sin(Math.min(1,q/1.5)*Math.PI):0,dj=o.dj;
+  if(F&&F.kind==='stretch'){dj.la=[yLerp(dj.la[0],3.0,e),yLerp(dj.la[1],0.15,e)];dj.ra=[yLerp(dj.ra[0],3.0,e),yLerp(dj.ra[1],0.15,e)];dj.tilt=(dj.tilt||0)-0.12*e;}
+  else if(F&&F.kind==='wave'){dj.ra=[yLerp(dj.ra[0],2.6,e),0.6+Math.sin(q*14)*0.5*e];}
+  else if(F&&F.kind==='scratch'){dj.ra=[yLerp(dj.ra[0],2.7,e),yLerp(dj.ra[1],2.3,e)+Math.sin(q*30)*0.12*e];}
+  else if(F&&F.kind==='nod'){dj.tilt=(dj.tilt||0)+Math.sin(q*Math.PI*2*1.6)*0.07;}   // nodding along to the graveyard song (96 beats a minute)
+  if(g.react){const r=T-g.react.t0,a=Math.sin(Math.min(1,r/1.4)*Math.PI);
+    o.view='front';o.flip=false;if(P!=='tub'&&P!=='perch'&&P!=='pile')R.y=fy+2*s;   // it hops up where it was loafing
+    const up=g.react.act==='jump'?Math.abs(Math.sin(r*Math.PI*2.2))*30*(1-r/1.4):0,pu=Math.sin(r*16);
+    o.dj={sq:up?0.25:0.05,air:up,la:[2.9+pu*0.15*a,0.2],ra:[2.9-pu*0.15*a,0.2],lf:[-3,up?6:0],rf:[3,up?6:0]};
+    if(P==='tub')o.dj.air=(up||0)+8*a;R.h=sz*0.95;}
+  return R;}
+function yHangDraw(c,g,z,T){const R=yHangRig(g,z,T),s=g.s,sz=250*s,lm={la:1,ra:1,ll:1,rl:1,head:1};if(z.hurt)for(const k of PARTS)if(z.hurt[k])lm[k]=0;
+  const o=Object.assign({look:z.look,team:yUniform(),body:KINDS[z.kind].body,phase:T*6,speed:0,limbs:lm,num:z.num,t:T,seed:parseInt(String(z.id).replace(/\D/g,''))||1,ball:false,noHelmet:true,noShadow:g.hang!=='stand'&&!g.react},R.o);
+  c.save();if(R.clip!=null){c.beginPath();c.rect(0,0,YW,R.clip);c.clip();}drawZombie(c,R.x,R.y,sz,o);c.restore();
+  g.rig=R.clip!=null?{x:R.x,y:R.clip,h:R.h-(R.y-R.clip)}:{x:R.x,y:R.y,h:R.h};}   // what a tap can hit: only the part above the ground
+function yHitMate(g,x,y){const R=g.rig;if(!R||!(g.mate||(g.z&&g.state==='risen'&&g.hang)))return false;const w=250*g.s*0.3;return Math.abs(x-R.x)<w&&y<R.y+8*g.s&&y>R.y-R.h;}
+
 // ----- drawing
 function yDraw(c){const S=YD.sc,T=YD.t;c.save();
   if(!YD.bg){YD.bg=yBackground();}
@@ -317,7 +388,7 @@ function yDraw(c){const S=YD.sc,T=YD.t;c.save();
   for(const g of YD.graves)if(g.bats&&!g.bats.done)for(const b of g.bats.list)yBat(c,b.x,b.y,b.ph,(20+b.h*10)*Math.max(0.6,g.s));
   for(const e of YD.ev)if(e.n==='lightning'||e.n==='fog')yEv(c,e,T);
   ySign(c,Y_SIDE,'THE PARLOR',1,T);yVignette(c);yHUD(c,T);
-  const hv=YD.hover>=0?YD.hover:YD.sel;if(hv>=0&&!YD.ask&&YD.pan===0){const g=YD.graves[hv];if(g&&g.z)yCard(c,g);}
+  const hv=YD.hover>=0?YD.hover:YD.sel;if(hv>=0&&!YD.ask&&YD.pan===0){const g=YD.graves[hv];if(g&&(g.z||g.mate))yCard(c,g);}
   c.restore();}
 // a wooden signpost to the other side of the graveyard (dir 1 points right, -1 left)
 const Y_SIDE={x:612,y:940,w:102,h:120};
@@ -390,19 +461,21 @@ function yVignette(c){const gr=c.createRadialGradient(YW/2,YH*0.55,YH*0.35,YW/2,
 function yGrave(c,g,T){const S=g.st,s=g.s,fy=yFoot(g),R=g.state==='dig'?yRiseOf(g,T-g.t0):g.state==='risen'?{up:1,dx:0,air:0,view:'front',hole:1,stone:g.method==='topple'?1.42:0,lid:g.method==='coffin'?1:-1}:{up:0,hole:0,stone:0,lid:-1};
   const shake=g.shake>0?Math.sin(T*70)*4*s:0,dug=g.state==='dig'||g.state==='risen',sel=g.z&&g.state==='buried'&&(YD.hover>=0?YD.hover===g.i:YD.sel===g.i);
   yStone(c,g,R.stone+(shake?shake*0.004:0),sel);
-  if(g.z&&g.state==='buried'){const St=g.st;c.save();c.translate(g.x+shake,g.y);c.rotate(St.tilt);c.scale(s*St.wscale,s*St.wscale);yAdorn(c,g,T,'stone');c.restore();}
+  if((g.z&&g.state==='buried')||g.mate){const St=g.st;c.save();c.translate(g.x+shake,g.y);c.rotate(St.tilt);c.scale(s*St.wscale,s*St.wscale);yAdorn(c,g,T,'stone');c.restore();}
   // the mound, then the hole it becomes
   c.save();c.translate(g.x+shake,fy);
   {const h=R.hole||0;
     c.fillStyle='#2a1b10';if(h>0){c.beginPath();c.ellipse(0,0,74*s*Math.min(1,h*1.3),22*s*Math.min(1,h*1.3),0,0,7);c.fill();}
     if(h<1){c.fillStyle=g.state==='old'?'#3a3022':'#4a3320';c.beginPath();c.ellipse(0,-4*s*(1-h),88*s*(1-h*0.6),(g.state==='old'?16:30)*s*(1-h*0.7),0,Math.PI,0);c.ellipse(0,0,88*s*(1-h*0.6),10*s,0,0,Math.PI);c.fill();
       c.fillStyle='#5d4229';c.beginPath();c.ellipse(-10*s,-14*s*(1-h),50*s*(1-h),9*s*(1-h),0,0,7);c.fill();
-      if(g.z&&g.state==='buried'&&h===0)yAdorn(c,g,T,'mound');}
+      if(((g.z&&g.state==='buried')||g.mate)&&h===0)yAdorn(c,g,T,'mound');}
     if(dug){c.fillStyle='#55391f';for(const d of [-1,1]){c.beginPath();c.ellipse(d*96*s,-2*s,34*s,14*s,0,Math.PI,0);c.fill();}}
     if(R.lid>=0){c.save();c.translate(-70*s,-2*s);c.rotate(-yEase(R.lid)*1.15);c.fillStyle='#5a3b22';c.strokeStyle='#2a180c';c.lineWidth=3*s;
       c.beginPath();c.moveTo(0,0);c.lineTo(140*s,0);c.lineTo(130*s,-22*s);c.lineTo(10*s,-22*s);c.closePath();c.fill();c.stroke();c.strokeStyle='#c9b98f';c.beginPath();c.moveTo(60*s,-11*s);c.lineTo(80*s,-11*s);c.moveTo(70*s,-18*s);c.lineTo(70*s,-4*s);c.stroke();c.restore();}}
   c.restore();
+  if(g.mate&&!g.z){yHangDraw(c,g,g.mate,T);return;}
   if(!g.z||!dug)return;
+  if(g.state==='risen'&&g.hang){yHangDraw(c,g,g.z,T);return;}
   // the zombie: clipped at the ground while it digs out
   const z=g.z,sz=250*s,lm={la:1,ra:1,ll:1,rl:1,head:1};if(z.hurt)for(const k of PARTS)if(z.hurt[k])lm[k]=0;
   const o={look:z.look,team:g.uni?yUniform():Y_BURIAL,body:KINDS[z.kind].body,view:R.view||'front',flip:!!R.flip,phase:T*6,speed:0,limbs:lm,pose:'stand',num:g.uni?z.num:'',t:T,seed:parseInt(String(z.id).replace(/\D/g,''))||1,ball:false,noHelmet:!g.uni,noShadow:g.state==='dig'};
@@ -458,7 +531,7 @@ function yStoneSpots(type,frail){if(frail)return {top:[0,-200,10],ledge:[[-44,-1
     obelisk:{top:[0,-62,0],ledge:[[-50,-62],[50,-62]],hang:[[-66,-62],[66,-62]],drape:[-24,-200,24,-200]},
     cross:{top:[0,-212,10],ledge:[[-50,-64],[50,-64]],hang:[[-50,-160],[50,-160]],drape:[-44,-170,44,-170]},
     celtic:{top:[0,-212,10],ledge:[[-50,-64],[50,-64]],hang:[[-50,-160],[50,-160]],drape:[-44,-170,44,-170]}}[type]||{top:[0,-160,20],ledge:[[-40,-160],[40,-160]],hang:[[-60,-150],[60,-150]],drape:[-50,-160,50,-160]};}
-function yAdorn(c,g,T,part){const z=g.z,L=yAdornLevel(z);if(!L)return;const seed=(parseInt(String(z.id).replace(/\D/g,''))||7)*7919,r=yRng(seed),
+function yAdorn(c,g,T,part){const z=g.z||g.mate,L=yAdornLevel(z);if(!L)return;const seed=(parseInt(String(z.id).replace(/\D/g,''))||7)*7919,r=yRng(seed),
     pal=[0,1,2].map(()=>Y_FLOWER[Math.floor(r()*Y_FLOWER.length)]),side=r()<0.5?-1:1,cand=['#d22b2b','#e8e0c8','#7a3fbf','#2f6bd1'][Math.floor(r()*4)];
   if(part==='stone'){const P=yStoneSpots(g.st.type,!!z.frail);
     if(L>=5)for(const [hx,hy] of P.hang)for(let i=0;i<3;i++)yFlower(c,hx+(hx<0?-3:3)+i*(hx<0?-2:2),hy+i*9,6.5,pal[(i+1)%3],0,26+i*8,(hx<0?-1:1)*(2.3+i*0.22),T);   // droopy blooms hanging down the sides
@@ -477,7 +550,7 @@ function yAdorn(c,g,T,part){const z=g.z,L=yAdornLevel(z);if(!L)return;const seed
   const n=L>=6?9:L>=3?6:4,cx=L>=5?side*18:side*-14;
   for(let i=0;i<n;i++)yFlower(c,cx+(i-(n-1)/2)*5,my+6,6.5,pal[i%3],(i-(n-1)/2)*0.22,20+((i*7)%3)*6,0,T);
   c.restore();}
-function yStone(c,g,fall,sel){const S=g.st,s=g.s*S.wscale,frail=g.z&&g.z.frail;c.save();c.translate(g.x+(fall>0.05?fall*40*g.s:0),g.y);c.rotate(S.tilt*(1-Math.min(1,fall/1.42))+fall);c.scale(s,s);
+function yStone(c,g,fall,sel){const S=g.st,s=g.s*S.wscale,Z=g.z||g.mate,frail=Z&&Z.frail;c.save();c.translate(g.x+(fall>0.05?fall*40*g.s:0),g.y);c.rotate(S.tilt*(1-Math.min(1,fall/1.42))+fall);c.scale(s,s);
   const col=frail?'#6b4a2c':S.col,dk=yMix(col,'#000000',0.45),hi=yMix(col,'#ffffff',0.25);c.lineJoin='round';
   const path=()=>{c.beginPath();const T=S.type;
     if(frail){c.rect(-8,-200,16,200);c.rect(-62,-158,124,34);return 'wood';}
@@ -495,7 +568,7 @@ function yStone(c,g,fall,sel){const S=g.st,s=g.s*S.wscale,frail=g.z&&g.z.frail;c
   if(frail){c.strokeStyle='rgba(0,0,0,0.35)';c.lineWidth=2;for(let i=0;i<4;i++){c.beginPath();c.moveTo(-60,-150+i*7);c.lineTo(60,-152+i*7);c.stroke();}}
   c.restore();
   // the name, etched (or painted on the Z-team's wooden cross)
-  const z=g.z,name=z?z.name:['R.I.P.','HERE LIES BOB','REST IN PIECES','GONE FISHIN','BACK SOON','DO NOT DISTURB','OOPS','WENT TO GET MILK'][g.i];
+  const z=g.z||g.mate,name=z?z.name:['R.I.P.','HERE LIES BOB','REST IN PIECES','GONE FISHIN','BACK SOON','DO NOT DISTURB','OOPS','WENT TO GET MILK'][g.i];
   const plaque=T==='obelisk'||T==='cross'||T==='celtic';c.textAlign='center';c.textBaseline='middle';
   const ny=frail?-141:plaque?-34:-112,maxW=frail?112:plaque?120:104;
   const words=String(name).toUpperCase().split(' ');let lines=[words.join(' ')];
@@ -511,14 +584,14 @@ function yStone(c,g,fall,sel){const S=g.st,s=g.s*S.wscale,frail=g.z&&g.z.frail;c
 // the card that shows when you hover (or tap) a grave
 function ySkull(c,x,y,r,on){c.fillStyle=on?'#24180c':'rgba(60,40,20,0.2)';c.beginPath();c.arc(x,y-r*0.15,r,0,7);c.fill();c.fillRect(x-r*0.55,y+r*0.5,r*1.1,r*0.6);
   c.fillStyle='#e9ddb9';c.beginPath();c.arc(x-r*0.38,y-r*0.15,r*0.28,0,7);c.arc(x+r*0.38,y-r*0.15,r*0.28,0,7);c.fill();c.fillRect(x-r*0.08,y+r*0.25,r*0.16,r*0.25);}
-function yCard(c,g){const z=g.z,risen=g.state!=='buried',W=300,keys=zKeys(z),H=risen?184:206+keys.length*24,s=g.s;
+function yCard(c,g){const z=g.z||g.mate,risen=g.state!=='buried',W=300,keys=zKeys(z),H=risen?184:206+keys.length*24,s=g.s;
   let x=yClamp(g.x-W/2,10,YW-W-10),y=Math.max(150,Y_HZ-H-6);   // the card sits in the sky band, so it never hides a grave
   c.save();c.fillStyle='rgba(0,0,0,0.45)';c.fillRect(x+6,y+8,W,H);c.fillStyle='#e9ddb9';c.strokeStyle='#3a2a18';c.lineWidth=4;c.beginPath();c.rect(x,y,W,H);c.fill();c.stroke();
   c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#24180c';yFitFont(c,z.name.toUpperCase(),x+14,y+36,W-28,30,'Bangers, Arial');
   c.font='bold 14px Arial';c.fillStyle='#5a4128';c.fillText(z.frail?'Z-team walk-on · '+KINDS[z.kind].name:`${KINDS[z.kind].name} · ${KINDS[z.kind].plays}`,x+14,y+57);
   c.fillStyle='#2f5d1c';c.fillRect(x+14,y+68,96,42);c.fillStyle='#e8ffd0';c.font='13px Bangers, Arial';c.fillText('POWER',x+22,y+84);c.font='26px Bangers, Arial';c.fillText(String(zPower(z)),x+22,y+106);
   if(risen){const f=zFind(z.id);c.fillStyle='#24180c';c.font='bold 16px Arial';c.fillText(`#${z.num} · ${f&&f.where==='squad'?'starts at '+POS[f.i].split(' ')[0]:'on the bench'}`,x+122,y+95);
-    c.font='italic 15px Georgia, serif';c.fillStyle='#5a4128';yFitText(c,`"${(z.look&&z.look.quip)||'Brains.'}"`,x+14,y+140,W-28);c.font='bold 13px Arial';yFitText(c,'Signed. Set the lineup in Roster & Training.',x+14,y+166,W-28);c.restore();return;}
+    c.font='italic 15px Georgia, serif';c.fillStyle='#5a4128';yFitText(c,`"${(z.look&&z.look.quip)||'Brains.'}"`,x+14,y+140,W-28);c.font='bold 13px Arial';yFitText(c,g.mate||g.hang?'Tap them to say hi!':'Signed. Set the lineup in Roster & Training.',x+14,y+166,W-28);c.restore();return;}
   // the price is what digging this zombie up costs (its base price plus the skulls it already has); say so in words
   const price=zValue(z),broke=CAREER.bones<price;c.font='bold 11px Arial';c.fillStyle='#5a4128';c.fillText('COST TO DIG UP',x+122,y+79);
   c.font='bold 19px Arial';c.fillStyle=broke?'#a8261a':'#24180c';c.fillText(`${price} Bones`,x+122,y+98);
