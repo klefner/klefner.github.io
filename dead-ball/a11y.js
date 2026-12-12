@@ -370,7 +370,7 @@ function tipShow(){const it=TT.list[TT.i];if(!it)return tipClose();const t=typeo
   const B=el('a11yTip');B.querySelector('.tt').textContent=t;B.querySelector('.tc').textContent=(TO.on?'Timeout'+(TT.list.length>1?' · ':''):'')+(TT.list.length>1?`${TT.i+1} of ${TT.list.length}`:'');
   el('a11yPrev').classList.toggle('off',TT.i===0);el('a11yNext').classList.toggle('off',TT.i>=TT.list.length-1);
   el('a11yPrev').style.display=el('a11yNext').style.display=TT.list.length>1?'':'none';
-  B.style.display='block';B.style.opacity='1';TT.life=clampN(4+t.split(/\s+/).length*0.35,8,14);if(TT.all)TT.life+=2;if(TO.on)TT.life+=3;TT.at=null;tipPlace(true);}
+  B.style.display='block';B.style.opacity='0';B.style.visibility='hidden';TT.reveal=2;TT.life=clampN(4+t.split(/\s+/).length*0.35,8,14);if(TT.all)TT.life+=2;if(TO.on)TT.life+=3;TT.at=null;tipPlace(true);}
 function tipClose(){TT.open=false;TT.list=[];toEnd();el('a11yTip').style.display='none';el('a11yRing').style.display='none';}
 function tipStep(d){if(!TT.open)return;const j=TT.i+d;if(j<0||j>=TT.list.length){if(d>0)tipClose();return;}TT.i=j;sfx.blip&&sfx.blip();tipShow();}
 function tipPlace(force){if(!TT.open)return;const r=tipRect();if(!r){tipClose();return;}
@@ -399,6 +399,7 @@ function tipFrame(dt){const k=scrKey();
   if(TT.open){if(k==='field'&&!TO.on){tipClose();return;}
     if(!TT.hover)TT.life-=dt;const B=el('a11yTip');
     if(TT.life<=0){if(!TT.fading){TT.fading=true;B.style.opacity='0';}if(TT.life<-0.55)tipClose();}
+    else if(TT.reveal>0){if(--TT.reveal===0){B.style.transition='none';tipPlace(true);void B.offsetWidth;B.style.transition='';B.style.visibility='';B.style.opacity='1';}}   // place it again once the screen has settled, then show it, so it never slides in over something
     else{if(TT.fading){TT.fading=false;B.style.opacity='1';}tipPlace();}}
   TT.availT-=dt;if(TT.availT<=0){TT.availT=0.5;TT.avail=settings.tooltips?tipsHere().length:0;}}
 el('a11yTip').addEventListener('pointerenter',()=>{TT.hover=true;TT.life=Math.max(TT.life,2);});
