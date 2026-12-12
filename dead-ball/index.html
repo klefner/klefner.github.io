@@ -116,6 +116,11 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 #benchNote{font:22px 'Roboto Condensed',Arial;color:#dbe6cf;margin:-4px 0 10px;text-align:center;max-width:600px}
 #keysNote{font:22px 'Roboto Condensed',Arial;color:#dbe6cf;margin:-4px 0 10px;text-align:center;max-width:600px}
 .big{font-family:'Creepster';font-size:72px;text-align:center;color:#9dff57;text-shadow:0 4px 0 #2b5a12,0 8px 20px #000;margin-bottom:6px}
+#toHead{display:flex;align-items:center;gap:18px;margin-bottom:4px}#toHead .big{margin-bottom:0}
+#toRef{width:104px;height:128px;animation:toBob 1.1s ease-in-out infinite;transform-origin:50% 100%}#toRef.off{display:none}
+@keyframes toBob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
+#toWho{font-family:'Bangers',sans-serif;font-size:30px;letter-spacing:1px;color:#ffd84a;text-align:center;text-shadow:0 3px 0 #000}
+#toGag{font-size:22px;color:#cfe3bd;text-align:center;max-width:560px;margin:4px 0 14px;font-style:italic;text-shadow:0 2px 0 #000}
 .sub2{font-size:24px;color:#dbe6cf;margin-bottom:16px;text-align:center;max-width:600px;line-height:1.4}
 .score{font-family:'Bangers';font-size:44px;letter-spacing:2px;margin-bottom:6px;text-align:center;white-space:nowrap}
 .stats{font-size:22px;color:#cbd8bd;margin-bottom:16px;text-align:center;line-height:1.5}
@@ -317,7 +322,8 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 </div>
 
 <div id="pause" class="overlay dim">
-  <div class="big" id="pauseTitle">PAUSED</div>
+  <div id="toHead"><svg id="toRef" viewBox="0 0 104 128" aria-hidden="true"><defs><pattern id="toStr" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#f2f2ea"/><rect width="6" height="10" fill="#151515"/></pattern></defs><rect x="47" y="2" width="11" height="40" rx="5" fill="#8dab78" stroke="#1d2b14" stroke-width="2"/><rect x="22" y="0" width="60" height="12" rx="6" fill="#8dab78" stroke="#1d2b14" stroke-width="2"/><circle cx="78" cy="5" r="2" fill="#5d7a4c"/><path d="M58 30 L74 52" stroke="url(#toStr)" stroke-width="12" stroke-linecap="round"/><path d="M47 34 L30 52" stroke="url(#toStr)" stroke-width="12" stroke-linecap="round"/><ellipse cx="52" cy="62" rx="17" ry="16" fill="#9dbb84" stroke="#1d2b14" stroke-width="2"/><path d="M42 57 l6 6 m0 -6 l-6 6" stroke="#1d2b14" stroke-width="2.5"/><circle cx="60" cy="60" r="4" fill="#fff"/><circle cx="61" cy="61" r="2" fill="#000"/><rect x="47" y="68" width="10" height="5" rx="2" fill="#111"/><path d="M57 70 l6 4" stroke="#222" stroke-width="1.5"/><circle cx="64" cy="75" r="2.5" fill="#c9c9c9"/><path d="M32 80 Q52 74 72 80 L76 126 L28 126 Z" fill="url(#toStr)" stroke="#1d2b14" stroke-width="2"/><path d="M45 79 L52 92 L59 79" fill="#151515"/></svg><div class="big" id="pauseTitle">TIMEOUT!</div></div>
+  <div id="toWho"></div><div id="toGag"></div>
   <div id="pauseMenu" class="menu"></div>
   <div class="ver"></div>
 </div>
@@ -338,9 +344,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.14"></script>
+<script src="models.js?v=0.14.15"></script>
 <script>
-const VERSION='0.14.14';
+const VERSION='0.14.15';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -418,7 +424,7 @@ const TRICK_PLAYS={
 const SVG_DEFS='<defs><marker id="a" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#9dff57"/></marker><marker id="b" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#ff7a5a"/></marker></defs>';
 const LINES={
   arm:['{n} is now short one arm.','That arm just landed in the third row!',"{n} won't be waving to the crowd anymore.",'Arm off! {n} keeps going anyway.'],
-  leg:['{n} is hopping mad. Literally.','Leg off! {n} keeps shambling.',"That's gonna slow {n} down.",'There goes a leg!'],
+  leg:['{n} is hopping mad. Literally.','Leg off! {n} keeps shambling.','There goes a leg!'],
   head:["HEADS UP! {n}'s head is off the field!","{n} has lost his head. He's done for the drive.",'{n} is headless. The trainer is chasing the head.'],
   burst:['BRAIN EATEN! The {t} lose it to a hungry defense!','Third bite! The {t} just watched their brain get eaten. Turnover!','CHOMP! That brain is lunch. The {t} turn it over!'],
   fresh:['Big gain! That bite heals right up!','Fifteen yards and the brain grows back. Lovely.','Healed! One less bite on that brain!'],
@@ -467,7 +473,7 @@ function fit(){const vw=innerWidth,vh=innerHeight;
   const k=Math.min(vw/W,vh/H);FK=k;
   wrap.style.transform=`translate(-50%,-50%) scale(${k})`;
   const r=Math.min(2,Math.max(1,(window.devicePixelRatio||1)*k));
-  try{const side=TOUCH&&vw>vh*1.05;$('rotate').classList.toggle('on',side);if(side&&G&&['playcall','presnap','live','dead'].includes(mode))pauseGame();}catch(e){}if(Math.abs(r-DPR)>0.01||cv.width!==Math.round(W*r)){DPR=r;cv.width=Math.round(W*r);cv.height=Math.round(H*r);}if(window.A11Y)A11Y.fit();}
+  try{const side=TOUCH&&vw>vh*1.05;$('rotate').classList.toggle('on',side);if(side&&G&&['playcall','presnap','live','dead'].includes(mode))pauseGame(true);}catch(e){}if(Math.abs(r-DPR)>0.01||cv.width!==Math.round(W*r)){DPR=r;cv.width=Math.round(W*r);cv.height=Math.round(H*r);}if(window.A11Y)A11Y.fit();}
 
 
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,150));fit();
@@ -639,7 +645,7 @@ addEventListener('keydown',e=>{audioInit();const c=e.code;
 addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter'||e.code==='NumpadEnter')HOLD.key=false;const g=gameCode(e.code);if(g)keys[g]=false;keys[e.code]=false;});
 addEventListener('mousedown',()=>audioInit());
 for(const ev of ['click','pointerup','touchend'])addEventListener(ev,()=>audioInit(),{passive:true,capture:true});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(mode==='live'||mode==='presnap')pauseGame();});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(mode==='live'||mode==='presnap')pauseGame(true);});
 
 // ===== keyboard keys: every action can be moved to any key; saved with the other settings =====
 // The game itself always reads one fixed code per action (canon). A pressed key is translated to that code here,
@@ -769,7 +775,7 @@ rebuildKeyMap();
   setTimeout(spawn,900);})();
 // ===== menus =====
 // ===== live announcer: spoken play-by-play + color commentary =====
-// Every call gets a priority. A more important call cuts off a less important one; lines that wait too long are dropped,
+// Every call gets a priority (1 routine .. 4 important, 5 peak). Lines take turns; lines that wait too long are dropped,
 // so the voice is always talking about what is happening now.
 function annQuipStop(){if(ANN.quipSrc){try{ANN.quipSrc.stop();}catch(e){}ANN.quipSrc=null;}ANN.busyUntil=0;}
 const ANN={busyUntil:0,quipSrc:null,ok:true,q:[],cur:null,bags:{},idx:null,buf:null,loading:false,status:'loading',pct:0,err:''};   // pre-recorded ghoul announcer: one pack of clips, sliced and decoded on demand
@@ -786,31 +792,64 @@ function annLoad(){if(ANN.loading||ANN.idx)return;ANN.loading=true;ANN.status='l
 function annLoadBin(){if(ANN.getBin)ANN.getBin();}
 function annUnlock(){if(!ANN.idx&&!ANN.loading)annLoad();}
 function annOn(){if(AC&&AC.state!=='running')try{AC.resume();}catch(e){}return ANN.idx&&settings.sound&&settings.ann!==false&&AC;}
-function annCut(){const c=ANN.cur;ANN.cur=null;if(c&&c.src){try{c.g.gain.setTargetAtTime(0,AC.currentTime,0.02);c.src.stop(AC.currentTime+0.08);}catch(e){}}}
-function annStop(){ANN.q=[];annCut();}
-// A quieter announcer: about a third of the routine calls go unspoken (the ticker still shows them), calls go stale fast
-// so the voice never talks about a play that's already over, and big moments (pri 3 and up) always play.
+// The announcer has ONE voice. A line always finishes before the next one starts: lines that come in while he's talking
+// wait their turn and are dropped once they're stale. Only a peak moment (a touchdown, a long run, a turnover, a death)
+// may break in, the way a real announcer does, and even then the old line fades out first so two lines never sound at once.
+// Recorded announcer clips that aren't play-by-play (the ahem, the halftime quip) go through the same one voice (annClip).
+const ANN_PEAK=5;                                  // pri 5: peak moments, the only lines allowed to break in
+const ANN_TTL=[0,0.9,1.6,2.6,6,3];                 // how long a waiting line stays worth saying, by priority (seconds)
+function annFree(){return !ANN.cur&&!ANN.q.length&&now_s()>=ANN.busyUntil&&(!AC||AC.currentTime>=(ANN.freeAt||0));}
+function annCut(why){const c=ANN.cur;ANN.cur=null;if(!c||!c.src||!AC)return;
+  const t=AC.currentTime;c.src.onended=null;
+  const f=c.at!=null&&t-c.at<0.12?0.03:0.14;   // a line that has barely begun just drops, so no stray syllable
+  try{if(c.g){c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(0.0001,t+f);c.src.stop(t+f+0.01);ANN.freeAt=Math.max(ANN.freeAt||0,t+f+0.01);}
+    else{c.src.stop(t);ANN.freeAt=Math.max(ANN.freeAt||0,t+0.01);}}catch(e){}
+  if(window.__annLog)__annLog.push({ev:'cut',t,end:t+f+0.01,text:c.text,pri:c.pri,why:why||'stop',mode});}
+function annStop(){ANN.q=[];clearTimeout(ANN.wait);annCut();musicDuck(false);}
+// "Slow it down" is a replay line: it's said only while the Claw Cam is setting up its replay, never before or after.
+function annSlowOK(){return typeof mode!=='undefined'&&mode==='claw'&&!!CLAW.R&&CLAW.R.phase==='in';}
+function annAllowed(text){return !/slow it down/i.test(text)||annSlowOK();}
+// A quieter announcer: about a third of the routine calls go unspoken (the ticker still shows them). Big moments always play.
 const ANN_SKIP=0.33;
-function annSay(text,pri,voice){
+function annSay(text,pri,voice,o){
+  o=o||{};if(!annAllowed(text))return;
   if(!annOn()){if(window.A11Y&&settings.ann!==false&&(pri||2)>=2)A11Y.say(text,voice);return;}pri=pri||2;voice=voice||'pbp';const e=ANN.idx[annKey(text)];if(!e)return;
-  if(pri<3&&Math.random()<ANN_SKIP)return;
-  if(pri<3&&voice==='color'&&ANN.cur)return;   // color talk never queues behind another line
-  const it={e,pri,voice,text,born:now_s(),ttl:voice==='color'?2.5:[0,0.8,1.1,2.4,6][Math.min(4,pri)]};
-  const t=now_s(),stale=ANN.cur&&voice==='pbp'&&pri>=2&&pri===ANN.cur.pri&&t-ANN.cur.start>0.6;   // the play moved on: cut the old call
-  if(ANN.cur&&(pri>ANN.cur.pri||stale||(ANN.cur.voice==='color'&&voice==='pbp'&&pri>=2))){ANN.q=ANN.q.filter(x=>x.pri>=pri);ANN.q.unshift(it);annCut();annNext();return;}
-  ANN.q.push(it);ANN.q.sort((a,b)=>b.pri-a.pri);if(ANN.q.length>2)ANN.q.length=2;
+  if(pri<3&&!o.must&&Math.random()<ANN_SKIP)return;
+  if(pri<3&&voice==='color'&&(ANN.cur||ANN.q.length))return;   // color talk never waits in line
+  const it={e,pri,voice,text,born:now_s(),ttl:o.ttl||(voice==='color'&&pri<3?2.5:ANN_TTL[Math.min(5,pri)]),ok:o.ok||null,claw:!!o.claw};
+  if(ANN.cur&&pri>=ANN_PEAK&&ANN.cur.pri<ANN_PEAK){ANN.q=ANN.q.filter(x=>x.pri>=ANN_PEAK);ANN.q.unshift(it);annCut('peak');annNext();return;}   // a peak moment breaks in
+  ANN.q.push(it);ANN.q.sort((a,b)=>b.pri-a.pri||a.born-b.born);if(ANN.q.length>3)ANN.q.length=3;
   if(!ANN.cur)annNext();}
 function annNext(){
-  const t=now_s();if(t<ANN.busyUntil){clearTimeout(ANN.wait);ANN.wait=setTimeout(annNext,(ANN.busyUntil-t)*1000+30);return;}ANN.q=ANN.q.filter(x=>t-x.born<x.ttl);const it=ANN.q.shift();if(!it){ANN.cur=null;return;}
-  it.start=t;it.deadline=t+it.e[2]+1.2;ANN.cur=it;
+  clearTimeout(ANN.wait);if(ANN.cur)return;const t=now_s();
+  if(t<ANN.busyUntil){ANN.wait=setTimeout(annNext,(ANN.busyUntil-t)*1000+30);return;}
+  ANN.q=ANN.q.filter(x=>t-x.born<x.ttl&&(!x.ok||x.ok())&&annAllowed(x.text));const it=ANN.q.shift();if(!it){ANN.lastEnd=t;musicDuck(false);return;}
+  it.start=t;it.deadline=t+5;ANN.cur=it;   // 5 s to fetch and decode; reset to the clip's own length once it starts
   const fail=()=>{if(ANN.cur===it){ANN.cur=null;annNext();}};
   const ok=buf=>{if(ANN.cur!==it)return;
+    if((it.ok&&!it.ok())||!annAllowed(it.text)){ANN.cur=null;annNext();return;}   // the moment passed while it loaded
     const src=AC.createBufferSource(),g=AC.createGain();src.buffer=buf;g.gain.value=1.15;src.connect(g);g.connect(voiceBus||master);if(window.A11Y)A11Y.say(it.text,it.voice);
-    src.onended=()=>{musicDuck(false);if(ANN.cur===it){ANN.cur=null;annNext();}};it.src=src;it.g=g;musicDuck(true);src.start();};
+    const at=Math.max(AC.currentTime,ANN.freeAt||0);   // after a break-in, the old line's fade has finished first
+    src.onended=()=>{if(ANN.cur===it){ANN.cur=null;ANN.lastEnd=now_s();annNext();}};it.src=src;it.g=g;it.at=at;it.deadline=now_s()+(at-AC.currentTime)+buf.duration+0.6;musicDuck(true);src.start(at);
+    if(window.__annLog)__annLog.push({ev:'play',at,dur:buf.duration,text:it.text,pri:it.pri,mode,ph:CLAW.R&&CLAW.R.phase});};
   const dec=bytes=>{try{const pr=AC.decodeAudioData(bytes,ok,fail);if(pr&&pr.catch)pr.catch(fail);}catch(e){fail();}};
   if(ANN.buf)dec(ANN.buf.slice(it.e[0],it.e[0]+it.e[1]));
   else fetch('vox.mp3',{headers:{Range:`bytes=${it.e[0]}-${it.e[0]+it.e[1]-1}`}}).then(r=>{if(r.status!==206){try{r.body&&r.body.cancel();}catch(e){}throw 0;}return r.arrayBuffer();}).then(dec).catch(fail);}
-function annTick(){if(ANN.cur&&now_s()>ANN.cur.deadline){annCut();annNext();}}
+// A recorded announcer sound outside the line pack (the ahem, the halftime quip): only when the voice is free, and it holds the voice while it plays.
+function annClip(group,vol,text){if(!annOn()||!annFree())return false;const s=playS(group,vol,1);if(!s)return false;
+  const d=s.buffer&&s.buffer.duration||2.5,t=now_s(),it={clip:true,src:s,pri:1,voice:'color',text:text||'',start:t,born:t,deadline:t+d+0.6};ANN.cur=it;musicDuck(true);
+  s.onended=()=>{if(ANN.cur===it){ANN.cur=null;ANN.lastEnd=now_s();annNext();}};
+  if(window.__annLog)__annLog.push({ev:'play',at:AC.currentTime,dur:d,text:it.text||group,pri:1,mode,clip:group});
+  if(text){tick(text,true);if(window.A11Y)A11Y.say(text,'pbp');}return true;}
+// Quiet stretches between plays get a line from the booth now and then, so the voice never just goes dead.
+function annFill(){if(!G||!G.cm)return;const c={};
+  if(Math.random()<0.3&&(G.score[0]||G.score[1])){const [a,b]=G.score,t=a===b?pick(CALLS.tied):fill(pick(CALLS.lead),{team:TEAMS[a>b?0:1].name});tick(t,true);annSay(t,1,'color',{must:1});return;}
+  const s=COMM.find(x=>x.id==='idle');const left=s.l.filter(t=>!G.cm.used.has(t)&&(goreMode()==='red'||!/blood/i.test(t)));if(!left.length)return;
+  const t=pick(left);G.cm.used.add(t);tick(t,true);annSay(t,1,'color',{must:1});}
+function annTick(){const t=now_s();if(ANN.cur&&t>ANN.cur.deadline){annCut('hang');annNext();}
+  if(G&&(mode==='playcall'||mode==='presnap')&&ANN.idx&&!ANN.cur&&!ANN.q.length&&settings.ann!==false){
+    if(ANN.lastEnd==null||ANN.lastEnd<(G.fillFrom||0))ANN.lastEnd=t;
+    if(t-ANN.lastEnd>7&&t-(G.fillAt||-99)>28&&annOn()){G.fillAt=t;annFill();}}}
 
 function annPick(key,arr){const b=ANN.bags[key]||(ANN.bags[key]=[]);if(!b.length){b.push(...arr.keys());for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}}return arr[b.pop()];}
 function fill(t,o){return t.replace(/\{(\w+)\}/g,(_,k)=>o[k]!=null?o[k]:'');}
@@ -838,13 +877,12 @@ const CALLS={
   half:["That's halftime!"],final:['And that is the final whistle!'],};
 function leadCall(pri){const [a,b]=G.score;if(a===b)call('tied',{},pri);else call('lead',{team:TEAMS[a>b?0:1].name},pri);}
 function annDur(t){const e=ANN.idx&&ANN.idx[annKey(t)];return e?e[2]:9;}
-function call(key,o,pri,voice){const a0=key.split('.').reduce((a,k)=>a&&a[k],CALLS);if(!a0)return;const arr=heFree(a0,o&&o.n);if(!arr.length)return;
+function call(key,o,pri,voice,opt){const a0=key.split('.').reduce((a,k)=>a&&a[k],CALLS);if(!a0)return;const arr=heFree(a0,o&&o.n);if(!arr.length)return;
   let t=fill(annPick(arr===a0?key:key+'~w',arr),o||{});
   if(mode==='live'&&annDur(t)>1.6){const sh=arr.map(x=>fill(x,o||{})).filter(x=>annDur(x)<=1.6);if(sh.length)t=pick(sh);}   // mid-play, the short version
-  tick(t,voice==='color');annSay(t,pri,voice);}
+  tick(t,voice==='color');annSay(t,pri,voice,opt);}
 // Now and then the announcer laughs at the carnage, catches himself, and clears his throat.
-function annSlip(){if(!G||!annOn()||ANN.cur||ANN.q.length||time-(G.slipAt||-999)<120)return false;G.slipAt=time;
-  const s=playS('ahem',0.95,1);if(!s)return false;ANN.busyUntil=now_s()+2.6;musicDuck(true);setTimeout(()=>musicDuck(false),2500);tick('Heh heh... ahem. Excuse me.',true);if(window.A11Y)A11Y.say('Heh heh... ahem. Excuse me.','pbp');return true;}
+function annSlip(){if(!G||!annOn()||!annFree()||time-(G.slipAt||-999)<120)return false;if(!annClip('ahem',0.95,'Heh heh... ahem. Excuse me.'))return false;G.slipAt=time;return true;}
 function tick(t,col){if(!G)return;G.ticker.push({t,life:4.5,col});if(G.ticker.length>3)G.ticker.shift();}
 // ===== between-play commentary: situation-aware lines, the most specific one that fits wins =====
 // c = what just happened (see commCtx). pri: higher = more specific. tone: how it is recorded. Lines never repeat in a game.
@@ -928,14 +966,15 @@ function commPick(c){
   const t=fill(left[Math.floor(Math.random()*left.length)],c);cm.used.add(t);cm.last[s.id]=cm.plays;return t;}
 function colorAfter(P,type,delay){                 // after the play: the vampire's comment on what just happened
   if(!P.cm||P.commDone)return;const g=G;
-  setTimeout(()=>{if(!G||G!==g||P.commDone||!(mode==='dead'||mode==='playcall'||mode==='presnap'))return;P.commDone=1;
+  setTimeout(()=>{if(!G||G!==g||P.commDone)return;if(mode==='claw'||(mode==='dead'&&clawWanted(P))){if((P.commTry=(P.commTry||0)+1)<12)colorAfter(P,type,700);return;}   // after the replay, not under it
+    if(!(mode==='dead'||mode==='playcall'||mode==='presnap'))return;P.commDone=1;
     const t=commPick(commCtx(P));if(t){tick(t,true);annSay(t,2,'color');}},delay!=null?delay:2200);}
 function scoreSay(){const [a,b]=G.score;const o={a:Math.max(a,b),b:Math.min(a,b),as:TEAMS[a>=b?0:1].name,bs:TEAMS[a>=b?1:0].name};return o;}
 function annLive(){                                     // running commentary on the ball carrier
   const P=G.play,B=G.ball;if(!P||B.state!=='held'||!B.carrier)return;const c=B.carrier;if(c.team!==P.off)return;
   const gain=dir(P.off)*(c.x-G.los),toGo=P.off===0?110-c.x:c.x-10;crowdLive(c,gain,toGo,P);
-  if(!P.callLoose&&gain>=12&&(P.thrown?gain>=22:true)){P.callLoose=1;call('loose',{n:c.name},2);crowdExcite(1);}
-  if(P.callLoose||gain>=10){for(const [m,k] of [[20,'mark20'],[10,'mark10'],[5,'mark5']])if(toGo<=m&&!(P.callMarks||{})[m]){(P.callMarks=P.callMarks||{})[m]=1;if(gain>=8){call(k,{n:c.name},2);crowdExcite(1);}break;}}}
+  if(!P.callLoose&&gain>=12&&(P.thrown?gain>=22:true)){P.callLoose=1;call('loose',{n:c.name},ANN_PEAK);crowdExcite(1);}
+  if(P.callLoose||gain>=10){for(const [m,k] of [[20,'mark20'],[10,'mark10'],[5,'mark5']])if(toGo<=m&&!(P.callMarks||{})[m]){(P.callMarks=P.callMarks||{})[m]=1;if(gain>=8){call(k,{n:c.name},ANN_PEAK,null,{ttl:1});crowdExcite(1);}break;}}}
 
 class Menu{
   constructor(el,items){this.el=el;this.items=items;this.i=Math.max(0,items.findIndex(x=>!x.disabled&&!x.hidden));this.render();}
@@ -1089,8 +1128,16 @@ function showSettings(){setFrom=mode;mode='settings';activeMenu=settingsMenu;set
 function closeSettings(){sfx.select();mode=setFrom;if(mode==='pause'){activeMenu=pauseMenu;pauseMenu.render();showOverlay('pause');}else{mode='title';activeMenu=titleMenu;titleMenu.render();showOverlay('title');}}
 function showHowTo(){howFrom=mode;mode='howto';showOverlay('howto');$('howto').querySelector('.panel').scrollTop=0;}
 function closeHowTo(){sfx.select();mode=howFrom;if(mode==='title'){activeMenu=titleMenu;showOverlay('title');}else if(mode==='pause'){activeMenu=pauseMenu;showOverlay('pause');}}
-function pauseGame(){if(!G||!['playcall','presnap','live','dead'].includes(mode))return;annStop();prevMode=mode;mode='pause';activeMenu=pauseMenu;pauseMenu.i=0;$('pauseTitle').textContent=G.season?'TIMEOUT':'PAUSED';if(G.season&&prevMode!=='live')sfx.whistle('timeout');pauseMenu.render();showOverlay('pause');}
-function resumeGame(){mode=prevMode;for(const k in keys)keys[k]=false;if(mode==='playcall')showOverlay('playcall');else showOverlay(null);}
+// Pausing is calling a timeout: the ref blows the timeout whistle and makes the T. A pause the game makes by itself
+// (the window loses focus, the phone turns sideways) is quiet.
+const TO_GAGS=['The ref spits out his whistle. And a tooth.','Both teams use the break to look for their arms.','The water boy hands out cups of formaldehyde.',
+  'The bats take five. So do the zombies.','The trainers sew on whatever they can find.','The coach draws up a play on a tombstone.','The crowd uses the break to stretch. Something cracks.'];
+function pauseGame(auto){if(!G||!['playcall','presnap','live','dead'].includes(mode))return;annStop();prevMode=mode;mode='pause';activeMenu=pauseMenu;pauseMenu.i=0;
+  const who=TEAMS[G.userTeam]?TEAMS[G.userTeam].name:'';$('pauseTitle').textContent=auto===true?'PAUSED':'TIMEOUT!';$('toRef').classList.toggle('off',auto===true);
+  $('toWho').textContent=auto===true?'':(who?`${who} call timeout`:'');$('toGag').textContent=auto===true?'':TO_GAGS[bagPick('toGag',TO_GAGS.length)];
+  if(auto!==true){sfx.whistle('timeout');G.timeouts=(G.timeouts||0)+1;}pauseMenu.render();showOverlay('pause');}
+function resumeGame(){mode=prevMode;if(mode!=='live'&&!$('toRef').classList.contains('off'))sfx.whistle('tackle');   // one blast: ready for play
+  for(const k in keys)keys[k]=false;if(mode==='playcall')showOverlay('playcall');else showOverlay(null);}
 // ===== THE COFFIN CORNER: a Season timeout's bench. Pick a zombie on the field, then who replaces them (swaps in season.js)
 const POS_NAME=['QB','RB','WR','WR','Line','Line','Line'];
 let benchSlot=null;
@@ -1455,7 +1502,7 @@ function removeLimb(p,k){
   bloodBurst(p.x,p.y,26,a,1.2,9);bloodBurst(p.x,p.y,10,a+Math.PI,0.6,5);
   p.squirt=k==='head'?1.4:0.9;p.squirtSide=k[1]==='a'?(k==='la'?-1:1):(k==='ll'?-1:1);p.squirtHead=k==='head';
   shake(k==='head'?9:5);sfx.pop();
-  {const l=pickFor(LINES[kind],p.name);if(l)announce(l.split('{n}').join(p.name),kind==='head'?3:(G.ball&&G.ball.carrier===p?2:1));}if(Math.random()<0.12){const g=G;setTimeout(()=>{if(G===g)annSlip();},1900);}if(G.play)G.play.callLimbs=(G.play.callLimbs||0)+1;
+  {const l=pickFor(LINES[kind],p.name);if(l)announce(l.split('{n}').join(p.name),kind==='head'?ANN_PEAK:(G.ball&&G.ball.carrier===p?2:1));}if(Math.random()<0.12){const g=G;setTimeout(()=>{if(G===g)annSlip();},1900);}if(G.play)G.play.callLimbs=(G.play.callLimbs||0)+1;
   if(k!=='head'&&!p.limbs.la&&!p.limbs.ra&&!p.limbs.ll&&!p.limbs.rl){   // no limbs left: the bats carry him off; he's back after the next change of possession
     {const g=G;setTimeout(()=>{if(G&&G===g&&!p.out)knockOut(p,'limbless');},350);}}
   if(k==='head'&&G.play)G.play.headOff=1;
@@ -1670,7 +1717,7 @@ function resolveCatch(){
     call('catch',{n:rec.name,spot:spotSay(P.off,rec.x)},2);
     if(P.off===G.userTeam)G.ctrl=rec;
     else if(G.ctrl&&(SIMPLE()||dist(G.ctrl,rec)>8))autoCtrl(nearestTo(G.userTeam,rec)||G.ctrl);}
-  else if(res==='int'){B.state='held';B.carrier=dfn;sfx.groan();sfx.chomp(0.4);announce(`INTERCEPTED by ${dfn.name}!`,3);endPlay('turnover',{team:P.def,x:dfn.x,y:dfn.y,why:'int',by:dfn});}
+  else if(res==='int'){B.state='held';B.carrier=dfn;sfx.groan();sfx.chomp(0.4);announce(`INTERCEPTED by ${dfn.name}!`,ANN_PEAK);endPlay('turnover',{team:P.def,x:dfn.x,y:dfn.y,why:'int',by:dfn});}
   else{B.state='dead';B.x=L.x;B.y=L.y;spawnGoo(L.x,L.y,5,'#d88a9a');announce(pick(LINES.inc),2);endPlay('incomplete',{team:P.off,x:G.los,y:L.y});}
 }
 
@@ -1679,7 +1726,7 @@ function knockOut(p,why){
   if(p.out)return;p.out=true;p.ko=true;G.stats.kos=(G.stats.kos||0)+1;
   if(p.blockedBy){p.blockedBy.engaged=null;p.blockedBy=null;}if(p.engaged){p.engaged.blockedBy=null;p.engaged=null;}
   if(G.ctrl===p)G.ctrl=null;
-  if(why!=='brawl'){const l=pickFor(why==='limbless'?LINES.limbless:LINES.ko,p.name);if(l)announce(l.split('{n}').join(p.name),3);}crowdReact('ko',{off:G.play?G.play.off:0,hitter:1-p.team});if(mode==='live'||mode==='dead')clawMark('ko',4,p.x,p.y,{who:p.name});if(G.play)G.play.callKo=1;
+  if(why!=='brawl'){const l=pickFor(why==='limbless'?LINES.limbless:LINES.ko,p.name);if(l)announce(l.split('{n}').join(p.name),ANN_PEAK);}crowdReact('ko',{off:G.play?G.play.off:0,hitter:1-p.team});if(mode==='live'||mode==='dead')clawMark('ko',4,p.x,p.y,{who:p.name});if(G.play)G.play.callKo=1;
   const body={team:p.team,idx:p.idx,type:p.type,ty:p.ty,num:p.num,x:p.x,y:p.y,vx:0,vy:0,face:p.face,phase:0,limbs:Object.assign({},p.limbs),stun:9,dive:0,stiff:0};
   G.abducts.push({body,phase:'wait',t:0,h:0,vamps:[],bats:[],side:p.y<MID?-1:1});
 }
@@ -1699,7 +1746,7 @@ function updateAbducts(dt){
   G.abducts=G.abducts.filter(A=>!A.done);
 }
 function fumble(c){const B=G.ball,P=G.play;const a=Math.random()*Math.PI*2;Object.assign(B,{state:'loose',carrier:null,x:c.x,y:c.y,vx:Math.cos(a)*5,vy:Math.sin(a)*5,h:0});
-  P.fumbler=c;P.carrier=null;P.run=true;c.stun=1.0;big('FUMBLE!',1.2,'#ffb04a');announce(`FUMBLE! ${c.name} lost the brain along with his arm!`,3);}
+  P.fumbler=c;P.carrier=null;P.run=true;c.stun=1.0;big('FUMBLE!',1.2,'#ffb04a');announce(`FUMBLE! ${c.name} lost the brain along with his arm!`,ANN_PEAK);}
 // closing speed (yards/sec) of tackler d into carrier c along the line between them:
 // head-on or into a standing player is high; catching a runner from behind is low
 function impactOf(d,c){const dx=c.x-d.x,dy=c.y-d.y,L=Math.hypot(dx,dy)||1;return Math.max(0,((d.vx-c.vx)*dx+(d.vy-c.vy)*dy)/L);}
@@ -1758,7 +1805,7 @@ function ballStep(dt){
     for(const p of [...G.teams[0],...G.teams[1]]){if(p.out||p.stun>0)continue;if(Math.hypot(p.x-B.x,p.y-B.y)<0.9){
       B.state='held';B.carrier=p;sfx.chomp(0.45);
       if(p.team===P.off){announce('The offense falls on the loose brain.',3);endPlay('recover',{team:p.team,x:p.x,y:p.y,by:p});}
-      else{announce('The defense scoops up the loose brain!',3);endPlay('turnover',{team:p.team,x:p.x,y:p.y,why:'fumble',by:p});}
+      else{announce('The defense scoops up the loose brain!',ANN_PEAK);endPlay('turnover',{team:p.team,x:p.x,y:p.y,why:'fumble',by:p});}
       return;}}
   }
 }
@@ -1837,7 +1884,7 @@ function endPlay(type,info){
    if(type==='td')crowdReact('td',o);else if(type==='turnover')crowdReact('to',o);else if(type==='incomplete')crowdReact('inc',o);
    else if(sk)crowdReact('sack',o);else if(gain>=15&&type!=='turnover')crowdReact('big',Object.assign(o,{g:gain}));else if(type==='tackle'&&gain<0)crowdReact('loss',o);}
   {const n=info.by?info.by.name:'',d=info.tk?info.tk.name:'the defense',o={n,d,g:yds(gain),spot:spotSay(P.off,info.x),team:TEAMS[P.off].name};
-   if(type==='td')call('tdNow',o,4);
+   if(type==='td')call('tdNow',o,ANN_PEAK);
    else if(type==='oob')call('oob',o,2);
    else if(type==='tackle'&&!inOwnEZ(P.off,info.x)){const sack=info.by===P.qb&&gain<0&&!P.thrown&&!P.handed;
      if(!P.callHit&&!P.callKo)call(sack?'sack':gain<0?'tklLoss':gain===0?'tklZero':gain<4?'tklShort':gain<15?'tklMid':'tklBig',o,sack?3:2);
@@ -1860,7 +1907,7 @@ function resolvePlay(){
   const P=G.play,R=G.res,off=P.off,def=P.def;
   if(R.type==='td'){G.score[R.team]+=7;P.tdAdded=1;{leadCall(1);}startPossession(1-R.team,own25(1-R.team));return advance();}
   if(R.type==='turnover'){
-    if(inScoreEZ(R.team,R.x)){G.score[R.team]+=7;P.defTd=1;crowdReact('td',{off:R.team});colorAfter(P,'dtd',2600);announce(`Defensive touchdown, ${TEAMS[R.team].name}!`,4);big('DEFENSIVE TD!',2,'#ffd84a');sfx.cheer();startPossession(1-R.team,own25(1-R.team));G.timer=2;G.after=advance;return;}
+    if(inScoreEZ(R.team,R.x)){G.score[R.team]+=7;P.defTd=1;crowdReact('td',{off:R.team});colorAfter(P,'dtd',2600);announce(`Defensive touchdown, ${TEAMS[R.team].name}!`,ANN_PEAK);big('DEFENSIVE TD!',2,'#ffd84a');sfx.cheer();startPossession(1-R.team,own25(1-R.team));G.timer=2;G.after=advance;return;}
     startPossession(R.team,R.x);return advance();}
   if(R.type==='incomplete'){G.clock=Math.max(0,G.clock-3);return brainStep(G.los);}
   if(inOwnEZ(off,R.x)){G.score[def]+=2;P.safety=1;crowdReact('safety',{off});announce(`Safety! 2 points for the ${TEAMS[def].name}.`,3);startPossession(def,own25(def));return advance();}
@@ -1882,7 +1929,7 @@ function burst(x){   // the third bite: the defense eats the brain, turnover at 
   const P=G.play,B=G.ball,y=B.y||MID;
   for(let i=0;i<5;i++)addSplat(x+rand(-1.2,1.2),y+rand(-1.2,1.2),rand(0.25,0.5),pick(['#c98a95','#a86b74','#d06a82']),0.8);
   sfx.bite(0.9);startEat(x);
-  announce(pick(LINES.burst).split('{t}').join(TEAMS[P.off].name),4);P.burst=1;crowdReact('burst',{off:P.off});if(!P.cm)commRecord(P,'burst',{},0);
+  announce(pick(LINES.burst).split('{t}').join(TEAMS[P.off].name),ANN_PEAK);P.burst=1;crowdReact('burst',{off:P.off});if(!P.cm)commRecord(P,'burst',{},0);
   {const g=G;setTimeout(()=>{if(G===g)colorAfter(P,'burst',0);},2600);}
   mode='dead';G.timer=EAT_END+(tipFirst('eaten')?1.0:0);G.after=()=>{endEat();startPossession(P.def,x);advance();};
 }
@@ -2029,7 +2076,7 @@ function finStart(win){
   G.fin={win,lose,t:0,deaths,cam:{x:(x0+x1)/2,y:(y0+y1)/2,ss,fast:true},batAt:t0+1.6,bats:[],carry:[],end:null};
   mode='finale';showOverlay(null);annStop&&annStop();
   big('DEAD TIME IS OVER',3,'#ff6a4a',`${TEAMS[win].name} win!`);
-  announce(`The ${TEAMS[win].name} score in Dead Time! And the ${TEAMS[lose].name}... are dead. Properly dead this time.`,4);
+  announce(`The ${TEAMS[win].name} score in Dead Time! And the ${TEAMS[lose].name}... are dead. Properly dead this time.`,ANN_PEAK);
   sfx.cheer();}
 function finSkip(){if(G&&G.fin&&mode==='finale'&&G.fin.t>0.6){G.fin.done=true;}}
 function finSnd(k,ph){   // each death has its own sound
@@ -2196,7 +2243,7 @@ function update(dt){
     if(!G.brawl&&!G.eat&&!G.chomp&&G.play&&!G.play.brawlChecked&&G.res&&G.res.type!=='td'&&(G.play.deadT=(G.play.deadT||0)+dt)>0.5)brawlCheck();
     brawlUpdate(dt);
     if(G.brawl||G.timer>0.9||CLAW.rec.length&&CLAW.t-CLAW.rec[CLAW.rec.length-1].t<0.8)clawRecord(dt);
-    G.timer-=dt;if(G.abducts.length&&G.timer<0.4)G.timer=0.4;if(G.brawl&&G.timer<0.4)G.timer=0.4;if(G.timer<=0&&G.after&&clawWanted(G.play)){clawStart();return;}if(G.timer<=0&&G.after){const fn=G.after;G.after=null;fn();}}
+    G.timer-=dt;if(G.abducts.length&&G.timer<0.4)G.timer=0.4;if(G.brawl&&G.timer<0.4)G.timer=0.4;if(G.timer<=0&&G.after&&clawWanted(G.play)){if(ANN.cur&&(G.clawWait=(G.clawWait||0)+dt)<3.5){G.timer=0;return;}clawStart();return;}/* the booth finishes its sentence, then rolls the replay */if(G.timer<=0&&G.after){const fn=G.after;G.after=null;fn();}}
   brainFxTick(dt);
   // particles
   const born=[];
@@ -2688,7 +2735,8 @@ const CLAW_LINES={intro:["Let's go to the Claw Cam!","Roll that back on the Claw
   hit:['Look at the impact. You can see his soul trying to leave.','Freeze it right there. That is the sound of bones giving up.','Every rib, every vertebra, all saying goodbye at once.'],
   ko:['Lights out. Look at those eyes roll back.','And from this angle you can see exactly when he stopped caring.'],
   limb:['There it goes. Watch that arm. Free as a bird.','Look at it hang there. A limb in flight. Beautiful.'],
-  td:['Look at the form! Poetry in decomposition!','Slow it down and it is even more beautiful. Touchdown!'],
+  td:['Look at the form! Poetry in decomposition!'],
+  slow:['Slow it down and it is even more beautiful. Touchdown!'],   // said only while a touchdown replay sets up (annAllowed)
   run:['Look at those rotting legs churn!','Nobody can touch him. Look at all that daylight!'],
   brawl:['Look at that punch land. Right in the decomposition.','Freeze it. You can see the exact moment his jaw gave notice.']};
 function clawReset(){CLAW.rec=[];CLAW.acc=0;CLAW.t=0;}
@@ -2709,14 +2757,15 @@ function clawWanted(P){if(!P||!P.claw||P.clawDone||settings.claw===false||CLAW.r
   const big=P.claw.kind==='ko'||P.claw.kind==='td'||P.claw.kind==='brawl';if(big)return P.claw.kind==='td'||(G.clawN||0)<3;return (G.clawN||0)<2&&G.playsDone-CLAW.last>=2;}   // big hits at most every other play
 function clawStart(){
   if(G.brawl){G.brawl.a.brawling=G.brawl.b.brawling=false;G.brawl=null;}
-  const P=G.play,c=P.claw;P.clawDone=1;CLAW.last=G.playsDone;if(c.kind!=='td')G.clawN=(G.clawN||0)+1;annStop();djClear();
+  const P=G.play,c=P.claw;P.clawDone=1;CLAW.last=G.playsDone;if(c.kind!=='td')G.clawN=(G.clawN||0)+1;G.clawWait=0;annStop();djClear();
   const t0=CLAW.rec[0].t,tEnd=CLAW.rec[CLAW.rec.length-1].t,peak=Math.min(Math.max(c.t,t0+0.4),tEnd-0.2);
   CLAW.R={who:[c.info&&c.info.who,c.info&&c.info.by],jumbo:clawJumbo(c,P),limb:!!P.callLimbs,kind:c.kind,peak,st:Math.max(t0,peak-0.95),end:Math.min(tEnd,peak+1.1),phase:'in',real:0,yaw:0,tilt:1,ss:26,fx:c.x,fy:c.y,
     dir:Math.random()<0.5?1:-1,said:false,fade:0};
   clawAngle(CLAW.R);mode='claw';clawWhoosh(true);
-  setTimeout(()=>{if(mode==='claw'){const l=pick(CLAW_LINES.intro);tick(l,true);annSay(l,3,'color');}},60);
+  setTimeout(()=>{if(mode==='claw'){const l=pick(c.kind==='td'&&Math.random()<0.5?CLAW_LINES.slow:CLAW_LINES.intro);tick(l,true);annSay(l,3,'color',{claw:1,ttl:0.8,ok:()=>mode==='claw'&&(annSlowOK()||!/slow it down/i.test(l))});}},60);   // the setup line: only while the replay is still setting up
   if(settings.music!=='off')djTrack(0);}
-function clawEnd(){if(mode!=='claw')return;CLAW.R=null;mode='dead';G.timer=0.05;viewCX=camCX;viewCY=camCY;}
+function clawSayKind(R){R.said=true;const k=R.kind==='crush'||R.kind==='hit'?(R.limb?'limb':'hit'):R.kind;const l=pickFor(CLAW_LINES[k]||CLAW_LINES.hit,...(R.who||[]))||pick(CLAW_LINES.intro);tick(l,true);annSay(l,3,'color',{claw:1,ttl:0.6,ok:()=>mode==='claw'});}
+function clawEnd(){if(mode!=='claw')return;CLAW.R=null;ANN.q=ANN.q.filter(x=>!x.claw);mode='dead';G.timer=0.05;viewCX=camCX;viewCY=camCY;}
 function clawWhoosh(down){if(!sfx.ok())return;try{const t=AC.currentTime,s=AC.createBufferSource();s.buffer=noiseBuf(1.3);const f=AC.createBiquadFilter(),g=AC.createGain();
   f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(down?2400:300,t);f.frequency.exponentialRampToValueAtTime(down?220:2600,t+1.1);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.5,t+0.15);g.gain.linearRampToValueAtTime(0,t+1.2);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+1.3);
@@ -2765,9 +2814,12 @@ function clawUpdate(dt){
   if(R.phase==='in'){const left=R.peak-R.st;sp=left>0.18?1.0:0.06+0.94*Math.max(0,left/0.18);R.st+=sp*dt;R.ss+=(34-R.ss)*dt*2;R.tilt+=(0.86-R.tilt)*dt*2.5;
     if(R.st>=R.peak){R.st=R.peak;R.phase='freeze';R.pt=0;clawWhoosh(true);}}
   else if(R.phase==='freeze'){R.pt+=dt;const u=Math.min(1,R.pt/1.0),e=u*u*(3-2*u);R.yaw=R.yaw0+R.dYaw*e;R.tilt=0.86-0.26*e-0.08*Math.sin(Math.PI*u);R.ss+=(46-R.ss)*dt*3;R.st+=0.015*dt;
-    if(!R.said&&R.pt>0.1){R.said=true;const k=R.kind==='crush'||R.kind==='hit'?(R.limb?'limb':'hit'):R.kind;const l=pickFor(CLAW_LINES[k]||CLAW_LINES.hit,...(R.who||[]))||pick(CLAW_LINES.intro);tick(l,true);annSay(l,3,'color');}
+    if(!R.said&&R.pt>0.1&&!ANN.cur)clawSayKind(R);
     if(R.pt>=1.15){R.phase='out';R.pt=0;clawWhoosh(false);}}
-  else if(R.phase==='out'){R.pt+=dt;R.ss+=(36-R.ss)*dt*0.9;sp=Math.min(0.85,0.08+R.pt*1.6);R.st+=sp*dt;if(R.st>=R.end||R.pt>1.9){R.phase='fade';R.fade=0;}}
+  else if(R.phase==='out'){R.pt+=dt;R.ss+=(36-R.ss)*dt*0.9;sp=Math.min(0.85,0.08+R.pt*1.6);R.st=Math.min(R.end,R.st+sp*dt);
+    if(!R.said&&!ANN.cur&&R.pt<1.2)clawSayKind(R);
+    const talk=ANN.cur&&ANN.cur.claw;   // the replay holds on its last frames until the booth finishes its line, so nothing about it is said after
+    if((R.st>=R.end||R.pt>1.9)&&(!talk||R.pt>7)){R.phase='fade';R.fade=0;}}
   else if(R.phase==='fade'){R.fade+=dt*5;if(R.fade>=1)clawEnd();}
   // follow the action, lock on the moment during the freeze
   const fr=clawFrame(R.st);if(fr&&R.phase!=='freeze'){const b=fr.b;const tx=b&&b.s!=='dead'?b.x:R.fx,ty=b&&b.s!=='dead'?b.y:R.fy;
@@ -2849,7 +2901,7 @@ function brawlStart(a,b){
   const win=pow(a)>=pow(b)?a:b,lose=win===a?b:a;
   G.brawl={a,b,win,lose,phase:'square',t:0,hitT:0,limbDone:false,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};
   a.brawling=b.brawling=true;G.timer=Math.max(G.timer,7.2);
-  big('BRAWL!',1.3,'#ff5a3a');const l=pick(BRAWL_LINES.start);tick(l,true);annStop();annSay(l,3,'color');
+  big('BRAWL!',1.3,'#ff5a3a');const l=pick(BRAWL_LINES.start);tick(l,true);annSay(l,3,'color');
   crowdSay('ooh',null,0.75);crowdHype(0,0.6);crowdHype(1,0.6);focusCam(G.brawl.cx,G.brawl.cy,4.5,SSMAX*1.3);}
 function brawlUpdate(dt){
   const Bw=G.brawl;if(!Bw)return;Bw.t+=dt;const {a,b}=Bw;
@@ -3231,7 +3283,7 @@ function showCrash(e){if(crashed)return;crashed=true;const d=document.createElem
   d.innerHTML='<div style="font:40px Bangers,Arial;color:#9dff57">Something went wrong</div><div>Sorry, the game hit an error. Your last save is safe.</div><div class="btn" id="crashGo" style="padding:12px 28px;border:2px solid #9dff57;border-radius:10px;cursor:pointer">Restart</div>';
   document.body.appendChild(d);document.getElementById('crashGo').onclick=()=>location.reload();try{console.error('fatal',e);}catch(_){}}
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(G&&['playcall','presnap','live','dead'].includes(mode))pauseGame();if(G&&G.snap)saveNow();try{if(music.el)music.el.pause();}catch(e){}try{if(AC&&AC.state==='running')AC.suspend();}catch(e){}}
+  if(document.hidden){if(G&&['playcall','presnap','live','dead'].includes(mode))pauseGame(true);if(G&&G.snap)saveNow();try{if(music.el)music.el.pause();}catch(e){}try{if(AC&&AC.state==='running')AC.suspend();}catch(e){}}
   else{try{if(AC&&AC.state==='suspended'&&settings.sound)AC.resume();}catch(e){}}});
 function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
   try{if(window.A11Y&&A11Y.frozen())time+=dt;else update(dt*(window.A11Y?A11Y.speed():1));draw();if(mode==='yard'&&typeof yardFrame==='function')yardFrame(dt);if(typeof yAmbUpdate==='function')yAmbUpdate();drawHold();updateTouchUI();ambUpdate();musicUpdate();djUpdate();menuBtnUpdate();updatePCBar();cheerUpdate();fieldCheerUpdate();if(window.A11Y)A11Y.frame(dt);errN=0;}catch(e){console.error(e);if(++errN>=30)showCrash(e);}
@@ -3239,16 +3291,16 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.14"></script>
-<script src="halftime.js?v=0.14.14"></script>
-<script src="ceremony.js?v=0.14.14"></script>
-<script src="season.js?v=0.14.14"></script>
-<script src="yard.js?v=0.14.14"></script>
-<script src="altar.js?v=0.14.14"></script>
-<script src="book.js?v=0.14.14"></script>
-<script src="playbook.js?v=0.14.14"></script>
-<script src="a11y.js?v=0.14.14"></script>
-<script src="wide.js?v=0.14.14"></script>
-<script src="poki.js?v=0.14.14"></script>
+<script src="field.js?v=0.14.15"></script>
+<script src="halftime.js?v=0.14.15"></script>
+<script src="ceremony.js?v=0.14.15"></script>
+<script src="season.js?v=0.14.15"></script>
+<script src="yard.js?v=0.14.15"></script>
+<script src="altar.js?v=0.14.15"></script>
+<script src="book.js?v=0.14.15"></script>
+<script src="playbook.js?v=0.14.15"></script>
+<script src="a11y.js?v=0.14.15"></script>
+<script src="wide.js?v=0.14.15"></script>
+<script src="poki.js?v=0.14.15"></script>
 </body>
 </html>

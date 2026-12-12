@@ -82,7 +82,7 @@ function hsCue(k,at,f){if(HS.t>=at&&!HS.cues[k]){HS.cues[k]=1;if(HS.t-at<0.5)f()
 function hsSay(g,v,pan,d){playS(g,v,0.95+Math.random()*0.1,d||0,{pan});}
 function hsSkip(){if(!HS.on)return;if(HS.card>0){HS.card=Math.min(HS.card,0.25);return;}if(HS.ph==='show'){HS.skipped=true;hsAudioStop();hsExitStart();}else if(HS.ex>0.4)hsDone();}
 function hsExitStart(){HS.ph='exit';HS.ex=0;HS.rk=[];
-  if(settings.ann!==false&&!ANN.cur)setTimeout(()=>{if(HS.on&&HS.ph==='exit')playS('halfq',1.15);},700);
+  if(settings.ann!==false&&!ANN.cur)setTimeout(()=>{if(HS.on&&HS.ph==='exit')annClip('halfq',1.15);},700);   // through the announcer's one voice
   // bats: a swarm, some assigned to each set piece
   const spots={stone:[[-150,-260],[-95,-292],[-40,-306],[15,-306],[70,-292],[125,-262],[-120,-150],[120,-150]],pole:[[-26,-362],[26,-362],[0,-392]],coffin:[[-14,-82],[14,-82],[0,-96]]};
   HS.bats=[];HS.set.forEach((p,pi)=>{for(const [ox,oy] of spots[p.k])HS.bats.push({pi,ox,oy,x:Math.random()*W,y:HUD-60-Math.random()*240,ph:Math.random()*6,d:0.3+Math.random()*0.7,s:22+Math.random()*8});});
