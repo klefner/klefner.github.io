@@ -338,9 +338,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.13"></script>
+<script src="models.js?v=0.14.14"></script>
 <script>
-const VERSION='0.14.13';
+const VERSION='0.14.14';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -379,7 +379,7 @@ const OFF_PLAYS=[
    svg:'<path d="M60 54 L92 50" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M80 40 h24" stroke="#f3c34b" stroke-width="3"/><path d="M78 30 h24" stroke="#f3c34b" stroke-width="3"/>'},
   {id:'bomb',name:'Hail Mummy',d:'Both receivers go deep. Big gain or big trouble. Best against Zone.',
    svg:'<path d="M18 54 L26 6" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><path d="M102 54 L94 6" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/>'},
-  // page 2 (0.14.13): each new play beats something on the other side and loses to something else
+  // page 2 (0.14.14): each new play beats something on the other side and loses to something else
   {id:'draw',name:'Ghost Draw',d:'Fake a pass, then slip the brain to the back late. Beats Grabby Hands and Deep Grave. Man stops it.',
    svg:'<path d="M60 50 L60 57" stroke="#f3c34b" stroke-width="2" stroke-dasharray="3 2"/><path d="M14 52 L14 14" stroke="#9dff57" stroke-width="2" opacity=".45" marker-end="url(#a)"/><path d="M106 52 L106 14" stroke="#9dff57" stroke-width="2" opacity=".45" marker-end="url(#a)"/><path d="M66 57 Q60 46 60 8" stroke="#9dff57" stroke-width="3" fill="none" marker-end="url(#a)"/><text x="80" y="30" font-size="11" fill="#cfe8ff" font-family="Arial" font-weight="bold" opacity=".8">BOO</text>'},
   {id:'sweep',name:'Body Bag Sweep',d:'Pitch to the running back racing wide while a receiver blocks. Beats Horde Wall. Grabby Hands stops it.',
@@ -3239,16 +3239,16 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.13"></script>
-<script src="halftime.js?v=0.14.13"></script>
-<script src="ceremony.js?v=0.14.13"></script>
-<script src="season.js?v=0.14.13"></script>
-<script src="yard.js?v=0.14.13"></script>
-<script src="altar.js?v=0.14.13"></script>
-<script src="book.js?v=0.14.13"></script>
-<script src="playbook.js?v=0.14.13"></script>
-<script src="a11y.js?v=0.14.13"></script>
-<script src="wide.js?v=0.14.13"></script>
-<script src="poki.js?v=0.14.13"></script>
+<script src="field.js?v=0.14.14"></script>
+<script src="halftime.js?v=0.14.14"></script>
+<script src="ceremony.js?v=0.14.14"></script>
+<script src="season.js?v=0.14.14"></script>
+<script src="yard.js?v=0.14.14"></script>
+<script src="altar.js?v=0.14.14"></script>
+<script src="book.js?v=0.14.14"></script>
+<script src="playbook.js?v=0.14.14"></script>
+<script src="a11y.js?v=0.14.14"></script>
+<script src="wide.js?v=0.14.14"></script>
+<script src="poki.js?v=0.14.14"></script>
 </body>
 </html>

@@ -1,8 +1,9 @@
 // Rotball: tool tips and accessibility (loaded last, after every other script).
 // Tool tips: a pop-up box on every screen that explains, in a few plain words, what each part of the screen does.
-//   It opens by itself the first time a screen has something you haven't seen explained; ← → (or the arrows in the box)
+//   It opens by itself only the first time you see a screen (remembered for good, across reloads); ← → (or the arrows in the box)
 //   step through the rest, ✕ / Esc / a click elsewhere closes it, and it fades away on its own after a few seconds.
-//   The ? button (or the ? key) shows every tip for the screen again. Settings > Help & Captions > Tool tips turns it off.
+//   The ? button (or the ? key) shows every tip for the screen again. Settings > Help & Captions > Tool tips turns it off;
+//   turning it back on starts over, so each screen's tips open by themselves once more.
 // Accessibility, spread over the Settings pages (Game, Controls, Sound, Screen, Help & Captions): text size, an easy-read font, colour-blind filters, a magnifier, captions for
 // voices, sounds and music (with the side a sound comes from), sound lights at the screen edge, mono sound, separate
 // volumes, slower game speed, a longer or no play clock, tap-to-skip shows, and a calm screen (no shaking or flashing).
@@ -10,9 +11,11 @@
 'use strict';
 const A11Y=(function(){
 const POKI=!!window.ROTBALL_POKI;
-const DEF={tooltips:true,ttSeen:[],tsize:0,easy:false,cblind:'off',mag:0,caps:'off',lights:false,mono:false,volM:100,volV:100,volF:100,speed:100,clock:10,tapSkip:false,calm:false};
+const DEF={tooltips:true,ttSeen:[],ttScr:[],tsize:0,easy:false,cblind:'off',mag:0,caps:'off',lights:false,mono:false,volM:100,volV:100,volF:100,speed:100,clock:10,tapSkip:false,calm:false};
+if(!Array.isArray(settings.ttScr)&&Array.isArray(settings.ttSeen)&&settings.ttSeen.length)settings.ttOld=true;   // 0.14.14: tips are remembered per screen; a save from before then counts a screen as seen if any of its tips was shown
 for(const k in DEF)if(settings[k]===undefined)settings[k]=Array.isArray(DEF[k])?[]:DEF[k];
 if(!Array.isArray(settings.ttSeen))settings.ttSeen=[];
+if(!Array.isArray(settings.ttScr))settings.ttScr=[];
 const save=()=>store.set('rotball_settings',settings);
 const FIELD=['presnap','live','dead','punt'];   // the ball is in play: the magnifier moves the camera in instead of zooming the screen
 const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -392,12 +395,18 @@ function tipPlace(force){if(!TT.open)return;const r=tipRect();if(!r){tipClose();
   else if(x>=R.x+R.w-2&&cy>y+12&&cy<y+bh-12){ar.className='tar lf';ar.style.top=(cy-y-8)+'px';}
   else if(x+bw<=R.x+2&&cy>y+12&&cy<y+bh-12){ar.className='tar rt';ar.style.top=(cy-y-8)+'px';}
   else ar.className='tar no';}
+// a screen's tips open by themselves only the first time you see that screen. Closing them (X, Esc, a click, or letting them fade) never brings them back;
+// only turning Tool tips back on in Settings > Help & Captions starts over. The ? button always shows them again.
+function scrSeen(k){const S=settings.ttScr;if(S.includes(k))return true;
+  if(settings.ttOld&&gather(k).some(x=>settings.ttSeen.includes(hash(typeof x.t==='function'?x.t():x.t)))){scrMark(k);return true;}return false;}
+function scrMark(k){if(!settings.ttScr.includes(k)){settings.ttScr.push(k);save();}}
+function ttRestart(){settings.ttSeen=[];settings.ttScr=[];delete settings.ttOld;TT.key=null;}
 function tipsHere(){const k=scrKey();return k&&!/~$/.test(k)?gather(k):[];}
 function helpPress(){if(TT.open){tipClose();return;}const L=tipsHere();if(!L.length)return;if(TT.key==='field'||scrKey()==='field'){if(!TO.ret)toStart(L);return;}tipOpen(L,0,true);sfx.select&&sfx.select();}
 function tipFrame(dt){const k=scrKey();
   if(k!==TT.key){TT.key=k;tipClose();TT.pend=0.55;}
   if(!settings.tooltips){if(TT.open&&!TT.all)tipClose();}
-  if(TT.pend>0){TT.pend-=dt;if(TT.pend<=0&&settings.tooltips&&k&&!/~$/.test(k)&&!TT.open){const all=gather(k),un=all.filter(x=>!settings.ttSeen.includes(hash(typeof x.t==='function'?x.t():x.t)));if(un.length){if(k!=='field')tipOpen(un,0,false);else if(mode==='presnap'&&!TO.ret)toStart(un);}}}   // on the field, tips only come as a timeout before the snap
+  if(TT.pend>0){TT.pend-=dt;if(TT.pend<=0&&settings.tooltips&&k&&!/~$/.test(k)&&!TT.open&&!scrSeen(k)){const all=gather(k);if(all.length&&(k!=='field'||(mode==='presnap'&&!TO.ret))){scrMark(k);if(k!=='field')tipOpen(all,0,false);else toStart(all);}}}   // on the field, tips only come as a timeout before the snap
   if(TT.open){if(k==='field'&&!TO.on){tipClose();return;}
     if(!TT.hover)TT.life-=dt;const B=el('a11yTip');
     if(TT.life<=0){if(!TT.fading){TT.fading=true;B.style.opacity='0';}if(TT.life<-0.55)tipClose();}
@@ -445,7 +454,7 @@ const old=re=>{const it=settingsMenu.items.find(x=>re.test(strip(lbl(x))));if(!i
 const TS=['Normal','Large','Largest'],CBN={off:'Off',red:'Red-blind',green:'Green-blind',blue:'Blue-blind',contrast:'High contrast'},CAPN={off:'Off',say:'Voices',all:'Voices + sounds'};
 const GN=POKI?{green:'Slime',off:'Off'}:{red:'Gory',green:'Slime',off:'Off'};
 const cycleGore=d=>{settings.gore=cyc(Object.keys(GN),goreMode(),d);save();applyGore();applyLook();try{PITCH.seed=null;}catch(e){}};
-function ttToggle(){settings.tooltips=!settings.tooltips;if(settings.tooltips){settings.ttSeen=[];TT.key=null;}else tipClose();save();}
+function ttToggle(){settings.tooltips=!settings.tooltips;if(settings.tooltips)ttRestart();else tipClose();save();}
 const R={
   match:old(/^Match:/),diff:old(/^Difficulty:/),claw:old(/^Claw Cam/),career:old(/^Reset Season Career|^Bury this career/),
   ctl:old(/^Controls:/),keys:old(/^Keyboard Keys/),tips:old(/^Coaching tips/),sound:old(/^Sound:/),ann:old(/^Announcer:/),music:old(/^Music:/),subs:old(/^Halftime subtitles/)};
@@ -476,7 +485,7 @@ const CATS=[
    rows:[{label:()=>`<span>Tool tips</span><span class="kk">${settings.tooltips?'On':'Off'}</span>`,act:()=>ttToggle(),side:()=>ttToggle()},R.tips,
      row('Captions',()=>CAPN[settings.caps]||'Off',d=>{set('caps',cyc(['off','say','all'],settings.caps,d));if(settings.caps!=='off')cap('ui','Captions will show here.');}),
      row('Sound lights',()=>settings.lights?'On':'Off',()=>{set('lights',!settings.lights);if(settings.lights){glow('L');setTimeout(()=>glow('R'),500);}}),R.subs],
-   reset(){settings.tips=true;settings.subs=true;if(!settings.tooltips){settings.tooltips=true;settings.ttSeen=[];TT.key=null;}settings.caps=DEF.caps;settings.lights=DEF.lights;}}];
+   reset(){settings.tips=true;settings.subs=true;if(!settings.tooltips){settings.tooltips=true;ttRestart();}settings.caps=DEF.caps;settings.lights=DEF.lights;}}];
 const a11yMenu=new Menu(el('a11yMenu'),[{label:'Back',act:()=>a11yClose()}]);
 {const r0=a11yMenu.render.bind(a11yMenu);a11yMenu.render=function(){r0();for(const c of this.el.children){const it=this.items[+c.dataset.idx];if(it&&it.cls)c.classList.add(it.cls);}};}
 function catOpen(id,keepI){const C=CATS.find(c=>c.id===id)||CATS[0];A.sub=true;A.cat=C.id;
