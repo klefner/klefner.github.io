@@ -16,6 +16,7 @@ if(!Array.isArray(settings.ttSeen))settings.ttSeen=[];
 const save=()=>store.set('rotball_settings',settings);
 const FIELD=['presnap','live','dead','punt'];   // the ball is in play: the magnifier moves the camera in instead of zooming the screen
 const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
+const isTouch=()=>typeof touchOn!=='undefined'&&!!touchOn;
 const now=()=>performance.now()/1000;
 
 // ---------- styles and the layer that sits on top of the game (never zoomed)
@@ -288,18 +289,25 @@ function gather(key){const out=[],seenT=new Set(),add=(t,tgt,y)=>{if(!t||seenT.h
       const txt=strip(b.innerHTML);const hit=MENU_TIPS.find(([re])=>re.test(txt));if(hit&&visible(b)){const g=elCenterGame(b);add(hit[1],{menu:m.id,idx:b.dataset.idx,ov},g?g.y:0);}}}
   if((key==='playcall'||key==='field')&&visible($('menuBtn')))add('Pause the game.',{sel:'#menuBtn',ov:wrap},70);
   if(key==='field')add('Press ? (or tap ?) during a play to call a timeout and see these tips again.',{sel:'#a11yHelp',ov:document,ui:true},9999);
-  out.sort((a,b)=>a.y-b.y);if(key==='field'){const i=out.findIndex(x=>x.tgt.ui);if(i>=0)out.push(out.splice(i,1)[0]);}return out;}
+  if(key==='field'){const rank=x=>x.tgt.ui?9:typeof x.tgt.r==='function'?0:x.tgt.sel?8:/bite line/.test(x.t)?1:2+x.y/H;out.sort((a,b)=>rank(a)-rank(b));}   // on the field: you first, the ? button last
+  else out.sort((a,b)=>a.y-b.y);return out;}
 function tgtEl(g){if(!g)return null;if(g.menu){const m=document.getElementById(g.menu);return m&&m.querySelector(`[data-idx="${g.idx}"]`);}if(g.sel)return (g.ov||document).querySelector(g.sel);return null;}
 function tipRect(){const it=TT.list[TT.i];if(!it)return null;const g=it.tgt;if(g.r)return typeof g.r==='function'?g.r():g.r;const e=tgtEl(g);if(!e||!(g.ui?e.offsetWidth>0:visible(e)))return null;
   const r=e.getBoundingClientRect(),a=toGame(r.left,r.top),b=toGame(r.right,r.bottom);return {x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y};}
 // where things sit in the tip layer (the frame's own 720 x 1280 units, after any zoom)
 function uiRect(e){const L=el('a11yUi').getBoundingClientRect(),k=L.width/W||1,r=e.getBoundingClientRect();return {x:(r.left-L.left)/k,y:(r.top-L.top)/k,w:r.width/k,h:r.height/k};}
 const inter=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+const OBST_SOFT='.overlay.show > *:not(.menu):not(.panel),.overlay.show .panel > *:not(.menu),.overlay.show p,#a11yUi .cap';
 const OBST='.overlay.show .mi,.overlay.show button,.overlay.show .card,.overlay.show .pk,.overlay.show .big,.overlay.show .logo,.overlay.show h1,.overlay.show h2,.overlay.show input,.overlay.show select,#menuBtn,#a11yBtns .ab.on,#touch .tbtn,#joyBase,#pcBar';
 // everything a tip must not sit on: the other parts of this screen that have a tip, plus every button and menu choice
+function coachR(){const c=window.COACH_R;if(!c||performance.now()-c.t>250)return null;const a=gameToLocal(c.x,c.y),b=gameToLocal(c.x+c.w,c.y+c.h);return {x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y};}
 function obstacles(){const out=[];
   try{for(const c of canvasTips(TT.key||'')){const r=typeof c.r==='function'?c.r():c.r;if(!r)continue;const a=gameToLocal(r.x,r.y),b=gameToLocal(r.x+r.w,r.y+r.h);out.push({x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y});}}catch(e){}
-  try{for(const e of document.querySelectorAll(OBST)){if(!e.getBoundingClientRect||e.closest('#a11yTip'))continue;const r=uiRect(e);if(r.w>2&&r.h>2&&r.w*r.h<W*H*0.35&&r.x<W&&r.y<H&&r.x+r.w>0&&r.y+r.h>0)out.push(r);}}catch(e){}
+  for(const o of out)o.k=3;
+  // buttons and menu choices matter most; titles, notes and hints a little less, but a tip still keeps off them when it can
+  const take=(sel,k)=>{try{for(const e of document.querySelectorAll(sel)){if(!e.getBoundingClientRect||e.closest('#a11yTip'))continue;const r=uiRect(e);
+    if(r.w>2&&r.h>2&&r.w*r.h<W*H*0.35&&r.x<W&&r.y<H&&r.x+r.w>0&&r.y+r.h>0){r.k=k;out.push(r);}}}catch(e){}};
+  take(OBST,3);take(OBST_SOFT,1);const cr=coachR();if(cr){cr.k=2;out.push(cr);}
   return out;}
 // the clear spot nearest the thing it explains: next to it if that's free, otherwise anywhere on screen with the least overlap
 function spot(R,bw,bh,obs){const g=12,cx=R.x+R.w/2,cy=R.y+R.h/2,C=[];
@@ -308,7 +316,7 @@ function spot(R,bw,bh,obs){const g=12,cx=R.x+R.w/2,cy=R.y+R.h/2,C=[];
   for(const f of [0,-0.4,0.4]){add(R.x+R.w+g,cy-bh/2+f*bh);add(R.x-g-bw,cy-bh/2+f*bh);}
   const sx=Math.max(30,(W-bw-12)/6);for(let y=6;y<=H-bh-6;y+=32)for(let x=6;x<=W-bw-6+1;x+=sx)add(x,y);
   const own=obs.filter(o=>inter(o,R)<0.5*o.w*o.h);   // the target itself is not an obstacle (it is checked on its own below)
-  let best=null;for(const c of C){const b={x:c.x,y:c.y,w:bw,h:bh};let ov=inter(b,R)*4;for(const o of own)ov+=inter(b,o);
+  let best=null;for(const c of C){const b={x:c.x,y:c.y,w:bw,h:bh};let ov=inter(b,R)*6;for(const o of own)ov+=inter(b,o)*(o.k||3);
     const s=ov*60+Math.hypot(c.x+bw/2-cx,c.y+bh/2-cy);if(!best||s<best.s)best={x:c.x,y:c.y,s};}
   return best;}
 function tipOpen(list,i,all){if(!list.length)return;TT.list=list;TT.i=i||0;TT.all=!!all;TT.open=true;TT.fading=false;tipShow();}
@@ -349,7 +357,7 @@ function tipPlace(force){if(!TT.open)return;const r=tipRect();if(!r){tipClose();
   const B=el('a11yTip'),bw=B.offsetWidth||320,bh=B.offsetHeight||90,t=now();
   // look for a clear spot when the tip changes, and a few times a second after (things on screen move); stay put unless the new spot is clearly better
   if(force||!TT.at||t-TT.placedT>0.35){TT.placedT=t;const obs=obstacles(),best=spot(R,bw,bh,obs);
-    if(TT.at&&!force){const b0={x:TT.at.x,y:TT.at.y,w:bw,h:bh};let ov=inter(b0,R)*4;for(const o of obs)if(inter(o,R)<0.5*o.w*o.h)ov+=inter(b0,o);
+    if(TT.at&&!force){const b0={x:TT.at.x,y:TT.at.y,w:bw,h:bh};let ov=inter(b0,R)*6;for(const o of obs)if(inter(o,R)<0.5*o.w*o.h)ov+=inter(b0,o)*(o.k||3);
       const s0=ov*60+Math.hypot(b0.x+bw/2-R.x-R.w/2,b0.y+bh/2-R.y-R.h/2);if(s0>best.s+40)TT.at=best;}
     else TT.at=best;}
   const x=TT.at.x,y=TT.at.y;B.style.left=x+'px';B.style.top=y+'px';
@@ -452,8 +460,10 @@ function fit(){fitUi();mag.applied='';applyZoom();}
 function frame(dt){try{const se=document.scrollingElement;if(se&&(se.scrollTop||se.scrollLeft)){se.scrollTop=0;se.scrollLeft=0;}   // the page itself never scrolls (a zoomed button pulled into view would shift the whole game)
   magFrame(dt);capFrame();tipFrame(dt);toFrame(dt);
   el('a11yHelp').classList.toggle('on',!!settings.tooltips&&TT.avail>0&&mode!=='punt');el('a11yHelp').classList.toggle('lit',TT.open);
-  el('a11yMag').classList.toggle('on',!!settings.mag&&!(G&&FIELD.includes(mode)&&!TOUCH));el('a11yMag').classList.toggle('lit',!!settings.mag&&mag.on);
-  el('a11yBtns').style.top=(G&&['playcall','dead','presnap','live','punt','half','entrance','finale','over','pause','bench'].includes(mode)?128:8)+'px';
+  el('a11yMag').classList.toggle('on',!!settings.mag&&!(G&&FIELD.includes(mode)&&!isTouch()));el('a11yMag').classList.toggle('lit',!!settings.mag&&mag.on);
+  let bt=G&&['playcall','dead','presnap','live','punt','half','entrance','finale','over','pause','bench'].includes(mode)?128:8;
+  const cr=G&&coachR();if(cr&&cr.x+cr.w>W-70&&cr.y<bt+116&&cr.y+cr.h>bt)bt=Math.round(cr.y+cr.h+8);   // the ? and magnifier buttons step below the coach's box
+  if(A.btnTop!==bt){A.btnTop=bt;el('a11yBtns').style.top=bt+'px';}
   if(AC&&!A.audioDone){A.audioDone=true;audio();}}catch(e){console.error(e);}}
 applyAll();fitUi();
 return {fit,frame,audio,snd,say,cap:(k,t)=>cap(k,t),mag,

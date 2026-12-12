@@ -291,9 +291,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.8"></script>
+<script src="models.js?v=0.14.9"></script>
 <script>
-const VERSION='0.14.8';
+const VERSION='0.14.9';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -2485,12 +2485,14 @@ function drawCoach(){
   const bt=G.btip;if(bt){drawBiteTip(bt);return;}
   const t=coachTip();if(!t)return;ctx.save();ctx.font='bold 25px Roboto Condensed, Arial';
   const bw=W-60,lines=wrapText(t,bw-60),bh=26+lines.length*31,x=30,y=bt?HUD+250:HUD+(touchOn?58:16);if(bt)ctx.globalAlpha=Math.min(1,bt.life*3);
+  window.COACH_R={x,y,w:bw,h:bh,t:performance.now()};   // tool tips keep off the coach's box
   const ga=ctx.globalAlpha;ctx.globalAlpha=0.94*ga;ctx.fillStyle='#10200b';ctx.fillRect(x,y,bw,bh);ctx.globalAlpha=ga;ctx.strokeStyle='#9dff57';ctx.lineWidth=2;ctx.strokeRect(x,y,bw,bh);
   ctx.fillStyle='#9dff57';ctx.fillRect(x,y,8,bh);ctx.font='20px Bangers, Arial';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('TIP',x+18,y+14);
   ctx.font='bold 25px Roboto Condensed, Arial';ctx.fillStyle='#f2f7ea';lines.forEach((l,i)=>ctx.fillText(l,x+62,y+12+i*31));ctx.restore();}
 function drawBiteTip(bt){   // the first-time bite tip: a few words, big, centered under the banner
   ctx.save();ctx.globalAlpha=Math.min(1,bt.life*3);ctx.font='bold 38px Roboto Condensed, Arial';
   const lines=wrapText(bt.text,W-140),tw=Math.max(...lines.map(l=>ctx.measureText(l).width)),bw=Math.min(W-40,tw+70),bh=30+lines.length*46,x=(W-bw)/2,y=HUD+262;
+  window.COACH_R={x,y,w:bw,h:bh,t:performance.now()};
   const ga=ctx.globalAlpha;ctx.globalAlpha=0.94*ga;ctx.fillStyle='#10200b';ctx.fillRect(x,y,bw,bh);ctx.globalAlpha=ga;ctx.strokeStyle='#9dff57';ctx.lineWidth=3;ctx.strokeRect(x,y,bw,bh);
   ctx.fillStyle='#f2f7ea';ctx.textAlign='center';ctx.textBaseline='top';lines.forEach((l,i)=>ctx.fillText(l,W/2,y+16+i*46));ctx.restore();}
 function drawBig(){
@@ -3080,16 +3082,16 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.8"></script>
-<script src="halftime.js?v=0.14.8"></script>
-<script src="ceremony.js?v=0.14.8"></script>
-<script src="season.js?v=0.14.8"></script>
-<script src="yard.js?v=0.14.8"></script>
-<script src="altar.js?v=0.14.8"></script>
-<script src="book.js?v=0.14.8"></script>
-<script src="playbook.js?v=0.14.8"></script>
-<script src="a11y.js?v=0.14.8"></script>
-<script src="wide.js?v=0.14.8"></script>
-<script src="poki.js?v=0.14.8"></script>
+<script src="field.js?v=0.14.9"></script>
+<script src="halftime.js?v=0.14.9"></script>
+<script src="ceremony.js?v=0.14.9"></script>
+<script src="season.js?v=0.14.9"></script>
+<script src="yard.js?v=0.14.9"></script>
+<script src="altar.js?v=0.14.9"></script>
+<script src="book.js?v=0.14.9"></script>
+<script src="playbook.js?v=0.14.9"></script>
+<script src="a11y.js?v=0.14.9"></script>
+<script src="wide.js?v=0.14.9"></script>
+<script src="poki.js?v=0.14.9"></script>
 </body>
 </html>
