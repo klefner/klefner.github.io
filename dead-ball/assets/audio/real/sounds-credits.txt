@@ -1,7 +1,7 @@
 Rotball - Graveyard sound effects (assets/audio/real/)
 Compiled and processed for Rotball by Draclif Games.
 
-Every sound below comes from a page on opengameart.org whose license was checked to be CC0 1.0
+Every sound below comes from a page on opengameart.org or freesound.org whose license was checked to be CC0 1.0, except the raven calls, which are a public-domain U.S. National Park Service recording hosted on Wikimedia Commons
 (Creative Commons Zero, public domain dedication: https://creativecommons.org/publicdomain/zero/1.0/).
 CC0 asks for no attribution; the original uploaders are listed anyway as a courtesy and as a record of where each file came from.
 Licenses checked on the source pages on 2026-12-12. Pages offering several licenses or any non-CC0 license were not used.
@@ -10,7 +10,7 @@ Processing by Draclif Games: cut to a single event, silence trimmed, short fades
 loudness normalized (one-shots about -16 to -18 LUFS, wind/rumble beds about -18 to -25 LUFS, peaks at or below -1.5 dBFS),
 then encoded as Ogg Vorbis (q2) and MP3 (64 kbps). Each sound ships as NAME.ogg and NAME.mp3.
 
-Not found as CC0 on opengameart.org: an owl hoot, and a zombie voice saying "brains". kenney.nl could not be reached from the build machine; the Kenney sounds used here are Kenney's own CC0 uploads on opengameart.org.
+Owl hoots, "brains" vocals and brain-munch crunches come from freesound.org (CC0 only, checked per sound; downloaded as Freesound's high-quality previews). kenney.nl could not be reached from the build machine; the Kenney sounds used here are Kenney's own CC0 uploads on opengameart.org.
 
 == Lightning crack ==
 lightning_crack_1.ogg / lightning_crack_1.mp3  (2.0 s)
@@ -432,3 +432,80 @@ toon_squeak_4.ogg / toon_squeak_4.mp3  (0.8 s)
    Source: "Squeak toy sounds" by bart - https://opengameart.org/content/squeak-toy-sounds
    Original file: squeak toy - squeak1.wav
    License: CC0 1.0 (public domain)
+
+== Owl ==
+owl_hoot_1.ogg / owl_hoot_1.mp3  (4.4 s)
+   Source: "Owl Hoot" by Breviceps - https://freesound.org/people/Breviceps/sounds/465697/
+   License: CC0 1.0 (public domain)
+
+owl_hoot_2.ogg / owl_hoot_2.mp3  (4.0 s)
+   Source: "owl.wav" by Anthousai - https://freesound.org/people/Anthousai/sounds/398734/
+   License: CC0 1.0 (public domain)
+
+owl_hoot_3.ogg / owl_hoot_3.mp3  (1.5 s)
+   Source: "Birds of Prey - Great Horned Owl Hooting; Distant, Reverberant" by TheKingOfGeeks360 - https://freesound.org/people/TheKingOfGeeks360/sounds/863463/
+   License: CC0 1.0 (public domain)
+
+owl_hoot_4.ogg / owl_hoot_4.mp3  (2.8 s)
+   Source: "Birds of Prey - Barred Owl Hooting, Distant" by TheKingOfGeeks360 - https://freesound.org/people/TheKingOfGeeks360/sounds/784609/
+   License: CC0 1.0 (public domain)
+
+owl_hoot_5.ogg / owl_hoot_5.mp3  (6.4 s)
+   Source: "Tawny Owl" by faxfaxfax - https://freesound.org/people/faxfaxfax/sounds/655380/
+   License: CC0 1.0 (public domain)
+
+== Zombie "brains" vocal ==
+zombie_brains_1.ogg / zombie_brains_1.mp3  (1.8 s)
+   Source: "Zombie Brains" by Under7dude - https://freesound.org/people/Under7dude/sounds/163443/
+   License: CC0 1.0 (public domain)
+
+zombie_brains_2.ogg / zombie_brains_2.mp3  (2.5 s)
+   Source: "brains! brains?" by chestnutjam - https://freesound.org/people/chestnutjam/sounds/399292/
+   License: CC0 1.0 (public domain)
+
+zombie_brains_3.ogg / zombie_brains_3.mp3  (0.9 s)
+   Source: "brains! brains?" by chestnutjam - https://freesound.org/people/chestnutjam/sounds/399292/
+   License: CC0 1.0 (public domain)
+
+zombie_brains_4.ogg / zombie_brains_4.mp3  (4.4 s)
+   Source: "BRAAAINSS.wav" by CINATITSMR - https://freesound.org/people/CINATITSMR/sounds/407636/
+   License: CC0 1.0 (public domain)
+
+== Raven ==
+raven_caw_1.ogg / raven_caw_1.mp3  (0.4 s)
+   Source: "Yellowstone sound library - Common Raven - 001" by NPS/David Restivo (U.S. National Park Service) - https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Common_Raven_-_001.mp3
+   License: Public domain (work of the U.S. federal government)
+
+raven_caw_2.ogg / raven_caw_2.mp3  (0.9 s)
+   Source: "Yellowstone sound library - Common Raven - 001" by NPS/David Restivo (U.S. National Park Service) - https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Common_Raven_-_001.mp3
+   License: Public domain (work of the U.S. federal government)
+
+raven_call_3.ogg / raven_call_3.mp3  (5.1 s)
+   Source: "Yellowstone sound library - Common Raven - 001" by NPS/David Restivo (U.S. National Park Service) - https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Common_Raven_-_001.mp3
+   License: Public domain (work of the U.S. federal government)
+
+== Brain munch (zombie eating) ==
+brain_munch_1.ogg / brain_munch_1.mp3  (1.1 s)
+   Source: "Wet Crunching 3" by Zott820 - https://freesound.org/people/Zott820/sounds/655706/
+   License: CC0 1.0 (public domain)
+   Note: crunching a bell pepper (foley).
+
+brain_munch_2.ogg / brain_munch_2.mp3  (1.2 s)
+   Source: "Wet Crunching 3" by Zott820 - https://freesound.org/people/Zott820/sounds/655706/
+   License: CC0 1.0 (public domain)
+   Note: crunching a bell pepper (foley).
+
+brain_munch_3.ogg / brain_munch_3.mp3  (1.6 s)
+   Source: "Wet Crunching 3" by Zott820 - https://freesound.org/people/Zott820/sounds/655706/
+   License: CC0 1.0 (public domain)
+   Note: crunching a bell pepper (foley).
+
+brain_munch_4.ogg / brain_munch_4.mp3  (0.8 s)
+   Source: "Wet Crunching 2" by Zott820 - https://freesound.org/people/Zott820/sounds/655707/
+   License: CC0 1.0 (public domain)
+   Note: crunching a bell pepper (foley).
+
+brain_munch_5.ogg / brain_munch_5.mp3  (2.1 s)
+   Source: "Wet Crunching 2" by Zott820 - https://freesound.org/people/Zott820/sounds/655707/
+   License: CC0 1.0 (public domain)
+   Note: crunching a bell pepper (foley).
