@@ -167,6 +167,7 @@ canvas{display:block;width:720px;height:1280px;background:#000}
  <div class="panel">
   <div class="xclose" id="howX" role="button" tabindex="0" aria-label="Close How to Play" title="Close (Esc)"></div>
   <h1>How to Play</h1>
+ <div data-i18n="howCore">
   <h2>Quick start</h2>
   <ul>
    <li><b>Pick a play</b>, then move your player (yellow ring) with the stick, WASD or by holding the mouse.</li>
@@ -184,6 +185,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
   <p>You can see it happen: the brain at the top of the screen and in your runner's hands loses a chunk with every bite and turns greener, and a defender chomps it on the field.</p>
   <p>The third bite is a turnover at that spot: <b>BRAIN EATEN!</b> The defense devours it, so there's no brain left to score with, and a ghost brings a fresh brain for the other team. With two bites taken you can call <b>Head Punt</b> instead of a play: the team lines up, the brain is snapped, and your quarterback heads it sky-high (zombies can't kick). It splats down 35 yards away and the other team starts there. Tap to skip it.</p>
   <p>The last bite also opens four <b>Specials</b>, on the Specials page next to the Head Punt (keys <span class="kbd">K</span> <span class="kbd">C</span> <span class="kbd">T</span> <span class="kbd">R</span> show each card). <b>Skull Goal</b>: your QB pops his head off and two linemen catapult it through bone goalposts for 3 points; the card shows the distance and the odds, and a miss hands the other team the ball where you stand. <b>Coffin Push</b>: your back lies down in a coffin and the whole team shoves it like a sled, good for a few hard yards, but the lid can fly open. <b>Tombstone Pyramid</b>: two linemen climb a tombstone, the back climbs them and topples head first over the line; made for the goal line, but a Blitz or Horde Wall can knock the bottom out. <b>Arm Cannon</b>: a lineman tears off his own arm and flings the brain 20 to 40 yards with it. Wild, and he plays one-armed after. The CPU uses them too, and your defense call changes how well they work.</p>
+ </div>
+ <div data-i18n="howMore"></div>
+ <div data-noi18n>
   <h2>Limbs</h2>
   <table>
    <tr><th>Lost</th><th>Effect</th></tr>
@@ -300,6 +304,7 @@ canvas{display:block;width:720px;height:1280px;background:#000}
   </table>
   <p><b>Dive aim</b> (Settings › Controls): with <b>Auto-aim</b>, a <b style="color:#ff3b3b">red ring</b> shows under the ball carrier whenever he's in front of you and close enough. Dive then and your zombie goes right at him, even if he cuts. He can still break the tackle or juke a late dive. Nobody ringed? The dive goes the way you point. <b>Manual</b> dives go the way you point, with a little help. <b>Auto switch</b> (on by default) makes you the defender best placed to stop the runner; <span class="kbd" data-key="switch">Tab</span> or SWITCH does the same in one press.</p>
   <p>The player you control has a <b style="color:#ffe14a">yellow ring</b>. When your quarterback's ring <b style="color:#ff3b3b">flashes red</b>, a rusher is about to hit him: throw now. After you throw, your receiver runs to the <b>X</b> where the brain will land and dives if he's just short. When he catches it, you take him over and run.</p>
+ </div>
   <div class="btnrow"><div class="btn" id="howBack">Back</div></div>
  </div>
 </div>
@@ -353,9 +358,10 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.25"></script>
+<script src="i18n.js?v=0.14.26"></script>
+<script src="models.js?v=0.14.26"></script>
 <script>
-const VERSION='0.14.25';
+const VERSION='0.14.26';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -1026,7 +1032,7 @@ function toggleSound(){settings.sound=!settings.sound;if(!settings.sound)musicSt
 
 // ===== music + screen sound (title screen): song, crowd, and a vampire quip =====
 const TRACKS=[{id:'march',name:"Zombies' March"},{id:'shuffle',name:'Creep Show Shuffle'},{id:'tarantella',name:'Skeleton Tarantella'},{id:'surf',name:'Graveyard Surf'},{id:'crusher',name:'Bone Crusher'}];
-settings.music={hullabaloo:'shuffle',hallow:'tarantella'}[settings.music]||settings.music;   // the two tracks retired in 0.14.25 hand over to their replacements
+settings.music={hullabaloo:'shuffle',hallow:'tarantella'}[settings.music]||settings.music;   // the two tracks retired in 0.14.26 hand over to their replacements
 if(!settings.music||(settings.music!=='off'&&!TRACKS.some(t=>t.id===settings.music)))settings.music='march';
 const music={el:null,g:null,tok:0,duck:false};
 function musicLevel(){if(mode==='live'||mode==='pause'||mode==='bench'||mode==='half'||mode==='entrance'||mode==='ceremony')return 0;   // the walk-out anthem has the stage to itself
@@ -2844,7 +2850,7 @@ function coachTip(){   // the guided first drive: one short tip for whatever the
   if(c&&B.state==='held'&&B.carrier===c)return T?'Run past the green line. SPRINT gives a burst of speed, STIFF ARM shoves a tackler.':'Run past the green line. Shift gives a burst of speed, Space shoves a tackler.';
   if(B.state==='air')return 'The brain is in the air. Your receiver runs under it. You take him over when he catches it.';
   return null;}
-function wrapText(t,maxW){const words=t.split(' '),lines=[];let cur='';for(const w of words){const n=cur?cur+' '+w:w;if(ctx.measureText(n).width>maxW&&cur){lines.push(cur);cur=w;}else cur=n;}if(cur)lines.push(cur);return lines;}
+function wrapText(t,maxW){if(window.I18N)t=I18N.tr(t);const words=t.split(' '),lines=[];let cur='';for(const w of words){const n=cur?cur+' '+w:w;if(ctx.measureText(n).width>maxW&&cur){lines.push(cur);cur=w;}else cur=n;}if(cur)lines.push(cur);return lines;}
 function drawCoach(){
   const bt=G.btip;if(bt){drawBiteTip(bt);return;}
   const t=coachTip();if(!t)return;ctx.save();ctx.font='bold 25px Roboto Condensed, Arial';
@@ -3450,17 +3456,17 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.25"></script>
-<script src="halftime.js?v=0.14.25"></script>
-<script src="ceremony.js?v=0.14.25"></script>
-<script src="season.js?v=0.14.25"></script>
-<script src="yard.js?v=0.14.25"></script>
-<script src="altar.js?v=0.14.25"></script>
-<script src="book.js?v=0.14.25"></script>
-<script src="playbook.js?v=0.14.25"></script>
-<script src="specials.js?v=0.14.25"></script>
-<script src="a11y.js?v=0.14.25"></script>
-<script src="wide.js?v=0.14.25"></script>
-<script src="poki.js?v=0.14.25"></script>
+<script src="field.js?v=0.14.26"></script>
+<script src="halftime.js?v=0.14.26"></script>
+<script src="ceremony.js?v=0.14.26"></script>
+<script src="season.js?v=0.14.26"></script>
+<script src="yard.js?v=0.14.26"></script>
+<script src="altar.js?v=0.14.26"></script>
+<script src="book.js?v=0.14.26"></script>
+<script src="playbook.js?v=0.14.26"></script>
+<script src="specials.js?v=0.14.26"></script>
+<script src="a11y.js?v=0.14.26"></script>
+<script src="wide.js?v=0.14.26"></script>
+<script src="poki.js?v=0.14.26"></script>
 </body>
 </html>

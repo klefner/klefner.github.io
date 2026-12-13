@@ -186,6 +186,7 @@ const MENU_TIPS=[
   [/^Screen text size/,'Bigger text, easier colors, a magnifier and a calmer screen.'],
   [/^Help & Captions/,'Tool tips, coaching tips, and captions for what you hear.'],
   [/^Exit Game/,'Close the game.'],
+  [/^\W*Language\b/,'Pick the language for menus and help. Auto follows your device. The announcer and the songs stay in English.'],
   [/^Match\b/,'How long a game lasts. Quick is 2 halves, Classic is 4 quarters.'],
   [/^Difficulty/,'How tough the other team plays.'],
   [/^Controls (Simple|Pro)/,'Simple: one button throws to the open player. Pro: you pick each receiver and get a SWITCH button.'],
@@ -314,7 +315,7 @@ function gather(key){const out=[],seenT=new Set(),add=(t,tgt,y)=>{if(!t||seenT.h
     if(key==='howto'){const h=ov.querySelector('.panel h1');if(h)add(D('Scroll down to read it all. Click the X at the top right, or press Esc, to close it any time.','Swipe up to read it all. Tap the X at the top right to close it any time.'),{sel:'.panel h1',ov},0);}
     for(const [s,t] of SEL_TIPS){const e=ov.querySelector(s);if(visible(e)){const g=elCenterGame(e);add(t,{sel:s,ov},g?g.y:0);}}
     for(const m of ov.querySelectorAll('.menu'))for(const b of m.querySelectorAll('.mi')){if(b.classList.contains('dis')&&b.classList.contains('hdr'))continue;
-      const txt=strip(b.innerHTML);const hit=MENU_TIPS.find(([re])=>re.test(txt));if(hit&&visible(b)){const g=elCenterGame(b);add(hit[1],{menu:m.id,idx:b.dataset.idx,ov},g?g.y:0);}}}
+      const txt=window.I18N?I18N.en(b):strip(b.innerHTML);const hit=MENU_TIPS.find(([re])=>re.test(txt));if(hit&&visible(b)){const g=elCenterGame(b);add(hit[1],{menu:m.id,idx:b.dataset.idx,ov},g?g.y:0);}}}
   if((key==='playcall'||key==='field')&&visible($('menuBtn')))add('Pause the game.',{sel:'#menuBtn',ov:wrap},70);
   if(key==='field'&&touchDev())for(const [s,t] of TOUCH_TIPS){const e=document.querySelector(s);if(visible(e)&&!e.classList.contains('hide')){const g=elCenterGame(e);add(t,{sel:s,ov:document},g?g.y:H);}}
   if(key==='field')add(D('Press ? (or click the ? button) during a play to call a timeout and see these tips again.','Tap the ? button during a play to call a timeout and see these tips again.'),{sel:'#a11yHelp',ov:document,ui:true},9999);
@@ -501,7 +502,9 @@ function a11yClose(){const id=A.cat;A.sub=false;A.cat=null;sfx.select&&sfx.selec
   const j=settingsMenu.items.findIndex(x=>x.cat===id);if(j>=0)settingsMenu.i=j;settingsMenu.render();showOverlay('settings');}
 // the Settings screen itself: just the five pages and Back
 {const back=settingsMenu.items.find(x=>lbl(x)==='Back');
- settingsMenu.items=[...CATS.map(C=>({label:C.name,sub:C.sub,cat:C.id,act:()=>catOpen(C.id)})),back];settingsMenu.i=0;settingsMenu.render();}
+ const langRow=window.I18N?{label:()=>`<span>&#127760; Language</span><span class="kk" data-noi18n>${I18N.label()}</span>`,
+   act:()=>{I18N.cycle(1);settings.lang=I18N.pref;save();},side:d=>{I18N.cycle(d);settings.lang=I18N.pref;save();}}:null;   // six languages (i18n.js)
+ settingsMenu.items=[...CATS.map(C=>({label:C.name,sub:C.sub,cat:C.id,act:()=>catOpen(C.id)})),...(langRow?[langRow]:[]),back];settingsMenu.i=0;settingsMenu.render();}
 // Esc on a page goes back to Settings; the Keys screen opened from Controls comes back to Controls
 {const cs=closeSettings;closeSettings=function(){if(A.sub){a11yClose();return;}return cs.apply(this,arguments);};
  const ck=closeKeys;closeKeys=function(){const r=ck.apply(this,arguments);if(A.keysFrom){const c=A.keysFrom;A.keysFrom=null;catOpen(c);const j=a11yMenu.items.findIndex(x=>x===R.keys);if(j>=0){a11yMenu.i=j;a11yMenu.render();}}return r;};
