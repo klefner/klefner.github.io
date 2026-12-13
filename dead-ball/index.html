@@ -358,10 +358,10 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="i18n.js?v=0.14.29"></script>
-<script src="models.js?v=0.14.29"></script>
+<script src="i18n.js?v=0.14.30"></script>
+<script src="models.js?v=0.14.30"></script>
 <script>
-const VERSION='0.14.29';
+const VERSION='0.14.30';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -428,6 +428,9 @@ const DEF_PLAYS=[
    svg:'<circle cx="36" cy="42" r="5" fill="#ff7a5a"/><circle cx="48" cy="40" r="5" fill="#ff7a5a"/><circle cx="60" cy="42" r="5" fill="#ff7a5a"/><circle cx="72" cy="40" r="5" fill="#ff7a5a"/><circle cx="84" cy="42" r="5" fill="#ff7a5a"/><path d="M36 36 L40 28 M60 36 L60 28 M84 36 L80 28" stroke="#ff7a5a" stroke-width="2"/>'}];
 // how the play-call screen pages: 4 cards a page. Run plays hand the brain off by themselves at these times.
 const PC_PER=4,HANDOFF={dive:0.32,sweep:0.3,draw:0.95};
+// My Playbook (designer.js): a drawn play hands off like a Dive when its back runs, and reads to the CPU as the built-in play it most resembles
+const hoT=id=>HANDOFF[id]!=null?HANDOFF[id]:(typeof MYPB!=='undefined'?MYPB.hand(id):null);
+const kindOf=id=>(typeof MYPB!=='undefined'&&MYPB.kind(id))||id;
 const HEAD_PUNT={id:'headpunt',name:'Head Punt',d:'Give up the ball on purpose: your QB heads the brain 35 yards downfield. Avoids the third bite.',
    svg:'<circle cx="60" cy="50" r="5" fill="#9dff57"/><path d="M60 44 Q60 4 60 6" stroke="#ffd84a" stroke-width="3" stroke-dasharray="4 3" fill="none" marker-end="url(#a)"/><circle cx="60" cy="10" r="6" fill="#8dab78" stroke="#ffd84a" stroke-width="1.5"/>'};
 // Season trick plays, bought in the Playbook. Each one shows up in your play calls once you own it.
@@ -510,7 +513,7 @@ function audioInit(){annUnlock();
   try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
   if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const out=AC.createGain();out.gain.value=0.6;out.connect(AC.destination);master=AC.createGain();master.connect(out);musicBus=AC.createGain();musicBus.connect(out);voiceBus=AC.createGain();voiceBus.connect(out);if(window.A11Y)A11Y.audio();decodeAll();}catch(e){AC=null;return;}}
   if(AC.state!=='running')AC.resume().catch(()=>{});
-  if(mode==='title'||((mode==='howto'||mode==='settings')&&!G))setTimeout(()=>{if(mode==='title'||((mode==='howto'||mode==='settings')&&!G))screenSound('title');},60);
+  if(mode==='title'||((mode==='howto'||mode==='settings'||mode==='myplays')&&!G))setTimeout(()=>{if(mode==='title'||((mode==='howto'||mode==='settings'||mode==='myplays')&&!G))screenSound('title');},60);
   else if(G&&settings.sound&&settings.music!=='off'&&!music.el)musicPlay();
   if(!unlocked){unlocked=true;
     try{const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0);}catch(e){}
@@ -546,7 +549,7 @@ function playS(group,vol=1,rate=null,delay=0,fx=null){
 let amb=null;
 const CROWD={hype:[0,0],live:[0,0],gap:false};
 const sidePan=t=>t==null?0:(t===0?-0.8:0.8);
-function ambUpdate(){const want=((!!G&&['playcall','presnap','live','dead','half'].includes(mode))||mode==='title'||mode==='season'||mode==='yard'||((mode==='howto'||mode==='settings')&&!G))&&sfx.ok();
+function ambUpdate(){const want=((!!G&&['playcall','presnap','live','dead','half'].includes(mode))||mode==='title'||mode==='season'||mode==='yard'||((mode==='howto'||mode==='settings'||mode==='myplays')&&!G))&&sfx.ok();
   if(want&&!amb&&SND.buf.crowd_amb){try{amb={};for(const t of [0,1]){const s=AC.createBufferSource();s.buffer=SND.buf.crowd_amb;s.loop=true;s.playbackRate.value=t?1.04:0.97;
       const g=AC.createGain();g.gain.value=0;let out=s;if(AC.createStereoPanner){const pn=AC.createStereoPanner();pn.pan.value=sidePan(t);s.connect(pn);out=pn;}
       out.connect(g);g.connect(master);s.start(0,t*7.3);amb[t]={s,g,lv:-1};}}catch(e){amb=null;}}
@@ -1037,7 +1040,7 @@ if(!settings.music||(settings.music!=='off'&&!TRACKS.some(t=>t.id===settings.mus
 const music={el:null,g:null,tok:0,duck:false};
 function musicLevel(){if(mode==='live'||mode==='pause'||mode==='bench'||mode==='half'||mode==='entrance'||mode==='ceremony')return 0;   // the walk-out anthem has the stage to itself
               // never during a live play
-  const base=(mode==='title'||mode==='season'||mode==='yard'||mode==='half'||mode==='over'||((mode==='howto'||mode==='settings')&&!G))?0.5:0.3;return music.duck?base*0.36:base;}
+  const base=(mode==='title'||mode==='season'||mode==='yard'||mode==='half'||mode==='over'||((mode==='howto'||mode==='settings'||mode==='myplays')&&!G))?0.5:0.3;return music.duck?base*0.36:base;}
 function musicUpdate(){if(!music.g||!AC)return;const v=musicLevel();if(v===music.lv)return;
   music.lv=v;try{music.g.gain.setTargetAtTime(v,AC.currentTime,v===0?0.12:0.6);}catch(e){}}
 function musicPlay(){if(!AC||!settings.sound||settings.music==='off')return musicStop();
@@ -1103,6 +1106,7 @@ const titleMenu=new Menu($('titleMenu'),[
   {label:'Quick Game',sub:'one game against a random rival',act:()=>{if(typeof quickOpen==='function')quickOpen();else{leagueReset();startGame();}}},
   {label:'Season',get sub(){return typeof seasonLabel==='function'?seasonLabel():'';},act:()=>seasonOpen()},
   {label:'Continue',get hidden(){return !hasSave();},get sub(){return saveLabel();},act:()=>continueGame()},
+  {label:'My Playbook',sub:'draw your own plays',act:()=>{if(typeof MYPB!=='undefined')MYPB.open();}},
   {label:'How to Play',act:()=>showHowTo()},
   {label:'Settings',act:()=>showSettings()},
   {label:'Exit Game',hidden:!!window.ROTBALL_POKI,act:()=>exitGame()}]);
@@ -1124,6 +1128,7 @@ const pauseMenu=new Menu($('pauseMenu'),[
   {label:'Resume',sub:()=>typeof pitchName==='function'?pitchName():'',act:()=>resumeGame()},
   {label:'The Coffin Corner',get hidden(){try{return !(G&&G.season&&G.season.benchList);}catch(e){return true;}},get disabled(){try{return prevMode==='live';}catch(e){return false;}},   // try: the menu is built before G exists
     get sub(){return prevMode==='live'?'swaps wait for the whistle: pause between plays':'swap zombies between the field and the bench';},act:()=>benchOpen()},
+  {label:'My Playbook',get disabled(){try{return prevMode==='live';}catch(e){return false;}},get sub(){try{return prevMode==='live'?'pause between plays to draw plays':'draw your own plays';}catch(e){return '';}},act:()=>{if(typeof MYPB!=='undefined')MYPB.open();}},
   {label:'Settings',act:()=>showSettings()},
   {label:'How to Play',act:()=>showHowTo()},
   {label:'Save & Quit to Title',sub:'continue later from the last play call',act:()=>saveAndQuit()},
@@ -1202,6 +1207,7 @@ function benchClose(){mode='pause';activeMenu=pauseMenu;pauseMenu.render();showO
 function onKey(c){
   if(skipFn())return;   // skippable shows are skipped only by holding the skip box (see HOLD below), never by a key press
   if(mode==='yard'){if(typeof yardKey==='function')yardKey(c);return;}
+  if(mode==='myplays'){if(typeof MYPB!=='undefined')MYPB.key(c);return;}
   if(mode==='season'&&(c==='Escape'||c==='Backspace')){seasonEsc();return;}
   if(['title','pause','over','exit','season'].includes(mode)){if(mode==='pause'&&c==='Escape'){resumeGame();return;}activeMenu&&activeMenu.key(c);return;}
   if(mode==='bench'){if(c==='Escape'||c==='Backspace')benchBack();else activeMenu&&activeMenu.key(c);return;}
@@ -1337,6 +1343,17 @@ function cpuDefCall(){const w={blitz:2.2,zone:1.8,man:2.6,spy:1.5,press:1.6,prev
   if(late&&lead>0&&lead<=7){w.prevent+=3;w.blitz*=0.5;}                     // protect a one-score lead: nothing deep
   if(f*(G.los-(f>0?110:10))>-12){w.wall+=1.2;w.press+=1;w.prevent*=0.3;}     // backed up to our own goal line: no room to drop deep
   idnTilt(w,'def',P.def);return weighted(callRead(w,G.callHist&&G.callHist.off,COUNTER_DEF));}
+// the play-call pages for this snap (also rebuilt when you draw a play from the pause menu during a play call)
+function pcBuild(){const P=G.play,userOff=P.off===G.userTeam;
+  const tricks=((G.tricks&&G.tricks[P.off])||[]).filter(k=>k!=='fakepunt'||G.stage>=2).map(k=>TRICK_PLAYS[k]).filter(Boolean);   // a fake punt only fools anyone when a real one is on the table
+  // pages of 4: the classic plays, the new ones, then Specials (Head Punt and any trick plays you own)
+  const sps=userOff&&G.stage>=2&&typeof specialCards==='function'?specialCards():[];   // the third bite's Specials (specials.js)
+  const base=userOff?OFF_PLAYS:DEF_PLAYS,spec=userOff?(G.stage>=2?[HEAD_PUNT]:[]).concat(sps,tricks):[];
+  const mine=typeof MYPB!=='undefined'?MYPB.cards(userOff?'off':'def'):[];   // My Playbook: your drawn plays get their own pages after the built-ins
+  pcPages=[];for(let i=0;i<base.length;i+=PC_PER)pcPages.push(base.slice(i,i+PC_PER));for(let i=0;i<mine.length;i+=PC_PER)pcPages.push(mine.slice(i,i+PC_PER));for(let i=0;i<spec.length;i+=PC_PER)pcPages.push(spec.slice(i,i+PC_PER));
+  pcCards=pcPages.flat();pcKeys={};base.forEach((c,i)=>pcKeys[c.id]=String(i+1));tricks.forEach((c,i)=>pcKeys[c.id]=['9','0'][i]||'');pcKeys.headpunt='H';for(const c of sps)pcKeys[c.id]=c.key;
+  const side=userOff?'off':'def';pcPage=Math.min(((G.pcPage||{})[side])||0,pcPages.length-1);pcSel=pcCards.indexOf(pcPages[pcPage][0]);
+}
 function toPlayCall(){
   G.sfx=[];G.hintMsg=null;for(const tm of G.teams)for(const p of tm){p.perfectThrow=false;p.reachT=p.slipT=p.noTackle=p.sandT=p.dead=p.bail=p.rigor=0;}
   if(G.brawl){G.brawl.a.brawling=G.brawl.b.brawling=false;G.brawl=null;}
@@ -1347,13 +1364,7 @@ function toPlayCall(){
   if(userOff)P.defCall=cpuDefCall();else P.offCall=cpuOffCall();
   if(!userOff&&P.offCall==='headpunt'){headPunt();return;}
   if(coachOn()&&G.coach.def>=1&&G.coach.off>=2){G.coach.done=true;settings.tips=false;store.set('rotball_settings',settings);tick('Tips off. You can turn them back on in Settings.');}
-  const tricks=((G.tricks&&G.tricks[P.off])||[]).filter(k=>k!=='fakepunt'||G.stage>=2).map(k=>TRICK_PLAYS[k]).filter(Boolean);   // a fake punt only fools anyone when a real one is on the table
-  // pages of 4: the classic plays, the new ones, then Specials (Head Punt and any trick plays you own)
-  const sps=userOff&&G.stage>=2&&typeof specialCards==='function'?specialCards():[];   // the third bite's Specials (specials.js)
-  const base=userOff?OFF_PLAYS:DEF_PLAYS,spec=userOff?(G.stage>=2?[HEAD_PUNT]:[]).concat(sps,tricks):[];
-  pcPages=[];for(let i=0;i<base.length;i+=PC_PER)pcPages.push(base.slice(i,i+PC_PER));for(let i=0;i<spec.length;i+=PC_PER)pcPages.push(spec.slice(i,i+PC_PER));
-  pcCards=pcPages.flat();pcKeys={};base.forEach((c,i)=>pcKeys[c.id]=String(i+1));tricks.forEach((c,i)=>pcKeys[c.id]=['9','0'][i]||'');pcKeys.headpunt='H';for(const c of sps)pcKeys[c.id]=c.key;
-  const side=userOff?'off':'def';pcPage=Math.min(((G.pcPage||{})[side])||0,pcPages.length-1);pcSel=pcCards.indexOf(pcPages[pcPage][0]);
+  pcBuild();
   pcMax=pcPages.length>1?13:10;pcTimer=pcMax;   // three more seconds to look through the extra pages
   $('pcSide').textContent=userOff?'OFFENSE':'DEFENSE';
   $('pcSit').innerHTML=`${TEAMS[P.off].name} ball on <b>${ballOn(P.off,G.los)}</b> &nbsp;·&nbsp; Bites: <b style="color:${STAGE_COL[G.stage]}">${G.stage} of 3</b> &nbsp;·&nbsp; gain <b>${biteYds()} yards</b> or the defense takes a bite`+(G.stage>=2&&userOff?' &nbsp;·&nbsp; <b style="color:#ffd84a">Head Punt available'+(touchOn?'':' (H)')+'</b>':'')+
@@ -1361,10 +1372,10 @@ function toPlayCall(){
   pcRender();
   mode='playcall';showOverlay('playcall');
 }
-const pcPageName=i=>pcPages[i]&&pcPages[i].some(c=>c.id==='headpunt'||c.trick||c.sp)?'Specials':i===0?'Classics':'More plays';
+const pcPageName=i=>pcPages[i]&&pcPages[i].some(c=>c.my)?'My Plays':pcPages[i]&&pcPages[i].some(c=>c.id==='headpunt'||c.trick||c.sp)?'Specials':i===0?'Classics':'More plays';
 function pcRender(){   // draws the current page of 4 cards and the page bar under them
   const cards=$('cards');cards.innerHTML='';const pg=pcPages[pcPage]||[];
-  pg.forEach(c=>{const i=pcCards.indexOf(c),d=document.createElement('div');d.className='card'+(c.trick?' trick':'')+(c.id==='headpunt'||c.sp?' punt':'')+(i===pcSel?' on':'');d.dataset.id=c.id;
+  pg.forEach(c=>{const i=pcCards.indexOf(c),d=document.createElement('div');d.className='card'+(c.trick?' trick':'')+(c.my?' my':'')+(c.id==='headpunt'||c.sp?' punt':'')+(i===pcSel?' on':'');d.dataset.id=c.id;
     d.innerHTML=`${touchOn?'':`<div class="k">${pcKeys[c.id]||''}</div>`}<div class="n" data-noi18n>${c.name}</div><svg width="120" height="60" viewBox="0 0 120 60">${SVG_DEFS}<rect x="0" y="0" width="120" height="60" rx="6" fill="#1a2d14"/><line x1="0" y1="50" x2="120" y2="50" stroke="#4fb3ff" stroke-width="1.5" stroke-dasharray="4 3"/>${c.svg}</svg><div class="d">${c.d}</div>`;
     d.onmouseenter=()=>{pcSel=i;markCards();};d.onclick=()=>{if(time-pcSwipeAt<0.35)return;audioInit();choosePlay(c.id);};cards.appendChild(d);});
   const n=pcPages.length,nav=$('pcNav');nav.style.display=n>1?'flex':'none';
@@ -1384,7 +1395,7 @@ function choosePlay(id){
   if(id==='headpunt'){showOverlay(null);headPunt();return;}
   if(P.off===G.userTeam)P.offCall=id;else P.defCall=id;
   if(typeof isSpecial==='function'&&isSpecial(P.offCall)){noteCall(P.off===G.userTeam?'off':'def',id);showOverlay(null);startSpecial(P.offCall);return;}
-  {const side=P.off===G.userTeam?'off':'def';noteCall(side,id);(G.pcPage||(G.pcPage={}))[side]=pcPages.findIndex(p=>p.some(c=>c.id===id));}   // next time, open on the page you used
+  {const side=P.off===G.userTeam?'off':'def';noteCall(side,kindOf(id));(G.pcPage||(G.pcPage={}))[side]=pcPages.findIndex(p=>p.some(c=>c.id===id));}   // next time, open on the page you used
   if(coachOn()){if(P.off===G.userTeam)G.coach.off++;else G.coach.def++;}
   showOverlay(null);assignPlay();mode='presnap';call('setup',{team:TEAMS[P.off].name,spot:spotSay(P.off,G.los).replace('his own','their own')},1);if(G.stage===1||G.stage===2)call('stage.'+G.stage,{},1);G.timer=CAD.len;G.hut=false;cadStart();big('SET...',0.7);
 }
@@ -1406,6 +1417,7 @@ function assignPlay(){
     case 'sweep':{const near=sd<0?w1:w2,far=sd<0?w2:w1;R(near,[[3,-sd*2]],'block');R(far,[[4,0]],'block');R(rb,[[0.6,sd*5],[2.5,sd*10]]);P.lane=clamp(MID+sd*10.5,3,FW-3);break;}
     case 'rollout':{const near=sd<0?w1:w2,far=sd<0?w2:w1;P.qbY=clamp(MID+sd*9,4,FW-4);R(near,[[7,0],[13,sd*3]]);R(rb,[[1,sd*5],[4,sd*12]]);R(far,[[5,0],[13,sd*16],[30,sd*22]]);break;}
     case 'curl':R(w1,[[9,0],[7.4,1.6]],'wait');R(w2,[[9,0],[7.4,-1.6]],'wait');R(rb,[[2,-2.5],[5.5,0]],'wait');break;   // turn back to the QB and sit in the hole
+    default:{const my=typeof MYPB!=='undefined'&&MYPB.play(P.offCall);if(my)MYPB.assignOff(my,{qb,rb,w1,w2,ok,f,L});}   // a play from My Playbook
   }
   P.recv={KeyQ:ok(w1)?w1:null,KeyE:ok(w2)?w2:null,KeyV:ok(rb)?rb:null};
   for(const p of Df){p.ai='rush';p.mark=null;p.zone=null;p.zlock=null;p.delay=rand(0.08,0.3)*D().lag;}
@@ -1425,7 +1437,7 @@ function assignPlay(){
       at(lb,5,qb.y-MID);on(c1,w1,6);on(c2,w2,6);at(s,13,0);break;
     case 'press':lb.ai='rush';lb.delay=0.35;c1.ai='man';c1.mark=w1;c2.ai='man';c2.mark=w2;s.ai='deep';at(s,15,0);
       for(const [c,w] of [[c1,w1],[c2,w2]]){if(!ok(w)||w.ai!=='route'||c.out)continue;on(c,w,1.2);   // up in his face at the snap
-        const slip=P.offCall==='bomb'?0.42:P.offCall==='rollout'?0.3:0.2;
+        const slip=kindOf(P.offCall)==='bomb'?0.42:P.offCall==='rollout'?0.3:0.2;
         if(Math.random()<slip){c.delay=0.8;c.whiff=1;}else{w.delay=0.95+Math.random()*0.35;w.jammed=1;}}break;   // he grabs a fistful of jersey, or grabs air and is beaten
     case 'prevent':lb.ai='zone';lb.zone={x:L+f*8,y:MID};c1.ai='cush';c1.mark=w1;c2.ai='cush';c2.mark=w2;s.ai='zone';s.zone={x:L+f*24,y:MID,deep:3};
       at(c1,9,c1.y-MID);at(c2,9,c2.y-MID);at(s,20,0);at(lb,7,0);break;   // everyone backs way off
@@ -1433,7 +1445,8 @@ function assignPlay(){
       const e1=Df[4],e3=Df[6];if(e1&&!e1.out){e1.ai='edge';e1.edge=-1;}if(e3&&!e3.out){e3.ai='edge';e3.edge=1;}
       at(e1,1.1,-5);at(e3,1.1,5);on(c1,w1,6);on(c2,w2,6);break;}   // the end men slide out wide   // the outside linemen rush wide and keep everything inside
     case 'wall':lb.ai='wall';lb.wallPt={x:L+f*1.6,y:MID-2.2};s.ai='wall';s.wallPt={x:L+f*2,y:MID+2.2};s.delay=0;c1.ai='man';c1.mark=w1;c2.ai='man';c2.mark=w2;
-      for(const d of [lb,s])if(!d.out)d.setPt={x:d.wallPt.x+f*0.6,y:d.wallPt.y};break;   // linebacker and safety walk up into the line before the snap   // linebacker and safety walk up into the line
+      for(const d of [lb,s])if(!d.out)d.setPt={x:d.wallPt.x+f*0.6,y:d.wallPt.y};break;
+    default:{const my=typeof MYPB!=='undefined'&&MYPB.play(P.defCall);if(my)MYPB.assignDef(my,{Df,qb,rb,w1,w2,ok,f,L,at,on});}   // a play from My Playbook   // linebacker and safety walk up into the line before the snap   // linebacker and safety walk up into the line
   }
   if(P.offCall==='rigor'&&w1&&w1.dead>0)for(const p of Df)if(p.mark===w1){p.ai='zone';p.zone={x:L+f*7,y:MID};p.mark=null;}   // nobody covers a corpse
   if(P.offCall==='fakepunt')for(const p of Df)p.bail=rand(0.9,1.25);   // everyone turns and runs back for the punt
@@ -1633,6 +1646,8 @@ function carrierAI(c){
     if(dd<1.9&&c.stiffCd<=0&&armsOf(c)>0&&Math.random()<0.08*D().stiff){startStiff(c);c.stiffCd=1.6;}}
   {const P=G.play;if(P&&P.lane!=null&&c===P.carrier&&P.handed){if(Math.abs(P.lane-c.y)>1.6&&P.time<1.8&&f*(c.x-G.los)<2.5){gy+=(P.lane-c.y)*0.45;gx*=0.45;}
     else if(!P.turned){P.turned=1;c.burst=Math.max(c.burst,0.9);}}}   // a sweep gets to the edge, then turns the corner with a burst
+  {const P=G.play,r=P&&P.runPath;if(r&&c===P.carrier&&P.handed&&P.time<3){while(P.rpi<r.length&&Math.hypot(r[P.rpi].x-c.x,r[P.rpi].y-c.y)<1.6)P.rpi++;   // a drawn run (My Playbook): follow the path you drew, then run to daylight
+    if(P.rpi<r.length){const dx=r[P.rpi].x-c.x,dy=r[P.rpi].y-c.y,dd=Math.hypot(dx,dy)||1;gx=gx*0.4+dx/dd*1.4;gy=gy*0.4+dy/dd*1.4;}}}
   if(c.y<4)gy+=(4-c.y)*0.25;if(c.y>FW-4)gy-=(c.y-(FW-4))*0.25;
   gx=f>0?Math.max(gx,0.35):Math.min(gx,-0.35);
   if(!c.burstUsed&&Math.random()<0.012){c.burst=1.1;c.burstUsed=true;}
@@ -1817,13 +1832,13 @@ function throwTo(qb,r){
 function rigorUp(p){p.dead=0;if(p.ai==='dead')p.ai='route';if(!p.rigor)return;p.rigor=0;p.burst=Math.max(p.burst,1.1);p.bubble={t:1.4,text:"I'M ALIVE!"};sfx.snarl&&sfx.snarl();tick(`${p.name} was only playing dead!`);}
 function cpuQB(dt){
   const P=G.play,qb=P.qb,f=dir(P.off),press=pressureOn(qb);
-  const readT=D().read*({slant:0.8,screen:0.6,bomb:1.5,rigor:2,fakepunt:0.5,rollout:0.9,curl:0.85}[P.offCall]||1);
+  const readT=D().read*({slant:0.8,screen:0.6,bomb:1.5,rigor:2,fakepunt:0.5,rollout:0.9,curl:0.85}[kindOf(P.offCall)]||1);
   if(P.offCall==='rollout'&&P.time>0.7){let near=1e9;for(const d of G.teams[P.def])if(!d.out&&!d.blockedBy&&f*(d.x-qb.x)>-1)near=Math.min(near,dist(d,qb));
     if(near>5.5){P.run=true;P.canPass=false;return;}}   // nobody followed him out there: keep it and run
   if(P.time<readT&&press>2.4)return;
   // Hurried (0.14.18): caught before his read is done, he either holds it a beat too long (and eats the sack) or flings it blind.
   // Before, any rusher inside 2.2 yards just made him throw at once, so nobody was ever sacked and a Blitz barely mattered.
-  if(P.time<readT&&press<2.4&&!P.hurry){P.hurry=Math.random()<(P.defCall==='blitz'||P.defCall==='wall'?0.42:0.25)*Math.min(1,readT/2.1)?'hold':'fling';if(P.hurry==='hold')qb.bubble={t:0.8,text:pick(['Uhhh...','Wait... which way?','Brain... freeze...','Mommy?'])};}
+  if(P.time<readT&&press<2.4&&!P.hurry){P.hurry=Math.random()<(kindOf(P.defCall)==='blitz'||P.defCall==='wall'?0.42:0.25)*Math.min(1,readT/2.1)?'hold':'fling';if(P.hurry==='hold')qb.bubble={t:0.8,text:pick(['Uhhh...','Wait... which way?','Brain... freeze...','Mommy?'])};}
   if(P.hurry==='hold'&&press>0.6&&P.time<readT+0.9)return;
   let best=null,bs=-1e9,bo=0;
   for(const k in P.recv){const r=P.recv[k];if(!r||r.out||r.dead>0||armsOf(r)===0)continue;let open=1e9;for(const d of G.teams[P.def])if(!d.out)open=Math.min(open,dist(d,r));
@@ -1839,7 +1854,7 @@ function resolveCatch(){
   const recOK=rec&&rd<1.9&&armsOf(rec)>0,defOK=dfn&&dd<1.4&&armsOf(dfn)>0;
   let catchP=recOK?Math.min(1,SK(rec,'hands')*(rec.catchDive?0.65:1)*rec.ty.catch)*[0,0.6,1][armsOf(rec)]*(rd<1.2?1:0.8)*(defOK&&dd<1?0.85:1):0;
   let intP=defOK?SK(dfn,'hands')*(dfn.team===G.userTeam?0.3:D().intc)*[0,0.6,1][armsOf(dfn)]*(dd<0.8?1:0.7):0;
-  {const deep=dir(P.off)*(L.x-G.los);if(P.defCall==='prevent'&&deep>12){catchP*=0.55;intP*=1.3;}else if(P.defCall==='zone'&&deep>13)catchP*=0.7;}   // Deep Grave: the whole defense is waiting under a deep throw
+  {const deep=dir(P.off)*(L.x-G.los);if(kindOf(P.defCall)==='prevent'&&deep>12){catchP*=0.55;intP*=1.3;}else if(kindOf(P.defCall)==='zone'&&deep>13)catchP*=0.7;}   // Deep Grave: the whole defense is waiting under a deep throw
   if(B.perfect&&recOK){catchP=1;intP=0;}   // Brain Wave
   let res='inc';
   if(defOK&&(!recOK||dd<rd-0.15)){if(Math.random()<intP)res='int';else if(Math.random()<catchP*0.8)res='catch';}
@@ -2002,7 +2017,7 @@ function updateLive(dt){
     if(p!==G.ctrl&&p.stumble<=0&&Math.hypot(p.vx,p.vy)>2&&Math.random()<dt*(0.035+(2-legsOf(p))*0.05))p.stumble=rand(0.25,0.55);
     if(p.dive>0){p.dive-=dt;if(p.dive<=0){p.dive=0;if(p===G.ctrl&&p.steerDive&&p.steerDive.lock&&mode==='live')skillFx('label',p,{dur:1.1,follow:true,name:'OUT OF REACH!',does:''});   // a Sure Tackle that ran out of leap says so
       p.stun=Math.max(p.stun,p.steerDive?DIVE.whiff:0.5);p.steerDive=null;p.sureDive=false;}}}
-  if(HANDOFF[P.offCall]!=null&&!P.handed&&P.time>=HANDOFF[P.offCall]&&B.state==='held'&&B.carrier===P.qb&&!P.thrown&&!P.run){
+  if(hoT(P.offCall)!=null&&!P.handed&&P.time>=hoT(P.offCall)&&B.state==='held'&&B.carrier===P.qb&&!P.thrown&&!P.run){
     for(const d of G.teams[P.def])if(!d.out)d.rt=rand(0.2,0.45)*D().lag;
     if(P.offCall==='draw'||P.defCall==='blitz'){const f=dir(off);for(const d of G.teams[P.def])if(!d.out&&d!==G.ctrl&&(d.ai==='rush'||d.ai==='edge')&&f*(d.x-G.los)<0.5&&(P.offCall==='draw'||d===G.teams[P.def][0]||d===G.teams[P.def][1])){d.tgt={x:P.qb.x-f*2.5,y:P.qb.y};d.rt=P.offCall==='draw'?0.6:0.4;}}   // Ghost Draw: the rush keeps going after the QB; a Blitz's linebacker and safety are sold out for him too
     const rb=G.teams[off][1];call('hand',{n:rb.name},2);P.handed=true;P.run=true;P.canPass=false;
@@ -2012,7 +2027,7 @@ function updateLive(dt){
   if(car&&!P.run&&f*(car.x-G.los)>0.5){P.run=true;P.canPass=false;}
   if(car&&!P.run&&P.time>4.2&&off!==G.userTeam)P.run=true;
   handleUser(dt);
-  if(off!==G.userTeam&&car&&car===P.qb&&!P.run&&P.canPass&&(HANDOFF[P.offCall]==null||P.handed)&&B.state==='held')cpuQB(dt);
+  if(off!==G.userTeam&&car&&car===P.qb&&!P.run&&P.canPass&&(hoT(P.offCall)==null||P.handed)&&B.state==='held')cpuQB(dt);
   for(const p of all){if((p===G.ctrl&&!autoRun(p))||p.stun>0||p.out)continue;aiStep(p,dt);}
   for(const p of all)if(!p.out)integrate(p,dt);
   separate(all.filter(p=>!p.out));
@@ -2377,12 +2392,12 @@ function updateDemo(dt){demoT+=dt;for(const p of demo){if(Math.hypot(p.gx-p.x,p.
 // ===== update =====
 function update(dt){
   time+=dt;
-  if(mode==='title'||mode==='exit'||mode==='season'||((mode==='howto'||mode==='settings')&&!G))updateDemo(dt);
+  if(mode==='title'||mode==='exit'||mode==='season'||((mode==='howto'||mode==='settings'||mode==='myplays')&&!G))updateDemo(dt);
   if(!G)return;
   holdTick(dt);
   if(mode==='half'){hsUpdate(dt);return;}
   if(mode==='ceremony'){cerUpdate(dt);return;}
-  if(['pause','bench','howto','settings','half','over'].includes(mode))return;
+  if(['pause','bench','howto','settings','myplays','half','over'].includes(mode))return;
   if(mode==='claw'){clawUpdate(dt);for(const t of G.ticker)t.life-=dt;G.ticker=G.ticker.filter(t=>t.life>0);return;}
   if(mode==='playcall'&&(G.quarter===G.periods/2||G.quarter===G.periods)&&G.clock<=45&&G.clock>0){G.clock=Math.max(0,G.clock-dt);}
   if(mode==='playcall'){if(!coachOn())pcTimer-=dt*(window.A11Y?A11Y.clockRate():1);$('pcBar').style.width=Math.max(0,pcTimer/pcMax*100)+'%';if(pcTimer<=0)choosePlay(pcCards[pcSel].id);}
@@ -2449,7 +2464,7 @@ function camDirector(){
   const act=[...G.teams[0],...G.teams[1]].filter(p=>!p.out);
   if(!B||mode==='playcall'||mode==='presnap'){for(const p of act)pts.push(p);}
   else if(B.state==='air'){pts.push({x:B.fx,y:B.fy},{x:B.tx,y:B.ty},{x:B.x,y:B.y});padX=14;padY=8;lead=f*4;}
-  else if(mode==='live'&&B.state==='held'&&B.carrier===P.qb&&!P.run&&HANDOFF[P.offCall]==null){
+  else if(mode==='live'&&B.state==='held'&&B.carrier===P.qb&&!P.run&&hoT(P.offCall)==null){
     pts.push(P.qb);for(const k in P.recv){const r=P.recv[k];if(r&&!r.out)pts.push(r);}lead=f*6;}
   else{const c={x:B.x,y:B.y};pts.push(c);const rad=mode==='dead'?5:8;
     for(const p of act)if(Math.hypot(p.x-c.x,p.y-c.y)<rad)pts.push(p);if(mode==='live')lead=f*5;}
@@ -3445,8 +3460,8 @@ function updateTouchUI(){
 let last=performance.now(),errN=0,crashed=false;
 function showCrash(e){if(crashed)return;crashed=true;const d=document.createElement('div');d.id='crash';
   d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(5,9,4,.92);color:#e6eedc;font:18px Roboto Condensed,Arial,sans-serif;text-align:center;padding:24px';
-  d.innerHTML='<div style="font:40px Bangers,Arial;color:#9dff57">Something went wrong</div><div>Sorry, the game hit an error. Your last save is safe.</div><div class="btn" id="crashGo" style="padding:12px 28px;border:2px solid #9dff57;border-radius:10px;cursor:pointer">Restart</div>';
-  document.body.appendChild(d);document.getElementById('crashGo').onclick=()=>location.reload();try{console.error('fatal',e);}catch(_){}}
+  d.innerHTML='<div style="font:40px Bangers,Arial;color:#9dff57">Something went wrong</div><div>Sorry, the game hit an error. Your last save is safe.</div><div id="crashWhy" style="font:12px monospace;opacity:.55;max-width:92%;word-break:break-all"></div><div class="btn" id="crashGo" style="padding:12px 28px;border:2px solid #9dff57;border-radius:10px;cursor:pointer">Restart</div>';
+  document.body.appendChild(d);try{const fr=String(e&&e.stack||'').split('\n').slice(1,3).map(l=>l.trim().replace(/https?:\/\/[^ )]*\//g,'').replace(/\?v=[^:]*/g,'')).join(' | ');document.getElementById('crashWhy').textContent='Error: '+String(e&&e.message||e).slice(0,140)+(fr?' ('+fr.slice(0,160)+')':'');}catch(_){}document.getElementById('crashGo').onclick=()=>location.reload();try{console.error('fatal',e);}catch(_){}}
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(G&&['playcall','presnap','live','dead'].includes(mode))pauseGame(true);if(G&&G.snap)saveNow();try{if(music.el)music.el.pause();}catch(e){}try{if(AC&&AC.state==='running')AC.suspend();}catch(e){}}
   else{try{if(AC&&AC.state==='suspended'&&settings.sound)AC.resume();}catch(e){}}});
@@ -3456,18 +3471,19 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.29"></script>
-<script src="shows.js?v=0.14.29"></script>
-<script src="halftime.js?v=0.14.29"></script>
-<script src="ceremony.js?v=0.14.29"></script>
-<script src="season.js?v=0.14.29"></script>
-<script src="yard.js?v=0.14.29"></script>
-<script src="altar.js?v=0.14.29"></script>
-<script src="book.js?v=0.14.29"></script>
-<script src="playbook.js?v=0.14.29"></script>
-<script src="specials.js?v=0.14.29"></script>
-<script src="a11y.js?v=0.14.29"></script>
-<script src="wide.js?v=0.14.29"></script>
-<script src="poki.js?v=0.14.29"></script>
+<script src="field.js?v=0.14.30"></script>
+<script src="shows.js?v=0.14.30"></script>
+<script src="halftime.js?v=0.14.30"></script>
+<script src="ceremony.js?v=0.14.30"></script>
+<script src="season.js?v=0.14.30"></script>
+<script src="yard.js?v=0.14.30"></script>
+<script src="altar.js?v=0.14.30"></script>
+<script src="book.js?v=0.14.30"></script>
+<script src="playbook.js?v=0.14.30"></script>
+<script src="designer.js?v=0.14.30"></script>
+<script src="specials.js?v=0.14.30"></script>
+<script src="a11y.js?v=0.14.30"></script>
+<script src="wide.js?v=0.14.30"></script>
+<script src="poki.js?v=0.14.30"></script>
 </body>
 </html>
