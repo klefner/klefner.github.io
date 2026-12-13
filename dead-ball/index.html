@@ -358,10 +358,10 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="i18n.js?v=0.14.27"></script>
-<script src="models.js?v=0.14.27"></script>
+<script src="i18n.js?v=0.14.28"></script>
+<script src="models.js?v=0.14.28"></script>
 <script>
-const VERSION='0.14.27';
+const VERSION='0.14.28';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -1365,7 +1365,7 @@ const pcPageName=i=>pcPages[i]&&pcPages[i].some(c=>c.id==='headpunt'||c.trick||c
 function pcRender(){   // draws the current page of 4 cards and the page bar under them
   const cards=$('cards');cards.innerHTML='';const pg=pcPages[pcPage]||[];
   pg.forEach(c=>{const i=pcCards.indexOf(c),d=document.createElement('div');d.className='card'+(c.trick?' trick':'')+(c.id==='headpunt'||c.sp?' punt':'')+(i===pcSel?' on':'');d.dataset.id=c.id;
-    d.innerHTML=`${touchOn?'':`<div class="k">${pcKeys[c.id]||''}</div>`}<div class="n">${c.name}</div><svg width="120" height="60" viewBox="0 0 120 60">${SVG_DEFS}<rect x="0" y="0" width="120" height="60" rx="6" fill="#1a2d14"/><line x1="0" y1="50" x2="120" y2="50" stroke="#4fb3ff" stroke-width="1.5" stroke-dasharray="4 3"/>${c.svg}</svg><div class="d">${c.d}</div>`;
+    d.innerHTML=`${touchOn?'':`<div class="k">${pcKeys[c.id]||''}</div>`}<div class="n" data-noi18n>${c.name}</div><svg width="120" height="60" viewBox="0 0 120 60">${SVG_DEFS}<rect x="0" y="0" width="120" height="60" rx="6" fill="#1a2d14"/><line x1="0" y1="50" x2="120" y2="50" stroke="#4fb3ff" stroke-width="1.5" stroke-dasharray="4 3"/>${c.svg}</svg><div class="d">${c.d}</div>`;
     d.onmouseenter=()=>{pcSel=i;markCards();};d.onclick=()=>{if(time-pcSwipeAt<0.35)return;audioInit();choosePlay(c.id);};cards.appendChild(d);});
   const n=pcPages.length,nav=$('pcNav');nav.style.display=n>1?'flex':'none';
   if(n>1){let dots='';for(let i=0;i<n;i++)dots+=`<span class="${i===pcPage?'on':''}${pcPageName(i)==='Specials'?' sp':''}" data-p="${i}"></span>`;
@@ -3456,17 +3456,17 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.27"></script>
-<script src="halftime.js?v=0.14.27"></script>
-<script src="ceremony.js?v=0.14.27"></script>
-<script src="season.js?v=0.14.27"></script>
-<script src="yard.js?v=0.14.27"></script>
-<script src="altar.js?v=0.14.27"></script>
-<script src="book.js?v=0.14.27"></script>
-<script src="playbook.js?v=0.14.27"></script>
-<script src="specials.js?v=0.14.27"></script>
-<script src="a11y.js?v=0.14.27"></script>
-<script src="wide.js?v=0.14.27"></script>
-<script src="poki.js?v=0.14.27"></script>
+<script src="field.js?v=0.14.28"></script>
+<script src="halftime.js?v=0.14.28"></script>
+<script src="ceremony.js?v=0.14.28"></script>
+<script src="season.js?v=0.14.28"></script>
+<script src="yard.js?v=0.14.28"></script>
+<script src="altar.js?v=0.14.28"></script>
+<script src="book.js?v=0.14.28"></script>
+<script src="playbook.js?v=0.14.28"></script>
+<script src="specials.js?v=0.14.28"></script>
+<script src="a11y.js?v=0.14.28"></script>
+<script src="wide.js?v=0.14.28"></script>
+<script src="poki.js?v=0.14.28"></script>
 </body>
 </html>
