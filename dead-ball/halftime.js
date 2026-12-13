@@ -47,6 +47,8 @@ function hsStart(){
   const SG=['BRAINS!','ROT ON!','EAT LOCAL','HI MOM','RIP','GO GHOULS','#1 FAN (DEAD)','NO PULSE?','MORE BRAINS'];
   HS.signs=[];for(let i=0;i<12;i++)HS.signs.push({side:i%2,row:2+Math.floor(Math.random()*26),col:Math.floor(Math.random()*3),txt:SG[i%SG.length],ph:Math.random()*6});
   HS.gags=s?hsPickGags(HS.T):[];HS.junk=[];HS.goo=[];
+  HS.th=null;HS.acts=null;HS.fog=[];HS.shirts=[];HS.catches=[];
+  if(typeof SHOWS!=='undefined'&&s){HS.th=SHOWS.pick();if(!SHOWS.themed(HS.th))HS.th=null;SHOWS.actsStart();if(HS.acts&&HS.acts.tshirt)HS.gags=HS.gags.filter(g=>g.k!=='throw');}
   if(s)hsAudioStart();else hsExitStart();
 }
 // ===== band gags: one or two per show, at random, while the song keeps going =====
@@ -85,7 +87,7 @@ function hsExitStart(){HS.ph='exit';HS.ex=0;HS.rk=[];
   if(settings.ann!==false&&!ANN.cur)setTimeout(()=>{if(HS.on&&HS.ph==='exit')annClip('halfq',1.15);},700);   // through the announcer's one voice
   // bats: a swarm, some assigned to each set piece
   const spots={stone:[[-150,-260],[-95,-292],[-40,-306],[15,-306],[70,-292],[125,-262],[-120,-150],[120,-150]],pole:[[-26,-362],[26,-362],[0,-392]],coffin:[[-14,-82],[14,-82],[0,-96]]};
-  HS.bats=[];HS.set.forEach((p,pi)=>{for(const [ox,oy] of spots[p.k])HS.bats.push({pi,ox,oy,x:Math.random()*W,y:HUD-60-Math.random()*240,ph:Math.random()*6,d:0.3+Math.random()*0.7,s:22+Math.random()*8});});
+  const th=HS.th;HS.bats=[];HS.set.forEach((p,pi)=>{for(const [ox0,oy0] of spots[p.k]){const ox=th&&p.k==='stone'?ox0*0.8:ox0,oy=th&&p.k==='stone'?oy0*0.72:oy0;HS.bats.push({pi,ox,oy,x:Math.random()*W,y:HUD-60-Math.random()*240,ph:Math.random()*6,d:0.3+Math.random()*0.7,s:22+Math.random()*8});}});
   for(let i=0;i<18;i++)HS.bats.push({pi:-1,ox:0,oy:0,x:Math.random()*W,y:HUD-40-Math.random()*300,ph:Math.random()*6,d:Math.random()*1.2,s:14+Math.random()*10,wx:Math.random()*W,wy:HUD+80+Math.random()*500});
   HS.plyr=[];for(const t of [0,1])for(let i=0;i<7;i++)HS.plyr.push({team:t,idx:i,look:G&&G.teams&&G.teams[t][i]?G.teams[t][i].look:null,d:2.4+i*0.13+Math.random()*0.2,tx:t?400+(i%4)*50+(i>3?25:0):320-(i%4)*50-(i>3?25:0),ty:640+(i>3?150:0)+(i%2)*40,ph:Math.random()*6});
   for(const b of HS.band)b.exitD=Math.random()*0.5;for(const c of HS.cheer){c.exitD=Math.random()*0.3;c.ex0=null;}}
@@ -95,6 +97,7 @@ function hsDone(){if(!HS.on)return;hsAudioStop();HS.on=false;if(HS.s)store.set('
 function hsUpdate(dt){
   if(!HS.on)return;if(HT.raw&&AC&&!HT.dec)htDecode();
   if(HS.card>0){HS.card-=dt;if(HS.card<=0){HS.card=0;if(HS.ph==='show'&&!HS.src&&HT.buf)hsAudioStart();}return;}
+  if(typeof SHOWS!=='undefined')SHOWS.actsUpdate(dt);
   if(HS.ph==='show'){HS.t+=dt;const T=HS.T,t=HS.t;
     if(!HS.src&&HT.buf)hsAudioStart();
     hsCue('in',0.2,()=>{hsSay('cheer_small',0.5,-0.6);hsSay('cheer_small',0.5,0.6,0.2);});
@@ -151,7 +154,7 @@ function hsDraw(){
   const t=HS.t,T=HS.T,ex=HS.ph==='exit'?HS.ex:0,bt=T?T.bt:0.5,beat=T?Math.max(0,t-T.a0)/bt:t*2;
   const hype=HS.ph==='exit'?0.7:!T?0.5:t<T.a0?0.4:t>=T.final?1.2:0.75;
   // night sky glow behind the set
-  ctx.save();const sky=ctx.createLinearGradient(0,HUD,0,HUD+520);sky.addColorStop(0,'rgba(10,4,24,0.92)');sky.addColorStop(1,'rgba(10,4,24,0)');ctx.fillStyle=sky;ctx.fillRect(0,HUD,W,520);ctx.restore();
+  if(typeof SHOWS!=='undefined'&&HS.th)SHOWS.halfBackdrop(t);else{ctx.save();const sky=ctx.createLinearGradient(0,HUD,0,HUD+520);sky.addColorStop(0,'rgba(10,4,24,0.92)');sky.addColorStop(1,'rgba(10,4,24,0)');ctx.fillStyle=sky;ctx.fillRect(0,HUD,W,520);ctx.restore();}
   hsSpots(t,hype);
   hsStands(hype,t);
   // set pieces (they lift away with the bats)
@@ -159,8 +162,11 @@ function hsDraw(){
   // fireworks behind the performers
   hsDrawFx();
   // cheer squad, then the band in front
+  if(typeof SHOWS!=='undefined'&&HS.th)SHOWS.hsHost(t,ex);
   hsDrawCheer(t,ex,beat);
+  if(typeof SHOWS!=='undefined')SHOWS.actsDraw('mid');
   hsDrawBand(t,ex,beat);
+  if(typeof SHOWS!=='undefined')SHOWS.actsDraw('front');
   if(HS.ph==='show')hsDrawJunk();
   if(HS.ph==='exit')hsDrawPlayers(ex);
   if(HS.ph==='exit')hsDrawBats(ex);
@@ -187,7 +193,8 @@ function hsDrawCard(){
     ctx.strokeText(s1,x0+w0+gap,cy+130);ctx.fillStyle='#ff9a6a';ctx.fillText(s1,x0+w0+gap,cy+130);
     ctx.fillStyle='rgba(255,255,255,0.7)';ctx.textAlign='center';ctx.fillText('-',x0+w0+gap/2,cy+130);}
   ctx.font='30px Bangers, Arial';ctx.fillStyle='rgba(255,255,255,0.85)';ctx.textAlign='center';
-  ctx.fillText(HS.s?'THE MARCHING ROT PRESENTS':'THE BAND IS STILL DIGGING ITSELF OUT',W/2,cy+200);
+  ctx.fillText(HS.s?(HS.th?HS.th.host+' PRESENTS':'THE MARCHING ROT PRESENTS'):'THE BAND IS STILL DIGGING ITSELF OUT',W/2,cy+200);
+  if(typeof SHOWS!=='undefined'&&HS.s&&SHOWS.feature()){ctx.font='26px Bangers, Arial';ctx.fillStyle='#ff9ae0';ctx.fillText(SHOWS.feature(),W/2,cy+292);ctx.font='30px Bangers, Arial';}
   if(HS.s){ctx.font='40px Bangers, Arial';ctx.lineWidth=6;ctx.strokeStyle='#120a04';ctx.strokeText(`"${HS.s.title.toUpperCase()}"`,W/2,cy+246);ctx.fillStyle='#ffe14a';ctx.fillText(`"${HS.s.title.toUpperCase()}"`,W/2,cy+246);}
   ctx.restore();
 }
@@ -203,14 +210,15 @@ function hsStands(h,t){
     const g=ctx.createLinearGradient(x0,0,x0+w,0);g.addColorStop(side?1:0,'#120b18');g.addColorStop(side?0:1,'#24182c');ctx.fillStyle=g;ctx.fillRect(x0,HUD,w,H-HUD);
     ctx.fillStyle='rgba(0,0,0,0.5)';ctx.fillRect(side?x0:x0+w-5,HUD,5,H-HUD);
     for(let r=0;r<31;r++)for(let c=0;c<3;c++){const fx=x0+20+c*30+(r%2)*9,fy=HUD+26+r*36,ph=r*1.3+c*2.1+side;
-      const wv=Math.exp(-(((fy-waveY)/46)**2));const jump=Math.max(0,Math.sin(t*(6+3*h)+ph))*7*(0.4+h)+wv*20;const up=h>0.9||wv>0.4;
+      const wv=Math.exp(-(((fy-waveY)/46)**2));const F=typeof SHOWS!=='undefined'?SHOWS.fan(side,r,c,fx,fy):null;let jump=Math.max(0,Math.sin(t*(6+3*h)+ph))*7*(0.4+h)+wv*20;const up=h>0.9||wv>0.4||!!F;if(F)jump=Math.max(jump,F.jump);
       ctx.fillStyle=(r+c)%3?T.jersey:T.trim;ctx.fillRect(fx-8,fy-jump+6,16,14);
       ctx.strokeStyle=T.skin;ctx.lineWidth=3;ctx.beginPath();const wave=Math.sin(t*9+ph)*5;
       if(up){ctx.moveTo(fx-7,fy-jump+7);ctx.lineTo(fx-9+wave,fy-jump-12);ctx.moveTo(fx+7,fy-jump+7);ctx.lineTo(fx+9+wave,fy-jump-12);}
       else{ctx.moveTo(fx-7,fy-jump+7);ctx.lineTo(fx-12,fy-jump+16);ctx.moveTo(fx+7,fy-jump+7);ctx.lineTo(fx+12,fy-jump+16);}ctx.stroke();
       ctx.fillStyle=T.skin;ctx.beginPath();ctx.arc(fx,fy-jump,7,0,7);ctx.fill();
       if(T.species==='mummy'){ctx.strokeStyle=T.skinDk;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(fx-6,fy-jump-2);ctx.lineTo(fx+6,fy-jump);ctx.stroke();ctx.fillStyle='#ffd23a';ctx.fillRect(fx-4,fy-jump-1,2,2);ctx.fillRect(fx+2,fy-jump-1,2,2);}
-      else{ctx.fillStyle='#fff';ctx.fillRect(fx-4,fy-jump-2,3,3);ctx.fillRect(fx+1,fy-jump-1,2,2);}}
+      else{ctx.fillStyle='#fff';ctx.fillRect(fx-4,fy-jump-2,3,3);ctx.fillRect(fx+1,fy-jump-1,2,2);}
+      if(F){if(F.reach){const a=Math.atan2(F.reach[1]-(fy-jump),F.reach[0]-fx),L=14+F.hyper*8;ctx.strokeStyle=T.skin;ctx.lineWidth=3;ctx.beginPath();for(const o of [-6,6]){ctx.moveTo(fx+o,fy-jump+4);ctx.lineTo(fx+o+Math.cos(a)*L,fy-jump+4+Math.sin(a)*L);}ctx.stroke();}SHOWS.fanAfter(F,fx,fy-jump);}}
     if(Math.random()<0.12+0.2*h){HS.fx.push({flash:true,r:9,x:x0+10+Math.random()*(w-20),y:HUD+Math.random()*(H-HUD-40),vx:0,vy:0,l:0.12,L:0.12,g:0,c:'#ffffff'});}}
   if(HS.ph==='show'&&HS.T&&t>HS.T.a0)for(const s of HS.signs){const side=s.side,x0=side?W-104:0,fx=x0+52+(s.col-1)*14,fy=HUD+26+s.row*36-24+Math.sin(t*5+s.ph)*5;
     ctx.save();ctx.translate(fx,fy);ctx.rotate(Math.sin(t*3+s.ph)*0.12);ctx.font='bold 16px Roboto Condensed, Arial';const w=ctx.measureText(s.txt).width+12;
@@ -221,7 +229,7 @@ function hsLift(p){                 // how far the bats have carried a piece (ex
   if(HS.ph!=='exit')return 0;const k=Math.max(0,HS.ex-1.6-(p.k==='stone'?0.25:p.k==='pole'?0:0.4));return k*k*120+k*40;}
 function hsPiece(p,t){const L=hsLift(p);if(p.y-L<HUD-420)return;
   ctx.save();ctx.translate(p.x,p.y-L);if(L>0)ctx.rotate(Math.sin(HS.ex*4+p.x)*0.05);
-  if(p.k==='stone')hsStone(t);else if(p.k==='pole')hsPole(p,t);else hsCoffin(p,t);ctx.restore();}
+  if(p.k==='stone'){if(typeof SHOWS!=='undefined'&&HS.th)SHOWS.sign(HS.th,t,HS.s?HS.s.title:'');else hsStone(t);}else if(p.k==='pole')hsPole(p,t);else hsCoffin(p,t);ctx.restore();}
 function hsStone(t){const w=384,h=300,r=w/2;const T=HS.s;
   ctx.fillStyle='rgba(0,0,0,0.35)';ctx.beginPath();ctx.ellipse(0,6,w*0.6,18,0,0,7);ctx.fill();
   // base slab
