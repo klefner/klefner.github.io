@@ -33,13 +33,14 @@ const CER_CREDITS=[
   ['n','The Medusas appear courtesy of the Gorgon Talent Agency.'],['n','Eye contact at your own risk.'],['g'],
   ['n','Any resemblance to persons living is purely coincidental.'],['n','Persons dead, we can\'t speak for.'],['g'],
   ['h','REAL CREDITS'],['g'],
-  ['r','A game by','Beta Arcade'],
+  ['r','A game by','Draclif Games'],
   ['r','Music, songs, anthems','Original, made for Rotball'],
   ['r','Halftime melodies','Public-domain tunes, new lyrics'],
   ['r','Crowd cheering','Gregor Quendel (CC BY 4.0)'],
-  ['r','Zombie sounds','colodical (CC BY 3.0)'],
-  ['r','"Zombies\' March"','yd (CC0)'],['r','"Halloween Hullabaloo"','Winter Frost (CC0)'],
-  ['r','Sound effects (CC0)','artisticdude, Ogrebane, Independent.nu,'],['r','','EZduzziteh, Zane Little Music,'],['r','','starninjas, eXpl0it3r'],
+  ['r','"Zombies\' March"','yd (CC0)'],
+  ['r','Zombie voices (CC0)','EmoPreben, AntumDeluge, Darsycho,'],['r','','Under7dude, chestnutjam, CINATITSMR'],
+  ['r','Graveyard sounds (CC0)','From OpenGameArt and Freesound'],
+  ['r','Announcer voice','Kokoro text-to-speech (Apache 2.0)'],
   ['r','Fonts (SIL Open Font License)','Creepster, Bangers, Roboto Condensed'],['g'],
   ['h','THANKS FOR PLAYING'],['s','Now go wash your hands.']];
 const CR={on:false};
