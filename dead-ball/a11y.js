@@ -186,7 +186,7 @@ const MENU_TIPS=[
   [/^Screen text size/,'Bigger text, easier colors, a magnifier and a calmer screen.'],
   [/^Help & Captions/,'Tool tips, coaching tips, and captions for what you hear.'],
   [/^Exit Game/,'Close the game.'],
-  [/^\W*Language\b/,'Pick the language for menus and help. Auto follows your device. The announcer and the songs stay in English.'],
+  [/^\W*Language/,'Pick the language for menus and help. Auto follows your device. The announcer and the songs stay in English.'],
   [/^Match\b/,'How long a game lasts. Quick is 2 halves, Classic is 4 quarters.'],
   [/^Difficulty/,'How tough the other team plays.'],
   [/^Controls (Simple|Pro)/,'Simple: one button throws to the open player. Pro: you pick each receiver and get a SWITCH button.'],
@@ -502,7 +502,7 @@ function a11yClose(){const id=A.cat;A.sub=false;A.cat=null;sfx.select&&sfx.selec
   const j=settingsMenu.items.findIndex(x=>x.cat===id);if(j>=0)settingsMenu.i=j;settingsMenu.render();showOverlay('settings');}
 // the Settings screen itself: just the five pages and Back
 {const back=settingsMenu.items.find(x=>lbl(x)==='Back');
- const langRow=window.I18N?{label:()=>`<span>&#127760; Language</span><span class="kk" data-noi18n>${I18N.label()}</span>`,
+ const langRow=window.I18N?{label:'&#127760; Language',sub:()=>`<span data-noi18n>${I18N.label()}</span>`,
    act:()=>{I18N.cycle(1);settings.lang=I18N.pref;save();},side:d=>{I18N.cycle(d);settings.lang=I18N.pref;save();}}:null;   // six languages (i18n.js)
  settingsMenu.items=[...CATS.map(C=>({label:C.name,sub:C.sub,cat:C.id,act:()=>catOpen(C.id)})),...(langRow?[langRow]:[]),back];settingsMenu.i=0;settingsMenu.render();}
 // Esc on a page goes back to Settings; the Keys screen opened from Controls comes back to Controls

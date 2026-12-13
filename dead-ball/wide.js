@@ -41,7 +41,8 @@
     <div class="pkCard" id="pkTipCard"><h3>COACH SAYS</h3><div class="pkTip" id="pkTip"></div></div>`;
   document.body.appendChild(L);document.body.appendChild(R);
   const $=id=>document.getElementById(id);
-  const set=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t;};
+  const T=t=>window.I18N?I18N.tr(t):t;   // menus and help languages (i18n.js); set() compares the translated text so it doesn't fight the page translator
+  const set=(id,t)=>{t=T(t);const e=$(id);if(e&&e.textContent!==t)e.textContent=t;};
   const show=(id,on)=>{const e=$(id);if(e)e.style.display=on?'':'none';};
   const TIPS=['Reach the green line before the defense takes three bites of the brain.','A spry zombie is a fast zombie. Keep your stars healthy.',
     'Sprint is a burst. Save it for the open field.','On defense, dive when the red ring shows under the ball carrier.','Every team has one special skill, ready once every 3 plays.'];
@@ -60,8 +61,9 @@
       set('pkN0',TEAMS[0].name.toUpperCase());set('pkN1',TEAMS[1].name.toUpperCase());$('pkN0').style.color=TEAMS[0].trim;$('pkN1').style.color='#ff9a6a';
       set('pkS0',String(g.score[0]));set('pkS1',String(g.score[1]));
       const m=Math.floor(g.clock/60),s=Math.floor(g.clock%60);
-      set('pkClock',`${g.ot?'Dead Time':(g.periods===2?'Half ':'Quarter ')+g.quarter}  ·  ${m}:${String(s).padStart(2,'0')}`);
-      set('pkBites',`${TEAMS[g.poss].name} ball on ${ballOn(g.poss,g.los).toLowerCase()}  ·  bites ${g.stage||0} of 3`);}catch(e){}}
+      set('pkClock',`${g.ot?T('Dead Time'):T((g.periods===2?'Half ':'Quarter ')+g.quarter)}  ·  ${m}:${String(s).padStart(2,'0')}`);
+      const lo=x=>x.toLocaleLowerCase(window.I18N?I18N.lang:undefined);
+      set('pkBites',`${T(TEAMS[g.poss].name+' ball on')} ${lo(T(ballOn(g.poss,g.los)))}  ·  ${T('bites '+(g.stage||0)+' of 3')}`);}catch(e){}}
     let tip=null;try{tip=g&&typeof coachTip==='function'?coachTip():null;}catch(e){}
     if(!tip){const t=Date.now();if(t-tipT>9000){tipT=t;tipI=(tipI+1)%TIPS.length;}tip=TIPS[tipI];}
     set('pkTip',tip);}
