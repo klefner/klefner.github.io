@@ -353,9 +353,9 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="models.js?v=0.14.23"></script>
+<script src="models.js?v=0.14.24"></script>
 <script>
-const VERSION='0.14.23';
+const VERSION='0.14.24';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -1484,7 +1484,7 @@ function leadAim(p,t,sp){const dx=t.x-p.x,dy=t.y-p.y,vx=t.vx||0,vy=t.vy||0,a=vx*
 const wrapA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;};
 // the target an Auto-aim dive would take right now, pointing at angle pt: inside the cone and in range, else null
 function autoTarget(p,pt){if(!p||p.out)return null;const t=diveTarget(p);if(!t)return null;const d=dist(p,t);if(d>AUTO.range)return null;
-  if(d>0.8&&Math.abs(wrapA(Math.atan2(t.y-p.y,t.x-p.x)-pt))>AUTO.cone)return null;return t;}
+  if(d>0.8&&!(settings.diff==='Easy'&&d<EASY_SW.aim&&!t.spot)&&Math.abs(wrapA(Math.atan2(t.y-p.y,t.x-p.x)-pt))>AUTO.cone)return null;return t;}   // Easy: a runner within 4 yards is a target whichever way you point
 // which way the player you control is pointing: the direction held (or just let go), else the way he's facing
 function pointing(c){const a=heldAim();return a!=null?a:c.face;}
 function startDive(p,ang,lunge,home){p.dive=0.3;if(Math.random()<0.45)sfx.snarl();const sp=Math.max(8,speedOf(p)*2);p.vx=Math.cos(ang)*sp;p.vy=Math.sin(ang)*sp;p.face=ang;
@@ -1720,6 +1720,9 @@ function stopTime(q,car){const sp=Math.max(2,speedOf(q));let t;
 // the defender best placed to stop the play; with excl, the best one other than excl
 function bestStopper(team,excl){const B=G.ball,car=B.state==='held'&&B.carrier&&B.carrier.team!==team?B.carrier:null;let b=null,bt=1e9;
   for(const q of G.teams[team]||[]){if(q.out||q===excl)continue;const t=stopTime(q,car);if(t<bt){bt=t;b=q;}}return b;}
+const EASY_SW={gap:1,hold:0.35,afterTab:0.8,aim:4};   // Easy auto switch: yards closer, seconds between switches, seconds a Tab press wins, dive-aim reach
+// the defender nearest the runner who can still chase him (on his feet, not blocked, not mid-dive)
+function closestChaser(team,car){let n=null,bd=1e9;for(const p of G.teams[team]||[]){if(p.out||p.stun>0||p.dive>0||p.blockedBy)continue;const d=dist(p,car);if(d<bd){bd=d;n=p;}}return n;}
 function takeCtrl(n){if(!n||n===G.ctrl)return;G.ctrl=n;G.pendingCtrl=null;G.ctrlPop=time;sfx.blip();}
 function handleUser(dt){
   const P=G.play,B=G.ball;let c=G.ctrl;
@@ -1727,7 +1730,12 @@ function handleUser(dt){
   // Auto switch (Settings > Controls, on by default; always on in Easy): once the runner is past the line or the pass is caught,
   // you become the defender best placed to stop him, when he's clearly better than yours. Never mid-dive, never right after you
   // switched yourself, and not more than about once a second, so it doesn't flicker.
-  if((settings.autoSw!==false||settings.diff==='Easy')&&P.def===G.userTeam&&B.state==='held'&&B.carrier&&B.carrier.team===P.off&&(P.run||B.carrier!==P.qb)&&c.dive<=0&&time>=(G.ctrlHold||0)&&time-(G.autoSwAt||0)>(settings.diff==='Easy'?0.35:0.9)&&time-(G.tabAt||-9)>1.6){
+  // Easy (0.14.24): while a runner has the brain you always hold the defender closest to him. You get him the moment he is a
+  // yard closer than the one you have (or yours is down, blocked or out), never mid-dive, and at most every 0.35 s so it can't flicker.
+  if(settings.diff==='Easy'&&P.def===G.userTeam&&B.state==='held'&&B.carrier&&B.carrier.team===P.off&&(P.run||B.carrier!==P.qb)&&c.dive<=0&&time>=(G.ctrlHold||0)&&time-(G.autoSwAt||0)>EASY_SW.hold&&time-(G.tabAt||-9)>EASY_SW.afterTab){
+    const car=B.carrier,n=closestChaser(G.userTeam,car);
+    if(n&&n!==c&&(c.out||c.stun>0||c.blockedBy||dist(n,car)<dist(c,car)-EASY_SW.gap)){G.ctrl=c=n;G.pendingCtrl=null;G.autoSwAt=time;G.ctrlPop=time;}}
+  else if(settings.autoSw!==false&&settings.diff!=='Easy'&&P.def===G.userTeam&&B.state==='held'&&B.carrier&&B.carrier.team===P.off&&(P.run||B.carrier!==P.qb)&&c.dive<=0&&time>=(G.ctrlHold||0)&&time-(G.autoSwAt||0)>0.9&&time-(G.tabAt||-9)>1.6){
     const car=B.carrier,n=bestStopper(G.userTeam);
     if(n&&n!==c){const tn=stopTime(n,car),tc=stopTime(c,car);if(c.stun>0||c.blockedBy||tn<tc*0.7-0.15){G.ctrl=c=n;G.pendingCtrl=null;G.autoSwAt=time;G.ctrlPop=time;}}}
   if(G.pendingCtrl&&c.dive<=0&&time>=(G.ctrlHold||0)){const n=nearestTo(G.userTeam,ballPt());G.pendingCtrl=null;if(n&&n!==c){G.ctrl=c=n;}}
@@ -3441,17 +3449,17 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.23"></script>
-<script src="halftime.js?v=0.14.23"></script>
-<script src="ceremony.js?v=0.14.23"></script>
-<script src="season.js?v=0.14.23"></script>
-<script src="yard.js?v=0.14.23"></script>
-<script src="altar.js?v=0.14.23"></script>
-<script src="book.js?v=0.14.23"></script>
-<script src="playbook.js?v=0.14.23"></script>
-<script src="specials.js?v=0.14.23"></script>
-<script src="a11y.js?v=0.14.23"></script>
-<script src="wide.js?v=0.14.23"></script>
-<script src="poki.js?v=0.14.23"></script>
+<script src="field.js?v=0.14.24"></script>
+<script src="halftime.js?v=0.14.24"></script>
+<script src="ceremony.js?v=0.14.24"></script>
+<script src="season.js?v=0.14.24"></script>
+<script src="yard.js?v=0.14.24"></script>
+<script src="altar.js?v=0.14.24"></script>
+<script src="book.js?v=0.14.24"></script>
+<script src="playbook.js?v=0.14.24"></script>
+<script src="specials.js?v=0.14.24"></script>
+<script src="a11y.js?v=0.14.24"></script>
+<script src="wide.js?v=0.14.24"></script>
+<script src="poki.js?v=0.14.24"></script>
 </body>
 </html>
