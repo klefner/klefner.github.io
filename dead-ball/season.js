@@ -284,7 +284,7 @@ function leagueReset(){TEAMS[0]=JSON.parse(JSON.stringify(TEAMS_HOME));TEAMS[1]=
 const PO_CALL=["It's the Wild Card round! Win or go back in the ground!","The Graveyard Championship! The winner plays in the Rot Bowl!","Welcome to the ROT BOWL! One game for the whole graveyard!"];
 function seasonPlay(){careerLoad();if(!CAREER)return;
   if(seasonOver()){const g=poUserGame();if(!g||poPlayed(g))return;const opp=g.h===0?g.a:g.h,r=CAREER.po.round;
-    leagueApply(opp);startGame();G.season={season:CAREER.season,week:CAREER.week,opp,home:g.h===0,po:r};seasonStats();annStop();announce(PO_CALL[r],3);return;}
+    leagueApply(opp);startGame();G.season={season:CAREER.season,week:CAREER.week,opp,home:g.h===0,po:r};seasonStats();annClear();announce(PO_CALL[r],3);return;}
   const opp=nextOpp(),g=userGame(CAREER,CAREER.week);
   leagueApply(opp);startGame();G.season={season:CAREER.season,week:CAREER.week,opp,home:g.h===0};seasonStats();}
 // Season stats on the field: your zombies from their skulls, the opponent's from its Team Power (with a little spread).
@@ -458,7 +458,7 @@ function seasonEsc(){if(SN.sub){(SN.back||seasonOpen)();return;}toTitle();}
 const SN={sub:null,menu:null,sub2:null};
 // One Menu per screen element, reused: a menu re-renders itself after its button runs, so a second Menu on the same element would paint over the new one.
 function snMenu(k,id,items,keep){const m=SN[k];if(!m)return new Menu($(id),items);m.items=items;if(!keep||!items[m.i]||items[m.i].disabled)m.i=Math.max(0,items.findIndex(x=>!x.disabled&&!x.hidden));m.render();return m;}
-function seasonOpen(){careerLoad();seasonDOM();leagueReset();annStop&&annStop();G=null;SN.sub=null;mode='season';
+function seasonOpen(){careerLoad();seasonDOM();leagueReset();annClear&&annClear();G=null;SN.sub=null;mode='season';
   if(!CAREER){$('seasonH').textContent='SEASON';
     $('seasonBody').innerHTML=`<div class="sn-line">Coach the <b style="color:#f3c34b">Graveyard Shift</b> through a 12-team zombie league. Win games, earn <b style="color:#efe6cf">Bones</b>, train your zombies and sign fresh corpses from the Graveyard to build a team that's all yours, against rivals who grow every week too.<br><br>Your career saves itself after every game.</div><br>`;
     SN.menu=snMenu('menu','seasonMenu',[{label:'Start My Career',act:()=>{CAREER=careerNew();careerSave();seasonOpen();}},{label:'Main Menu',act:()=>toTitle()}]);}

@@ -59,7 +59,7 @@ function cerStart(win){
     {at:14.5,who:picks[2]===most?byX[6]:picks[2],med:2,name:pool[0],from:1}];
   const capt=cast.find(c=>c.i===0);
   Object.assign(CR,{on:true,t:0,win,cast,awards,capt,conf:[],fw:[],cues:{},src:null,meds:MEDUSAS.map((m,k)=>({k,x:k===2?820:-100,vis:false,glasses:1,hiss:0}))});
-  mode='ceremony';showOverlay(null);annStop&&annStop();djClear&&djClear();
+  mode='ceremony';showOverlay(null);annClear&&annClear();djClear&&djClear();
   CR.src=playS('finale',0.95,1);playS('applause',0.7,1);playS('cheer_td',0.6,1,0.4,{pan:-0.5});playS('cheer_td',0.6,0.95,0.6,{pan:0.5});}
 function cerLimbs(p){const L=p.limbs||{};return (L.la?1:0)+(L.ra?1:0)+(L.ll?1:0)+(L.rl?1:0)+(L.head?1:0);}
 function cerSkip(){if(CR.on&&CR.t>0.6)cerEnd(true);}
