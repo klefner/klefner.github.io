@@ -217,7 +217,7 @@ canvas{display:block;width:720px;height:1280px;background:#000}
    <tr><th>Defense</th><th></th></tr>
    <tr><td>1 · Blitz</td><td>The linebacker and safety creep up and five rush the QB, one more than can be blocked. Sacks slow throws, but nobody is deep: screens, sweeps and quick slants get behind it.</td></tr>
    <tr><td>2 · Zone</td><td>Defenders guard areas of the field. Curls, slants and long bombs find the holes.</td></tr>
-   <tr><td>3 · Man</td><td>Each defender shadows one zombie. Stops draws and slants. Curls beat it.</td></tr>
+   <tr><td>3 · Man</td><td>Each defender shadows one zombie. Stops draws. Curls and slants beat it.</td></tr>
    <tr><td>4 · Brain Spy</td><td>One defender shadows the QB while the rest cover. Stops runs up the middle and QB scrambles.</td></tr>
    <tr><td>5 · Grabby Hands</td><td>Corners grab receivers at the line and the linebacker rushes. Stops curls and sweeps. Nobody has the back.</td></tr>
    <tr><td>6 · Deep Grave</td><td>Everybody drops back deep. Deep throws get knocked down more, but short gains come easy.</td></tr>
@@ -358,10 +358,10 @@ canvas{display:block;width:720px;height:1280px;background:#000}
 
 <script>// Testing aid: add ?debug to the address to list any script errors on screen.
 window.__errs=[];addEventListener('error',e=>{__errs.push((e.message||'error')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno);if(!window.ROTBALL_POKI&&/[?&]debug/.test(location.search)){let d=document.getElementById('errBox');if(!d){d=document.createElement('div');d.id='errBox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fbb;font:12px monospace;padding:4px;max-height:30%;overflow:auto';document.body.appendChild(d);}d.textContent=__errs.join('\n');}});</script>
-<script src="i18n.js?v=0.14.30"></script>
-<script src="models.js?v=0.14.30"></script>
+<script src="i18n.js?v=0.14.31"></script>
+<script src="models.js?v=0.14.31"></script>
 <script>
-const VERSION='0.14.30';
+const VERSION='0.14.31';
 document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION);document.title='Rotball v'+VERSION;
 
 'use strict';
@@ -414,7 +414,7 @@ const DEF_PLAYS=[
    svg:'<path d="M20 8 L52 46" stroke="#ff7a5a" stroke-width="3" marker-end="url(#b)"/><path d="M60 6 L60 46" stroke="#ff7a5a" stroke-width="3" marker-end="url(#b)"/><path d="M100 8 L68 46" stroke="#ff7a5a" stroke-width="3" marker-end="url(#b)"/>'},
   {id:'zone',name:'Zone',d:'Defenders guard areas of the field. Curls, slants and long bombs find the holes.',
    svg:'<circle cx="28" cy="22" r="14" stroke="#ff7a5a" stroke-width="2.5" fill="none"/><circle cx="92" cy="22" r="14" stroke="#ff7a5a" stroke-width="2.5" fill="none"/><circle cx="60" cy="40" r="14" stroke="#ff7a5a" stroke-width="2.5" fill="none"/>'},
-  {id:'man',name:'Man',d:'Each defender shadows one zombie. Stops draws and slants. Curls beat it.',
+  {id:'man',name:'Man',d:'Each defender shadows one zombie. Stops draws. Curls and slants beat it.',
    svg:'<circle cx="24" cy="40" r="5" fill="#9dff57"/><circle cx="30" cy="26" r="5" fill="#ff7a5a"/><circle cx="60" cy="40" r="5" fill="#9dff57"/><circle cx="60" cy="26" r="5" fill="#ff7a5a"/><circle cx="96" cy="40" r="5" fill="#9dff57"/><circle cx="90" cy="26" r="5" fill="#ff7a5a"/>'},
   {id:'spy',name:'Brain Spy',d:'One defender shadows the QB while the rest cover. Stops runs up the middle and QB scrambles.',
    svg:'<circle cx="60" cy="52" r="5" fill="#9dff57"/><circle cx="60" cy="30" r="6" fill="#ff7a5a"/><path d="M60 37 L60 45" stroke="#ff7a5a" stroke-width="2" stroke-dasharray="3 2"/><ellipse cx="60" cy="30" rx="10" ry="5" stroke="#ffd84a" stroke-width="1.5" fill="none"/><circle cx="18" cy="26" r="5" fill="#ff7a5a"/><circle cx="102" cy="26" r="5" fill="#ff7a5a"/>'},
@@ -1331,7 +1331,7 @@ function cpuOffCall(){const w={dive:2.4,slant:2.4,screen:1.7,bomb:1.2,draw:1.4,s
 function idnTilt(w,side,team){const I=G.idn&&G.idn[team];if(I&&I[side])for(const k in I[side])if(k in w)w[k]*=I[side][k];return w;}
 // What beats what (from the playbook sim in tools/tests/playbook_test.js). The CPU leans on these against what you've been calling lately,
 // harder on Hard. Easy barely reads you at all.
-const COUNTER_DEF={dive:['spy','press'],draw:['man'],sweep:['press','zone'],slant:['man','fence'],screen:['fence','man'],bomb:['blitz','wall'],rollout:['press','spy'],curl:['press','wall'],rigor:['zone','prevent']};
+const COUNTER_DEF={dive:['spy','press'],draw:['man'],sweep:['press','zone'],slant:['fence'],screen:['fence','man'],bomb:['blitz','wall'],rollout:['press','spy'],curl:['press','wall'],rigor:['zone','prevent']};
 const COUNTER_OFF={blitz:['screen','sweep'],zone:['curl','slant'],man:['curl','sweep'],spy:['sweep','screen'],press:['screen','draw'],prevent:['dive','slant'],fence:['sweep','screen'],wall:['rollout','sweep']};
 const READ_K={Easy:0.15,Normal:0.6,Hard:1.1};
 function callRead(w,hist,map){const k=READ_K[settings.diff]||0.6;(hist||[]).slice(-6).forEach((c,i,a)=>{const wt=k*(0.5+0.5*(i+1)/a.length);for(const x of (map[c]||[]))if(x in w)w[x]+=wt*1.6;});return w;}
@@ -3471,19 +3471,19 @@ function frame(now){annTick();const dt=Math.min(0.05,(now-last)/1000);last=now;
 toTitle();requestAnimationFrame(frame);
 if(!window.ROTBALL_POKI)window.__DB={get Z(){return Z;},get G(){return G;},get mode(){return mode;},startGame,choosePlay,get joy(){return joy;}};
 </script>
-<script src="field.js?v=0.14.30"></script>
-<script src="shows.js?v=0.14.30"></script>
-<script src="halftime.js?v=0.14.30"></script>
-<script src="ceremony.js?v=0.14.30"></script>
-<script src="season.js?v=0.14.30"></script>
-<script src="yard.js?v=0.14.30"></script>
-<script src="altar.js?v=0.14.30"></script>
-<script src="book.js?v=0.14.30"></script>
-<script src="playbook.js?v=0.14.30"></script>
-<script src="designer.js?v=0.14.30"></script>
-<script src="specials.js?v=0.14.30"></script>
-<script src="a11y.js?v=0.14.30"></script>
-<script src="wide.js?v=0.14.30"></script>
-<script src="poki.js?v=0.14.30"></script>
+<script src="field.js?v=0.14.31"></script>
+<script src="shows.js?v=0.14.31"></script>
+<script src="halftime.js?v=0.14.31"></script>
+<script src="ceremony.js?v=0.14.31"></script>
+<script src="season.js?v=0.14.31"></script>
+<script src="yard.js?v=0.14.31"></script>
+<script src="altar.js?v=0.14.31"></script>
+<script src="book.js?v=0.14.31"></script>
+<script src="playbook.js?v=0.14.31"></script>
+<script src="designer.js?v=0.14.31"></script>
+<script src="specials.js?v=0.14.31"></script>
+<script src="a11y.js?v=0.14.31"></script>
+<script src="wide.js?v=0.14.31"></script>
+<script src="poki.js?v=0.14.31"></script>
 </body>
 </html>
